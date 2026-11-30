@@ -897,7 +897,7 @@
     {
       "public": {
         "lessonKey": "irrational-number",
-        "versionId": "irrational-number:v4",
+        "versionId": "irrational-number:v5",
         "title": "무리수와 실수: 수직선에 빈틈이 없으려면",
         "summary": "분수로 적을 수 없는 수가 있다는 것을 보고, 유리수와 합쳐 수직선을 채우는 수 전체를 만나요.",
         "estimatedMinutes": 12,
@@ -913,12 +913,12 @@
       },
       "sections": [
         {
-          "sectionId": "irrational-number:explanation:v4",
+          "sectionId": "irrational-number:explanation:v5",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "irrational-number:explanation:text:v4",
+              "blockId": "irrational-number:explanation:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -934,15 +934,15 @@
               }
             },
             {
-              "blockId": "irrational-number:explanation:drawing:v4",
+              "blockId": "irrational-number:explanation:drawing:v5",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
               "payload": {
                 "width": 320,
                 "height": 200,
-                "alt": "한 변이 1인 정사각형의 대각선을 호를 따라 수직선으로 옮겨 루트 2의 자리를 찍는 그림",
-                "caption": "대각선의 길이를 수직선으로 옮기면 그 자리가 루트 2예요",
+                "alt": "한 변이 1인 정사각형의 대각선을 호를 따라 수직선으로 옮겨 루트 2의 위치를 찍는 그림",
+                "caption": "대각선의 길이를 수직선으로 옮기면 그 점이 루트 2예요",
                 "items": [
                   {
                     "kind": "line",
@@ -1112,7 +1112,7 @@
                     ]
                   },
                   {
-                    "caption": "$1$과 $2$ 사이 이 자리는 어떤 분수로도 찍히지 않아요. 유리수만으로는 수직선에 빈틈이 남아요.",
+                    "caption": "$1$과 $2$ 사이 이 점은 어떤 분수로도 찍히지 않아요. 유리수만으로는 수직선에 빈틈이 남아요.",
                     "changes": [
                       {
                         "id": "arc",
@@ -1134,7 +1134,7 @@
               }
             },
             {
-              "blockId": "irrational-number:explanation:text-2:v4",
+              "blockId": "irrational-number:explanation:text-2:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1155,7 +1155,7 @@
               }
             },
             {
-              "blockId": "irrational-number:explanation:text-3:v4",
+              "blockId": "irrational-number:explanation:text-3:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1167,12 +1167,12 @@
           ]
         },
         {
-          "sectionId": "irrational-number:example:v4",
+          "sectionId": "irrational-number:example:v5",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "irrational-number:example:text:v4",
+              "blockId": "irrational-number:example:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1190,12 +1190,12 @@
           ]
         },
         {
-          "sectionId": "irrational-number:practice:v4",
+          "sectionId": "irrational-number:practice:v5",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "irrational-number:practice:problems:v4",
+              "blockId": "irrational-number:practice:problems:v5",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1212,12 +1212,12 @@
           ]
         },
         {
-          "sectionId": "irrational-number:check:v4",
+          "sectionId": "irrational-number:check:v5",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "irrational-number:check:problems:v4",
+              "blockId": "irrational-number:check:problems:v5",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1233,12 +1233,12 @@
           ]
         },
         {
-          "sectionId": "irrational-number:summary:v4",
+          "sectionId": "irrational-number:summary:v5",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "irrational-number:summary:text:v4",
+              "blockId": "irrational-number:summary:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1273,9 +1273,9 @@
     {
       "public": {
         "lessonKey": "radical-arithmetic",
-        "versionId": "radical-arithmetic:v4",
+        "versionId": "radical-arithmetic:v5",
         "title": "근호의 계산: 곱하고 나누고, 분모를 정리하기",
-        "summary": "근호끼리 곱하고 나누는 규칙을 익히고, 근호 안을 간단히 하거나 분모에서 걷어내요.",
+        "summary": "근호끼리 곱하고 나누는 규칙을 익히고, 근호 안을 간단히 하거나 분모에서 없애요.",
         "estimatedMinutes": 12,
         "conceptKeys": [
           "radical-arithmetic",
@@ -1290,12 +1290,12 @@
       },
       "sections": [
         {
-          "sectionId": "radical-arithmetic:explanation:v4",
+          "sectionId": "radical-arithmetic:explanation:v5",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "radical-arithmetic:explanation:text:v4",
+              "blockId": "radical-arithmetic:explanation:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1311,7 +1311,7 @@
               }
             },
             {
-              "blockId": "radical-arithmetic:explanation:drawing:v4",
+              "blockId": "radical-arithmetic:explanation:drawing:v5",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -1581,7 +1581,7 @@
               }
             },
             {
-              "blockId": "radical-arithmetic:explanation:text-2:v4",
+              "blockId": "radical-arithmetic:explanation:text-2:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1597,7 +1597,7 @@
               }
             },
             {
-              "blockId": "radical-arithmetic:explanation:text-3:v4",
+              "blockId": "radical-arithmetic:explanation:text-3:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1615,12 +1615,12 @@
           ]
         },
         {
-          "sectionId": "radical-arithmetic:example:v4",
+          "sectionId": "radical-arithmetic:example:v5",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "radical-arithmetic:example:text:v4",
+              "blockId": "radical-arithmetic:example:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1638,12 +1638,12 @@
           ]
         },
         {
-          "sectionId": "radical-arithmetic:practice:v4",
+          "sectionId": "radical-arithmetic:practice:v5",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "radical-arithmetic:practice:problems:v4",
+              "blockId": "radical-arithmetic:practice:problems:v5",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1660,12 +1660,12 @@
           ]
         },
         {
-          "sectionId": "radical-arithmetic:check:v4",
+          "sectionId": "radical-arithmetic:check:v5",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "radical-arithmetic:check:problems:v4",
+              "blockId": "radical-arithmetic:check:problems:v5",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1681,12 +1681,12 @@
           ]
         },
         {
-          "sectionId": "radical-arithmetic:summary:v4",
+          "sectionId": "radical-arithmetic:summary:v5",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "radical-arithmetic:summary:text:v4",
+              "blockId": "radical-arithmetic:summary:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,

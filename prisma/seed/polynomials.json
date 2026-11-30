@@ -51,7 +51,7 @@
     {
       "public": {
         "lessonKey": "exponent-law",
-        "versionId": "exponent-law:v3",
+        "versionId": "exponent-law:v4",
         "title": "지수법칙: 풀어 써 보면 보인다",
         "summary": "같은 문자를 거듭 곱한 식을 곱하고 나눌 때 지수가 어떻게 되는지 직접 풀어 확인해요.",
         "estimatedMinutes": 10,
@@ -67,17 +67,17 @@
       },
       "sections": [
         {
-          "sectionId": "exponent-law:explanation:v3",
+          "sectionId": "exponent-law:explanation:v4",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "exponent-law:explanation:text:v3",
+              "blockId": "exponent-law:explanation:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
               "payload": {
-                "text": "$a^2$은 $a \\times a$를, $a^3$은 $a \\times a \\times a$를 줄여 쓴 것이에요. 오른쪽 위의 작은 수는 몇 번 곱했는지를 세어 줍니다.\n\n그러면 $a^2 \\times a^3$은 무엇일까요? 풀어 쓰면 $a$가 모두 다섯 번이라 $a^5$이에요. 곱하면 지수가 더해지는 거예요.\n\n나눗셈은 반대예요. $a^5 \\div a^2$은 다섯 번 곱한 것에서 두 번을 덜어 내니 $a^3$이에요. 지수가 빼집니다.\n\n거듭제곱을 다시 거듭제곱할 때도 마찬가지로 풀어 보면 돼요. $(a^2)^3$은 $a^2$을 세 번 곱한 것이라 $a$가 여섯 번, 즉 $a^6$이에요. 이번에는 지수끼리 곱해졌어요.\n\n이 규칙들을 지수법칙이라고 해요. 외우려 하지 말고 헷갈릴 때마다 풀어 써 보세요. 밑이 다르면 쓸 수 없다는 것만 기억하면 됩니다 — $a^2 \\times b^3$은 더 줄일 수 없어요.",
+                "text": "$a^2$은 $a \\times a$를, $a^3$은 $a \\times a \\times a$를 줄여 쓴 것이에요. 오른쪽 위의 작은 수는 몇 번 곱했는지를 세어 줍니다.\n\n그러면 $a^2 \\times a^3$은 무엇일까요? 풀어 쓰면 $a$가 모두 다섯 번이라 $a^5$이에요. 곱하면 지수가 더해지는 거예요.\n\n나눗셈은 반대예요. $a^5 \\div a^2$은 다섯 번 곱한 것에서 두 번을 덜어 내니 $a^3$이에요. 지수가 빼집니다.\n\n거듭제곱을 다시 거듭제곱할 때도 마찬가지로 풀어 보면 돼요. $(a^2)^3$은 $a^2$을 세 번 곱한 것이라 $a$가 여섯 번, 즉 $a^6$이에요. 이번에는 지수끼리 곱해졌어요.\n\n이 규칙들을 지수법칙이라고 해요. 외우려 하지 말고 헷갈릴 때마다 풀어 써 보세요. 밑이 다르면 쓸 수 없다는 것만 기억하면 됩니다. $a^2 \\times b^3$은 더 줄일 수 없어요.",
                 "definitions": [
                   {
                     "conceptKey": "exponent-law",
@@ -88,7 +88,7 @@
               }
             },
             {
-              "blockId": "exponent-law:explanation:drawing:v3",
+              "blockId": "exponent-law:explanation:drawing:v4",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -350,12 +350,12 @@
           ]
         },
         {
-          "sectionId": "exponent-law:example:v3",
+          "sectionId": "exponent-law:example:v4",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "exponent-law:example:text:v3",
+              "blockId": "exponent-law:example:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -373,12 +373,12 @@
           ]
         },
         {
-          "sectionId": "exponent-law:practice:v3",
+          "sectionId": "exponent-law:practice:v4",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "exponent-law:practice:problems:v3",
+              "blockId": "exponent-law:practice:problems:v4",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -395,12 +395,12 @@
           ]
         },
         {
-          "sectionId": "exponent-law:check:v3",
+          "sectionId": "exponent-law:check:v4",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "exponent-law:check:problems:v3",
+              "blockId": "exponent-law:check:problems:v4",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -416,12 +416,12 @@
           ]
         },
         {
-          "sectionId": "exponent-law:summary:v3",
+          "sectionId": "exponent-law:summary:v4",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "exponent-law:summary:text:v3",
+              "blockId": "exponent-law:summary:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -451,9 +451,9 @@
     {
       "public": {
         "lessonKey": "monomial-arithmetic",
-        "versionId": "monomial-arithmetic:v4",
-        "title": "단항식의 곱셈과 나눗셈: 갈라서 계산하기",
-        "summary": "곱으로만 이어진 식을 수 부분과 문자 부분으로 갈라 계산하고 다시 붙여요.",
+        "versionId": "monomial-arithmetic:v5",
+        "title": "단항식의 곱셈과 나눗셈: 따로 계산하고 합치기",
+        "summary": "곱으로만 이어진 식을 수 부분과 문자 부분을 따로 계산하고 다시 합쳐요.",
         "estimatedMinutes": 10,
         "conceptKeys": [
           "monomial"
@@ -466,12 +466,12 @@
       },
       "sections": [
         {
-          "sectionId": "monomial-arithmetic:explanation:v4",
+          "sectionId": "monomial-arithmetic:explanation:v5",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "monomial-arithmetic:explanation:text:v4",
+              "blockId": "monomial-arithmetic:explanation:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -487,15 +487,15 @@
               }
             },
             {
-              "blockId": "monomial-arithmetic:explanation:drawing:v4",
+              "blockId": "monomial-arithmetic:explanation:drawing:v5",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
               "payload": {
                 "width": 320,
                 "height": 200,
-                "alt": "곱셈을 수 부분과 문자 부분으로 갈라 계산한 뒤 다시 합치는 그림",
-                "caption": "갈라서 계산하고 다시 붙인다",
+                "alt": "곱셈을 수 부분과 문자 부분을 따로 계산한 뒤 다시 합치는 그림",
+                "caption": "따로 계산하고 다시 합친다",
                 "items": [
                   {
                     "kind": "text",
@@ -580,11 +580,11 @@
                 ],
                 "frames": [
                   {
-                    "caption": "수는 수끼리, 문자는 문자끼리 갈라 놓아요.",
+                    "caption": "수는 수끼리, 문자는 문자끼리 모아 놓아요.",
                     "changes": []
                   },
                   {
-                    "caption": "각각 계산해요 — $3 \\times 4 = 12$, $x^2 \\times x = x^3$.",
+                    "caption": "각각 계산해요. $3 \\times 4 = 12$, $x^2 \\times x = x^3$.",
                     "changes": [
                       {
                         "id": "numv",
@@ -628,12 +628,12 @@
           ]
         },
         {
-          "sectionId": "monomial-arithmetic:example:v4",
+          "sectionId": "monomial-arithmetic:example:v5",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "monomial-arithmetic:example:text:v4",
+              "blockId": "monomial-arithmetic:example:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -651,12 +651,12 @@
           ]
         },
         {
-          "sectionId": "monomial-arithmetic:practice:v4",
+          "sectionId": "monomial-arithmetic:practice:v5",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "monomial-arithmetic:practice:problems:v4",
+              "blockId": "monomial-arithmetic:practice:problems:v5",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -673,12 +673,12 @@
           ]
         },
         {
-          "sectionId": "monomial-arithmetic:check:v4",
+          "sectionId": "monomial-arithmetic:check:v5",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "monomial-arithmetic:check:problems:v4",
+              "blockId": "monomial-arithmetic:check:problems:v5",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -694,12 +694,12 @@
           ]
         },
         {
-          "sectionId": "monomial-arithmetic:summary:v4",
+          "sectionId": "monomial-arithmetic:summary:v5",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "monomial-arithmetic:summary:text:v4",
+              "blockId": "monomial-arithmetic:summary:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,

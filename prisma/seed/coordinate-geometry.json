@@ -827,7 +827,7 @@
     {
       "public": {
         "lessonKey": "circle-equation",
-        "versionId": "circle-equation:v2",
+        "versionId": "circle-equation:v3",
         "title": "원의 방정식: 중심에서 거리가 같은 점",
         "summary": "거리를 재는 식을 그대로 원의 식으로 삼고, 풀어 쓴 식에서 중심과 반지름을 되찾아요.",
         "estimatedMinutes": 12,
@@ -843,12 +843,12 @@
       },
       "sections": [
         {
-          "sectionId": "circle-equation:explanation:v2",
+          "sectionId": "circle-equation:explanation:v3",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "circle-equation:explanation:text:v2",
+              "blockId": "circle-equation:explanation:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -864,7 +864,7 @@
               }
             },
             {
-              "blockId": "circle-equation:explanation:derive:v2",
+              "blockId": "circle-equation:explanation:derive:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -880,7 +880,7 @@
               }
             },
             {
-              "blockId": "circle-equation:explanation:read:v2",
+              "blockId": "circle-equation:explanation:read:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -896,7 +896,7 @@
               }
             },
             {
-              "blockId": "circle-equation:explanation:expand:v2",
+              "blockId": "circle-equation:explanation:expand:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -912,7 +912,7 @@
               }
             },
             {
-              "blockId": "circle-equation:explanation:drawing:v2",
+              "blockId": "circle-equation:explanation:drawing:v3",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -1035,7 +1035,7 @@
                     ]
                   },
                   {
-                    "caption": "같은 거리를 지키며 돌면 자리가 계속 바뀌어요.",
+                    "caption": "같은 거리를 지키며 돌면 위치가 계속 바뀌어요.",
                     "changes": [
                       {
                         "id": "edge",
@@ -1094,12 +1094,12 @@
           ]
         },
         {
-          "sectionId": "circle-equation:example:v2",
+          "sectionId": "circle-equation:example:v3",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "circle-equation:example:text:v2",
+              "blockId": "circle-equation:example:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1111,12 +1111,12 @@
           ]
         },
         {
-          "sectionId": "circle-equation:practice:v2",
+          "sectionId": "circle-equation:practice:v3",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "circle-equation:practice:problems:v2",
+              "blockId": "circle-equation:practice:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1133,12 +1133,12 @@
           ]
         },
         {
-          "sectionId": "circle-equation:check:v2",
+          "sectionId": "circle-equation:check:v3",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "circle-equation:check:problems:v2",
+              "blockId": "circle-equation:check:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1154,12 +1154,12 @@
           ]
         },
         {
-          "sectionId": "circle-equation:summary:v2",
+          "sectionId": "circle-equation:summary:v3",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "circle-equation:summary:text:v2",
+              "blockId": "circle-equation:summary:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,

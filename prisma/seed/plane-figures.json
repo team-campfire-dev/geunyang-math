@@ -46,7 +46,7 @@
     {
       "public": {
         "lessonKey": "polygon-angles",
-        "versionId": "polygon-angles:v2",
+        "versionId": "polygon-angles:v3",
         "title": "다각형의 내각과 외각: 삼각형으로 나눠서 센다",
         "summary": "다각형을 삼각형으로 나눠 내각의 합을 구하고, 외각의 합이 늘 같은 이유를 봐요.",
         "estimatedMinutes": 12,
@@ -61,12 +61,12 @@
       },
       "sections": [
         {
-          "sectionId": "polygon-angles:explanation:v2",
+          "sectionId": "polygon-angles:explanation:v3",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "polygon-angles:explanation:text:v2",
+              "blockId": "polygon-angles:explanation:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -87,7 +87,7 @@
               }
             },
             {
-              "blockId": "polygon-angles:explanation:exterior:v2",
+              "blockId": "polygon-angles:explanation:exterior:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -103,7 +103,7 @@
               }
             },
             {
-              "blockId": "polygon-angles:explanation:regular:v2",
+              "blockId": "polygon-angles:explanation:regular:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -113,7 +113,7 @@
               }
             },
             {
-              "blockId": "polygon-angles:explanation:drawing:v2",
+              "blockId": "polygon-angles:explanation:drawing:v3",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -324,12 +324,12 @@
           ]
         },
         {
-          "sectionId": "polygon-angles:example:v2",
+          "sectionId": "polygon-angles:example:v3",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "polygon-angles:example:text:v2",
+              "blockId": "polygon-angles:example:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -347,20 +347,20 @@
           ]
         },
         {
-          "sectionId": "polygon-angles:practice:v2",
+          "sectionId": "polygon-angles:practice:v3",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "polygon-angles:practice:problems:v2",
+              "blockId": "polygon-angles:practice:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
               "payload": {
                 "problemSetId": "polygon-angles:practice",
-                "problemSetVersionId": "polygon-angles:practice:v1",
+                "problemSetVersionId": "polygon-angles:practice:v2",
                 "problemVersionIds": [
-                  "polygon-angles:practice-1:v1",
+                  "polygon-angles:practice-1:v2",
                   "polygon-angles:practice-2:v1",
                   "polygon-angles:practice-3:v1"
                 ]
@@ -369,12 +369,12 @@
           ]
         },
         {
-          "sectionId": "polygon-angles:check:v2",
+          "sectionId": "polygon-angles:check:v3",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "polygon-angles:check:problems:v2",
+              "blockId": "polygon-angles:check:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -390,12 +390,12 @@
           ]
         },
         {
-          "sectionId": "polygon-angles:summary:v2",
+          "sectionId": "polygon-angles:summary:v3",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "polygon-angles:summary:text:v2",
+              "blockId": "polygon-angles:summary:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1230,6 +1230,125 @@
               "required": true,
               "payload": {
                 "text": "삼각형 셋으로 갈라져요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "polygon-angles:practice-2:v1",
+          "conceptKeys": [
+            "polygon-angles"
+          ],
+          "promptContent": [
+            {
+              "blockId": "polygon-angles:practice-2:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "팔각형의 내각의 합은 몇 도인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 1080
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "polygon-angles:practice-2:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$180 \\times 6$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "polygon-angles:practice-3:v1",
+          "conceptKeys": [
+            "polygon-angles"
+          ],
+          "promptContent": [
+            {
+              "blockId": "polygon-angles:practice-3:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "정육각형의 한 외각의 크기는 몇 도인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 60
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "polygon-angles:practice-3:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$360 \\div 6$이에요."
+              }
+            }
+          ],
+          "solution": []
+        }
+      ]
+    },
+    {
+      "problemSetId": "polygon-angles:practice",
+      "courseKey": "plane-figures",
+      "name": "다각형의 각 연습",
+      "versionId": "polygon-angles:practice:v2",
+      "problems": [
+        {
+          "problemVersionId": "polygon-angles:practice-1:v2",
+          "conceptKeys": [
+            "polygon-angles"
+          ],
+          "promptContent": [
+            {
+              "blockId": "polygon-angles:practice-1:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "오각형의 내각의 합은 몇 도인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 540
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "polygon-angles:practice-1:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "삼각형 셋으로 나뉘어요."
               }
             }
           ],

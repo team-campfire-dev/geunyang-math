@@ -56,7 +56,7 @@
     {
       "public": {
         "lessonKey": "equation-meaning",
-        "versionId": "equation-meaning:v1",
+        "versionId": "equation-meaning:v2",
         "title": "방정식과 해: 양쪽이 같아지는 수 찾기",
         "summary": "넣는 수에 따라 맞기도 틀리기도 하는 등식을 알아보고, 맞게 만드는 수를 찾아요.",
         "estimatedMinutes": 10,
@@ -72,12 +72,12 @@
       },
       "sections": [
         {
-          "sectionId": "equation-meaning:explanation:v1",
+          "sectionId": "equation-meaning:explanation:v2",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "equation-meaning:explanation:text:v1",
+              "blockId": "equation-meaning:explanation:text:v2",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -98,7 +98,7 @@
               }
             },
             {
-              "blockId": "equation-meaning:explanation:drawing:v1",
+              "blockId": "equation-meaning:explanation:drawing:v2",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -235,7 +235,7 @@
                     "kind": "text",
                     "x": 160,
                     "y": 162,
-                    "text": "$x=3$이면 딱 맞아요 — 이것이 해예요",
+                    "text": "$x=3$이면 딱 맞아요. 이것이 해예요",
                     "size": 12,
                     "anchor": "middle",
                     "fill": "muted",
@@ -285,12 +285,12 @@
           ]
         },
         {
-          "sectionId": "equation-meaning:example:v1",
+          "sectionId": "equation-meaning:example:v2",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "equation-meaning:example:text:v1",
+              "blockId": "equation-meaning:example:text:v2",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -308,12 +308,12 @@
           ]
         },
         {
-          "sectionId": "equation-meaning:practice:v1",
+          "sectionId": "equation-meaning:practice:v2",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "equation-meaning:practice:problems:v1",
+              "blockId": "equation-meaning:practice:problems:v2",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -330,12 +330,12 @@
           ]
         },
         {
-          "sectionId": "equation-meaning:check:v1",
+          "sectionId": "equation-meaning:check:v2",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "equation-meaning:check:problems:v1",
+              "blockId": "equation-meaning:check:problems:v2",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -351,12 +351,12 @@
           ]
         },
         {
-          "sectionId": "equation-meaning:summary:v1",
+          "sectionId": "equation-meaning:summary:v2",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "equation-meaning:summary:text:v1",
+              "blockId": "equation-meaning:summary:text:v2",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,

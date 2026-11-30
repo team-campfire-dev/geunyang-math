@@ -1017,7 +1017,7 @@
     {
       "public": {
         "lessonKey": "ncs-work",
-        "versionId": "ncs-work:v4",
+        "versionId": "ncs-work:v5",
         "title": "작업량과 시간: 함께 일할 때 계산하기",
         "summary": "하루 작업량을 더하고, 남은 작업량으로 걸리는 시간을 구해요.",
         "estimatedMinutes": 15,
@@ -1033,12 +1033,12 @@
       },
       "sections": [
         {
-          "sectionId": "ncs-work:why:v4",
+          "sectionId": "ncs-work:why:v5",
           "role": "explanation",
           "title": "하루에 처리하는 일의 양 구하기",
           "contentBlocks": [
             {
-              "blockId": "ncs-work:why:v4:block:1",
+              "blockId": "ncs-work:why:v5:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1056,12 +1056,12 @@
           ]
         },
         {
-          "sectionId": "ncs-work:one:v4",
+          "sectionId": "ncs-work:one:v5",
           "role": "explanation",
           "title": "전체 일을 1로 나타내어 계산하기",
           "contentBlocks": [
             {
-              "blockId": "ncs-work:one:v4:block:1",
+              "blockId": "ncs-work:one:v5:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1071,7 +1071,7 @@
               }
             },
             {
-              "blockId": "ncs-work:one:v4:block:2",
+              "blockId": "ncs-work:one:v5:block:2",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -1106,7 +1106,7 @@
                     "kind": "text",
                     "x": 160,
                     "y": 84,
-                    "text": "$A$는 하루에 $\\frac{1}{6}$ — 열두 칸 중 두 칸",
+                    "text": "$A$는 하루에 $\\frac{1}{6}$, 열두 칸 중 두 칸",
                     "size": 10,
                     "anchor": "middle",
                     "fill": "muted"
@@ -1127,7 +1127,7 @@
                     "kind": "text",
                     "x": 160,
                     "y": 138,
-                    "text": "$B$는 하루에 $\\frac{1}{12}$ — 한 칸",
+                    "text": "$B$는 하루에 $\\frac{1}{12}$, 한 칸",
                     "size": 10,
                     "anchor": "middle",
                     "fill": "muted"
@@ -1205,12 +1205,12 @@
           ]
         },
         {
-          "sectionId": "ncs-work:variants:v4",
+          "sectionId": "ncs-work:variants:v5",
           "role": "explanation",
           "title": "남은 작업량으로 시간 구하기",
           "contentBlocks": [
             {
-              "blockId": "ncs-work:variants:v4:block:1",
+              "blockId": "ncs-work:variants:v5:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1222,12 +1222,12 @@
           ]
         },
         {
-          "sectionId": "ncs-work:example:v4",
+          "sectionId": "ncs-work:example:v5",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "ncs-work:example:v4:block:1",
+              "blockId": "ncs-work:example:v5:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1239,12 +1239,12 @@
           ]
         },
         {
-          "sectionId": "ncs-work:practice:v4",
+          "sectionId": "ncs-work:practice:v5",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "ncs-work:practice:v4:block:1",
+              "blockId": "ncs-work:practice:v5:block:1",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1261,12 +1261,12 @@
           ]
         },
         {
-          "sectionId": "ncs-work:check:v4",
+          "sectionId": "ncs-work:check:v5",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "ncs-work:check:v4:block:1",
+              "blockId": "ncs-work:check:v5:block:1",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1282,12 +1282,12 @@
           ]
         },
         {
-          "sectionId": "ncs-work:summary:v4",
+          "sectionId": "ncs-work:summary:v5",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "ncs-work:summary:v4:block:1",
+              "blockId": "ncs-work:summary:v5:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,

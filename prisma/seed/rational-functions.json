@@ -56,9 +56,9 @@
     {
       "public": {
         "lessonKey": "composite-inverse",
-        "versionId": "composite-inverse:v2",
+        "versionId": "composite-inverse:v3",
         "title": "합성함수와 역함수: 이어 붙이기와 되돌리기",
-        "summary": "함수를 차례로 지나게 이어 붙이고, 지나온 길을 거꾸로 되짚어요.",
+        "summary": "함수를 차례로 지나게 이어 붙이고, 지나온 길을 거꾸로 되돌아가요.",
         "estimatedMinutes": 12,
         "conceptKeys": [
           "composite-function",
@@ -73,12 +73,12 @@
       },
       "sections": [
         {
-          "sectionId": "composite-inverse:explanation:v2",
+          "sectionId": "composite-inverse:explanation:v3",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "composite-inverse:explanation:text:v2",
+              "blockId": "composite-inverse:explanation:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -94,7 +94,7 @@
               }
             },
             {
-              "blockId": "composite-inverse:explanation:compose:v2",
+              "blockId": "composite-inverse:explanation:compose:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -110,7 +110,7 @@
               }
             },
             {
-              "blockId": "composite-inverse:explanation:inverse:v2",
+              "blockId": "composite-inverse:explanation:inverse:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -126,7 +126,7 @@
               }
             },
             {
-              "blockId": "composite-inverse:explanation:how:v2",
+              "blockId": "composite-inverse:explanation:how:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -136,7 +136,7 @@
               }
             },
             {
-              "blockId": "composite-inverse:explanation:drawing:v2",
+              "blockId": "composite-inverse:explanation:drawing:v3",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -337,7 +337,7 @@
                     ]
                   },
                   {
-                    "caption": "두 상자를 이어 붙인 것이 합성함수예요. 거꾸로 돌아오려면 뺀 뒤 반으로 나눠요 — 그것이 역함수고요.",
+                    "caption": "두 상자를 이어 붙인 것이 합성함수예요. 거꾸로 돌아오려면 뺀 뒤 반으로 나눠요. 그것이 역함수예요.",
                     "changes": [
                       {
                         "id": "mid",
@@ -364,12 +364,12 @@
           ]
         },
         {
-          "sectionId": "composite-inverse:example:v2",
+          "sectionId": "composite-inverse:example:v3",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "composite-inverse:example:text:v2",
+              "blockId": "composite-inverse:example:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -387,12 +387,12 @@
           ]
         },
         {
-          "sectionId": "composite-inverse:practice:v2",
+          "sectionId": "composite-inverse:practice:v3",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "composite-inverse:practice:problems:v2",
+              "blockId": "composite-inverse:practice:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -409,12 +409,12 @@
           ]
         },
         {
-          "sectionId": "composite-inverse:check:v2",
+          "sectionId": "composite-inverse:check:v3",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "composite-inverse:check:problems:v2",
+              "blockId": "composite-inverse:check:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -430,12 +430,12 @@
           ]
         },
         {
-          "sectionId": "composite-inverse:summary:v2",
+          "sectionId": "composite-inverse:summary:v3",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "composite-inverse:summary:text:v2",
+              "blockId": "composite-inverse:summary:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -470,7 +470,7 @@
     {
       "public": {
         "lessonKey": "rational-function",
-        "versionId": "rational-function:v2",
+        "versionId": "rational-function:v3",
         "title": "유리함수: 닿지 않는 선을 따라가는 곡선",
         "summary": "분모에 문자가 있는 함수를 만나고, 그래프가 다가가기만 하는 두 선을 찾아요.",
         "estimatedMinutes": 12,
@@ -487,12 +487,12 @@
       },
       "sections": [
         {
-          "sectionId": "rational-function:explanation:v2",
+          "sectionId": "rational-function:explanation:v3",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "rational-function:explanation:text:v2",
+              "blockId": "rational-function:explanation:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -508,7 +508,7 @@
               }
             },
             {
-              "blockId": "rational-function:explanation:name:v2",
+              "blockId": "rational-function:explanation:name:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -524,7 +524,7 @@
               }
             },
             {
-              "blockId": "rational-function:explanation:asymptote:v2",
+              "blockId": "rational-function:explanation:asymptote:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -540,7 +540,7 @@
               }
             },
             {
-              "blockId": "rational-function:explanation:shift:v2",
+              "blockId": "rational-function:explanation:shift:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -556,7 +556,7 @@
               }
             },
             {
-              "blockId": "rational-function:explanation:drawing:v2",
+              "blockId": "rational-function:explanation:drawing:v3",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -684,12 +684,12 @@
           ]
         },
         {
-          "sectionId": "rational-function:example:v2",
+          "sectionId": "rational-function:example:v3",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "rational-function:example:text:v2",
+              "blockId": "rational-function:example:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -701,12 +701,12 @@
           ]
         },
         {
-          "sectionId": "rational-function:practice:v2",
+          "sectionId": "rational-function:practice:v3",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "rational-function:practice:problems:v2",
+              "blockId": "rational-function:practice:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -723,33 +723,33 @@
           ]
         },
         {
-          "sectionId": "rational-function:check:v2",
+          "sectionId": "rational-function:check:v3",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "rational-function:check:problems:v2",
+              "blockId": "rational-function:check:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
               "payload": {
                 "problemSetId": "rational-function:check",
-                "problemSetVersionId": "rational-function:check:v1",
+                "problemSetVersionId": "rational-function:check:v2",
                 "problemVersionIds": [
                   "rational-function:check-1:v1",
-                  "rational-function:check-2:v1"
+                  "rational-function:check-2:v2"
                 ]
               }
             }
           ]
         },
         {
-          "sectionId": "rational-function:summary:v2",
+          "sectionId": "rational-function:summary:v3",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "rational-function:summary:text:v2",
+              "blockId": "rational-function:summary:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1729,6 +1729,88 @@
       ]
     },
     {
+      "problemSetId": "rational-function:check",
+      "courseKey": "rational-functions",
+      "name": "유리함수 확인",
+      "versionId": "rational-function:check:v2",
+      "problems": [
+        {
+          "problemVersionId": "rational-function:check-1:v1",
+          "conceptKeys": [
+            "asymptote"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-function:check-1:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$y = \\dfrac{2}{x+1} - 4$의 가로 점근선은 $y = b$입니다. $b$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": -4
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-function:check-1:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "뒤에 더한 상수예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-function:check-2:v2",
+          "conceptKeys": [
+            "rational-function"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-function:check-2:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$y = \\dfrac{1}{x-5}$에서 값이 정의되지 않는 $x$를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 5
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-function:check-2:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "분모가 $0$이 되는 값이에요."
+              }
+            }
+          ],
+          "solution": []
+        }
+      ]
+    },
+    {
       "problemSetId": "rational-function:review",
       "courseKey": "rational-functions",
       "name": "유리함수 복습",
@@ -2665,6 +2747,835 @@
               "required": true,
               "payload": {
                 "text": "분모 $x+2$가 $0$이 되는 자리예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-13:v1",
+          "conceptKeys": [
+            "asymptote"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-13:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$y = \\dfrac{1}{x-6} + 2$의 세로 점근선은 $x = a$입니다. $a$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 6
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-13:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "분모를 $0$으로 만드는 $x$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-14:v1",
+          "conceptKeys": [
+            "asymptote"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-14:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$y = \\dfrac{1}{x-6} + 2$의 가로 점근선은 $y = b$입니다. $b$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 2
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-14:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "뒤에 더한 상수예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-15:v1",
+          "conceptKeys": [
+            "asymptote"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-15:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$y = \\dfrac{4}{x+3} - 5$의 가로 점근선은 $y = b$입니다. $b$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": -5
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-15:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "뒤에 더한 상수예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-16:v1",
+          "conceptKeys": [
+            "asymptote"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-16:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "점근선이란 무엇인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "그래프가 한없이 다가가되 닿지 않는 선"
+              },
+              {
+                "id": "b",
+                "text": "그래프가 한 번 만나는 선"
+              },
+              {
+                "id": "c",
+                "text": "그래프의 꼭짓점을 지나는 선"
+              },
+              {
+                "id": "d",
+                "text": "그래프를 반으로 나누는 선"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "그래프가 한없이 다가가되 닿지 않는 선"
+              },
+              {
+                "id": "b",
+                "text": "그래프가 한 번 만나는 선"
+              },
+              {
+                "id": "c",
+                "text": "그래프의 꼭짓점을 지나는 선"
+              },
+              {
+                "id": "d",
+                "text": "그래프를 반으로 나누는 선"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-16:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "가까워지기만 해요."
+              }
+            }
+          ],
+          "solution": [],
+          "misreadings": [
+            {
+              "answer": "b",
+              "misconception": "asymptote-as-crossing"
+            }
+          ]
+        },
+        {
+          "problemVersionId": "rational-functions:drill-17:v1",
+          "conceptKeys": [
+            "irrational-function"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-17:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$y = \\sqrt{x}$에서 $x = 25$일 때 $y$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 5
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-17:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "제곱해서 $25$가 되는 양수예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-18:v1",
+          "conceptKeys": [
+            "irrational-function"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-18:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$y = \\sqrt{x-7}$의 정의역이 $x \\ge a$일 때 $a$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 7
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-18:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "근호 안이 $0$ 이상이어야 해요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-19:v1",
+          "conceptKeys": [
+            "irrational-function"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-19:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$y = \\sqrt{3x}$에서 $x = 12$일 때 $y$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 6
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-19:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "근호 안은 $36$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-20:v1",
+          "conceptKeys": [
+            "irrational-function"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-20:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$y = \\sqrt{8-x}$의 정의역이 $x \\le a$일 때 $a$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 8
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-20:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$8 - x \\ge 0$을 풀어요."
+              }
+            }
+          ],
+          "solution": []
+        }
+      ]
+    },
+    {
+      "problemSetId": "rational-functions:drill",
+      "courseKey": "rational-functions",
+      "name": "함수와 그래프 모아 풀기",
+      "versionId": "rational-functions:drill:v2",
+      "problems": [
+        {
+          "problemVersionId": "rational-functions:drill-1:v1",
+          "conceptKeys": [
+            "composite-function"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-1:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$f(x) = x + 1$, $g(x) = 2x$일 때 $g(f(3))$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 8
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-1:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$f(3) = 4$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-2:v1",
+          "conceptKeys": [
+            "composite-function"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-2:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$f(x) = x + 1$, $g(x) = 2x$일 때 $f(g(3))$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 7
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-2:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$g(3) = 6$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-3:v1",
+          "conceptKeys": [
+            "composite-function"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-3:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$f(x) = x^2$, $g(x) = x - 1$일 때 $f(g(4))$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 9
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-3:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$g(4) = 3$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-4:v1",
+          "conceptKeys": [
+            "composite-function"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-4:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$f(x) = 3x$일 때 $f(f(2))$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 18
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-4:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$f(2) = 6$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-5:v1",
+          "conceptKeys": [
+            "inverse-function"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-5:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$f(x) = x + 7$일 때 $f^{-1}(10)$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 3
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-5:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x + 7 = 10$을 풀어요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-6:v1",
+          "conceptKeys": [
+            "inverse-function"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-6:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$f(x) = 5x$일 때 $f^{-1}(20)$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 4
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-6:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$5x = 20$을 풀어요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-7:v1",
+          "conceptKeys": [
+            "inverse-function"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-7:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$f(x) = 2x + 1$일 때 $f^{-1}(9)$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 4
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-7:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$2x + 1 = 9$를 풀어요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-8:v2",
+          "conceptKeys": [
+            "inverse-function"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-8:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "역함수가 없을 수 있는 이유로 옳은 것은 무엇인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "서로 다른 두 값이 같은 값으로 가면 되돌아갈 데를 정할 수 없다"
+              },
+              {
+                "id": "b",
+                "text": "기울기가 음수이면 안 된다"
+              },
+              {
+                "id": "c",
+                "text": "상수항이 있으면 안 된다"
+              },
+              {
+                "id": "d",
+                "text": "언제나 있다"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "서로 다른 두 값이 같은 값으로 가면 되돌아갈 데를 정할 수 없다"
+              },
+              {
+                "id": "b",
+                "text": "기울기가 음수이면 안 된다"
+              },
+              {
+                "id": "c",
+                "text": "상수항이 있으면 안 된다"
+              },
+              {
+                "id": "d",
+                "text": "언제나 있다"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-8:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "되돌아갈 값이 하나로 정해져야 해요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-9:v1",
+          "conceptKeys": [
+            "rational-function"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-9:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$y = \\dfrac{1}{x}$에서 $x = 5$일 때 $y$의 값을 기약분수로 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "rational",
+            "requiredForm": "reduced_fraction"
+          },
+          "gradingSpec": {
+            "kind": "rational",
+            "numerator": 1,
+            "denominator": 5,
+            "requiredForm": "reduced_fraction"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-9:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "분자가 $1$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-10:v2",
+          "conceptKeys": [
+            "rational-function"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-10:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$y = \\dfrac{1}{x-4}$에서 값이 정의되지 않는 $x$를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 4
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-10:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "분모가 $0$이 되는 값이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-11:v1",
+          "conceptKeys": [
+            "rational-function"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-11:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$y = \\dfrac{6}{x}$에서 $x = 3$일 때 $y$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 2
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-11:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$6 \\div 3$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "rational-functions:drill-12:v2",
+          "conceptKeys": [
+            "rational-function"
+          ],
+          "promptContent": [
+            {
+              "blockId": "rational-functions:drill-12:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$y = \\dfrac{1}{x+2}$에서 값이 정의되지 않는 $x$를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": -2
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "rational-functions:drill-12:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "분모 $x+2$가 $0$이 되는 값이에요."
               }
             }
           ],

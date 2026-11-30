@@ -4,7 +4,7 @@
     {
       "key": "polynomial-theorems",
       "title": "다항식과 나머지정리",
-      "summary": "다항식을 수처럼 나누고, 나누지 않고도 나머지를 알아내고, 나머지가 0인 자리를 찾아 삼차 이상의 식을 인수분해해요.",
+      "summary": "다항식을 수처럼 나누고, 나누지 않고도 나머지를 알아내고, 나머지가 0이 되는 값을 찾아 삼차 이상의 식을 인수분해해요.",
       "order": 410,
       "track": "high",
       "lessons": [
@@ -439,7 +439,7 @@
     {
       "public": {
         "lessonKey": "remainder-theorem",
-        "versionId": "remainder-theorem:v3",
+        "versionId": "remainder-theorem:v4",
         "title": "나머지정리: 나누지 않고 나머지를 안다",
         "summary": "나눗셈을 한 줄로 적어 둔 식에 수를 하나 넣어, 나머지를 계산 한 번으로 구해요.",
         "estimatedMinutes": 12,
@@ -455,12 +455,12 @@
       },
       "sections": [
         {
-          "sectionId": "remainder-theorem:explanation:v3",
+          "sectionId": "remainder-theorem:explanation:v4",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "remainder-theorem:explanation:text:v3",
+              "blockId": "remainder-theorem:explanation:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -476,7 +476,7 @@
               }
             },
             {
-              "blockId": "remainder-theorem:explanation:drawing:v3",
+              "blockId": "remainder-theorem:explanation:drawing:v4",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -484,7 +484,7 @@
                 "width": 320,
                 "height": 200,
                 "alt": "항등식에 1을 넣자 x 빼기 1 곱하기 몫 항이 사라지고 나머지만 남는 그림",
-                "caption": "곱해지는 쪽이 0이 되니 그 덩어리가 통째로 사라져요",
+                "caption": "곱해지는 쪽이 0이 되니 그 부분이 통째로 사라져요",
                 "items": [
                   {
                     "kind": "text",
@@ -605,7 +605,7 @@
                     ]
                   },
                   {
-                    "caption": "$0$을 곱한 덩어리는 통째로 사라지고 나머지만 남아요.",
+                    "caption": "$0$을 곱한 부분은 통째로 사라지고 나머지만 남아요.",
                     "changes": [
                       {
                         "id": "mark",
@@ -634,12 +634,12 @@
               }
             },
             {
-              "blockId": "remainder-theorem:explanation:after:v3",
+              "blockId": "remainder-theorem:explanation:after:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
               "payload": {
-                "text": "이 식은 모든 $x$에서 성립해요. 그러니 아무 수나 넣어도 돼요. 하필 $x = 1$을 넣어 볼게요.\n\n$(1-1) = 0$이니 앞의 큰 덩어리가 통째로 사라져요. $f(1) = 0 \\times Q(1) + R = R$이에요.\n\n나머지가 곧 $f(1)$이에요. 나누지 않고 대입 한 번으로 끝났어요.\n\n$f(x)$를 $x - a$로 나눈 나머지가 $f(a)$라는 것, 이것을 나머지정리라고 해요.\n\n넣는 수는 나누는 식을 $0$으로 만드는 수예요. $x + 2$로 나눈다면 $x = -2$이니 $f(-2)$예요.\n\n부호를 뒤집어 읽는다는 것만 조심하면 돼요.",
+                "text": "이 식은 모든 $x$에서 성립해요. 그러니 아무 수나 넣어도 돼요. 하필 $x = 1$을 넣어 볼게요.\n\n$(1-1) = 0$이니 앞의 큰 부분이 통째로 사라져요. $f(1) = 0 \\times Q(1) + R = R$이에요.\n\n나머지가 곧 $f(1)$이에요. 나누지 않고 대입 한 번으로 끝났어요.\n\n$f(x)$를 $x - a$로 나눈 나머지가 $f(a)$라는 것, 이것을 나머지정리라고 해요.\n\n넣는 수는 나누는 식을 $0$으로 만드는 수예요. $x + 2$로 나눈다면 $x = -2$이니 $f(-2)$예요.\n\n부호를 뒤집어 읽는다는 것만 조심하면 돼요.",
                 "definitions": [
                   {
                     "conceptKey": "remainder-theorem",
@@ -652,12 +652,12 @@
           ]
         },
         {
-          "sectionId": "remainder-theorem:example:v3",
+          "sectionId": "remainder-theorem:example:v4",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "remainder-theorem:example:text:v3",
+              "blockId": "remainder-theorem:example:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -673,7 +673,7 @@
               }
             },
             {
-              "blockId": "remainder-theorem:example:after:v3",
+              "blockId": "remainder-theorem:example:after:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -691,12 +691,12 @@
           ]
         },
         {
-          "sectionId": "remainder-theorem:practice:v3",
+          "sectionId": "remainder-theorem:practice:v4",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "remainder-theorem:practice:problems:v3",
+              "blockId": "remainder-theorem:practice:problems:v4",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -713,12 +713,12 @@
           ]
         },
         {
-          "sectionId": "remainder-theorem:check:v3",
+          "sectionId": "remainder-theorem:check:v4",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "remainder-theorem:check:problems:v3",
+              "blockId": "remainder-theorem:check:problems:v4",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -734,17 +734,17 @@
           ]
         },
         {
-          "sectionId": "remainder-theorem:summary:v3",
+          "sectionId": "remainder-theorem:summary:v4",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "remainder-theorem:summary:text:v3",
+              "blockId": "remainder-theorem:summary:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
               "payload": {
-                "text": "$f(x)$를 $x - a$로 나눈 나머지는 $f(a)$예요.\n\n이유는 $f(x) = (x-a)Q(x) + R$에 $x = a$를 넣으면 앞 덩어리가 사라지기 때문이에요.\n\n넣을 수는 나누는 식을 $0$으로 만드는 수예요. $x+2$로 나눈다면 $-2$를 넣어요.\n\n이 수업의 개념은 나머지정리예요. 이름을 눌러 뜻풀이를 다시 읽을 수 있어요.",
+                "text": "$f(x)$를 $x - a$로 나눈 나머지는 $f(a)$예요.\n\n이유는 $f(x) = (x-a)Q(x) + R$에 $x = a$를 넣으면 앞부분이 사라지기 때문이에요.\n\n넣을 수는 나누는 식을 $0$으로 만드는 수예요. $x+2$로 나눈다면 $-2$를 넣어요.\n\n이 수업의 개념은 나머지정리예요. 이름을 눌러 뜻풀이를 다시 읽을 수 있어요.",
                 "definitions": [
                   {
                     "conceptKey": "remainder-theorem",
@@ -769,7 +769,7 @@
     {
       "public": {
         "lessonKey": "factor-theorem",
-        "versionId": "factor-theorem:v4",
+        "versionId": "factor-theorem:v5",
         "title": "인수정리: 나머지가 0이면 인수다",
         "summary": "값이 0이 되는 수를 찾아 삼차 이상의 식을 인수분해하고, 고차방정식의 해까지 얻어요.",
         "estimatedMinutes": 12,
@@ -785,12 +785,12 @@
       },
       "sections": [
         {
-          "sectionId": "factor-theorem:explanation:v4",
+          "sectionId": "factor-theorem:explanation:v5",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "factor-theorem:explanation:text:v4",
+              "blockId": "factor-theorem:explanation:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -806,14 +806,14 @@
               }
             },
             {
-              "blockId": "factor-theorem:explanation:drawing:v4",
+              "blockId": "factor-theorem:explanation:drawing:v5",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
               "payload": {
                 "width": 320,
                 "height": 200,
-                "alt": "삼차식에서 x 빼기 1이 앞으로 떨어져 나오고 남은 이차식이 다시 둘로 갈라지는 그림",
+                "alt": "삼차식에서 x 빼기 1이 앞으로 떨어져 나오고 남은 이차식이 다시 두 일차식의 곱으로 나뉘는 그림",
                 "caption": "값이 0이 되는 수마다 인수가 하나씩 떨어져요",
                 "items": [
                   {
@@ -1036,7 +1036,7 @@
                     ]
                   },
                   {
-                    "caption": "남은 이차식은 아는 방법으로 갈라요. 곱이 $0$이 되는 자리가 해예요.",
+                    "caption": "남은 이차식은 아는 방법으로 인수분해해요. 곱이 $0$이 되는 값이 해예요.",
                     "changes": [
                       {
                         "id": "check",
@@ -1085,7 +1085,7 @@
               }
             },
             {
-              "blockId": "factor-theorem:explanation:after:v4",
+              "blockId": "factor-theorem:explanation:after:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1101,7 +1101,7 @@
               }
             },
             {
-              "blockId": "factor-theorem:explanation:guess:v4",
+              "blockId": "factor-theorem:explanation:guess:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1119,12 +1119,12 @@
           ]
         },
         {
-          "sectionId": "factor-theorem:example:v4",
+          "sectionId": "factor-theorem:example:v5",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "factor-theorem:example:text:v4",
+              "blockId": "factor-theorem:example:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1136,12 +1136,12 @@
           ]
         },
         {
-          "sectionId": "factor-theorem:practice:v4",
+          "sectionId": "factor-theorem:practice:v5",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "factor-theorem:practice:problems:v4",
+              "blockId": "factor-theorem:practice:problems:v5",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1158,12 +1158,12 @@
           ]
         },
         {
-          "sectionId": "factor-theorem:check:v4",
+          "sectionId": "factor-theorem:check:v5",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "factor-theorem:check:problems:v4",
+              "blockId": "factor-theorem:check:problems:v5",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1179,12 +1179,12 @@
           ]
         },
         {
-          "sectionId": "factor-theorem:summary:v4",
+          "sectionId": "factor-theorem:summary:v5",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "factor-theorem:summary:text:v4",
+              "blockId": "factor-theorem:summary:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,

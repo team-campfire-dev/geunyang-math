@@ -46,7 +46,7 @@
     {
       "public": {
         "lessonKey": "representative-value",
-        "versionId": "representative-value:v2",
+        "versionId": "representative-value:v3",
         "title": "대푯값: 하나의 수로 대신 말하기",
         "summary": "평균과 중앙값과 최빈값이 각각 무엇을 대신하는지, 언제 어느 것을 골라야 하는지 봐요.",
         "estimatedMinutes": 11,
@@ -61,12 +61,12 @@
       },
       "sections": [
         {
-          "sectionId": "representative-value:explanation:v2",
+          "sectionId": "representative-value:explanation:v3",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "representative-value:explanation:text:v2",
+              "blockId": "representative-value:explanation:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -82,7 +82,7 @@
               }
             },
             {
-              "blockId": "representative-value:explanation:drawing:v2",
+              "blockId": "representative-value:explanation:drawing:v3",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -474,7 +474,7 @@
               }
             },
             {
-              "blockId": "representative-value:explanation:text-2:v2",
+              "blockId": "representative-value:explanation:text-2:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -490,7 +490,7 @@
               }
             },
             {
-              "blockId": "representative-value:explanation:text-3:v2",
+              "blockId": "representative-value:explanation:text-3:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -513,12 +513,12 @@
           ]
         },
         {
-          "sectionId": "representative-value:example:v2",
+          "sectionId": "representative-value:example:v3",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "representative-value:example:text:v2",
+              "blockId": "representative-value:example:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -536,12 +536,12 @@
           ]
         },
         {
-          "sectionId": "representative-value:practice:v2",
+          "sectionId": "representative-value:practice:v3",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "representative-value:practice:problems:v2",
+              "blockId": "representative-value:practice:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -558,20 +558,20 @@
           ]
         },
         {
-          "sectionId": "representative-value:check:v2",
+          "sectionId": "representative-value:check:v3",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "representative-value:check:problems:v2",
+              "blockId": "representative-value:check:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
               "payload": {
                 "problemSetId": "representative-value:check",
-                "problemSetVersionId": "representative-value:check:v1",
+                "problemSetVersionId": "representative-value:check:v2",
                 "problemVersionIds": [
-                  "representative-value:check-1:v1",
+                  "representative-value:check-1:v2",
                   "representative-value:check-2:v1"
                 ]
               }
@@ -579,12 +579,12 @@
           ]
         },
         {
-          "sectionId": "representative-value:summary:v2",
+          "sectionId": "representative-value:summary:v3",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "representative-value:summary:text:v2",
+              "blockId": "representative-value:summary:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1733,6 +1733,130 @@
               "required": true,
               "payload": {
                 "text": "가운데 자리는 그대로예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "representative-value:check-2:v1",
+          "conceptKeys": [
+            "representative-value"
+          ],
+          "promptContent": [
+            {
+              "blockId": "representative-value:check-2:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "한쪽으로 크게 치우친 자료에서 대푯값으로 알맞은 것은 무엇인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "중앙값"
+              },
+              {
+                "id": "b",
+                "text": "평균"
+              },
+              {
+                "id": "c",
+                "text": "최댓값"
+              },
+              {
+                "id": "d",
+                "text": "합계"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "중앙값"
+              },
+              {
+                "id": "b",
+                "text": "평균"
+              },
+              {
+                "id": "c",
+                "text": "최댓값"
+              },
+              {
+                "id": "d",
+                "text": "합계"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "representative-value:check-2:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "극단적인 값에 끌려가지 않아요."
+              }
+            }
+          ],
+          "solution": [],
+          "misreadings": [
+            {
+              "answer": "b",
+              "misconception": "always-the-mean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "problemSetId": "representative-value:check",
+      "courseKey": "statistics-spread",
+      "name": "대푯값 확인",
+      "versionId": "representative-value:check:v2",
+      "problems": [
+        {
+          "problemVersionId": "representative-value:check-1:v2",
+          "conceptKeys": [
+            "representative-value"
+          ],
+          "promptContent": [
+            {
+              "blockId": "representative-value:check-1:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$4$, $6$, $7$, $8$, $100$의 중앙값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 7
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "representative-value:check-1:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "가운데에 오는 값은 그대로예요."
               }
             }
           ],

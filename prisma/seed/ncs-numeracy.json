@@ -87,7 +87,7 @@
     {
       "public": {
         "lessonKey": "ncs-why",
-        "versionId": "ncs-why:v6",
+        "versionId": "ncs-why:v7",
         "title": "수리능력: 업무에서 숫자와 자료 활용하기",
         "summary": "금액 계산, 평균, 표 읽기, 그래프 만들기의 예를 살펴봐요.",
         "estimatedMinutes": 10,
@@ -99,12 +99,12 @@
       },
       "sections": [
         {
-          "sectionId": "ncs-why:opening:v6",
+          "sectionId": "ncs-why:opening:v7",
           "role": "explanation",
           "title": "업무에서 숫자를 사용하는 방법",
           "contentBlocks": [
             {
-              "blockId": "ncs-why:opening:v6:block:1",
+              "blockId": "ncs-why:opening:v7:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -116,12 +116,12 @@
           ]
         },
         {
-          "sectionId": "ncs-why:areas:v6",
+          "sectionId": "ncs-why:areas:v7",
           "role": "explanation",
           "title": "수리능력의 네 영역",
           "contentBlocks": [
             {
-              "blockId": "ncs-why:areas:v6:block:1",
+              "blockId": "ncs-why:areas:v7:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -137,14 +137,14 @@
               }
             },
             {
-              "blockId": "ncs-why:areas:v6:block:2",
+              "blockId": "ncs-why:areas:v7:block:2",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
               "payload": {
                 "width": 320,
                 "height": 200,
-                "alt": "수리능력을 이루는 네 영역을 네 칸으로 늘어놓고 하나씩 짚는 그림",
+                "alt": "수리능력을 이루는 네 영역을 네 칸으로 늘어놓고 하나씩 살펴보는 그림",
                 "caption": "수리능력의 네 영역을 차례로 살펴봐요",
                 "items": [
                   {
@@ -389,12 +389,12 @@
           ]
         },
         {
-          "sectionId": "ncs-why:example:v6",
+          "sectionId": "ncs-why:example:v7",
           "role": "worked_example",
           "title": "상황에 맞는 계산과 자료 읽기",
           "contentBlocks": [
             {
-              "blockId": "ncs-why:example:v6:block:1",
+              "blockId": "ncs-why:example:v7:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -406,12 +406,12 @@
           ]
         },
         {
-          "sectionId": "ncs-why:try-sort:v6",
+          "sectionId": "ncs-why:try-sort:v7",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "ncs-why:try-sort:v6:block:1",
+              "blockId": "ncs-why:try-sort:v7:block:1",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -427,12 +427,12 @@
           ]
         },
         {
-          "sectionId": "ncs-why:map:v6",
+          "sectionId": "ncs-why:map:v7",
           "role": "explanation",
           "title": "영역별로 확인할 내용",
           "contentBlocks": [
             {
-              "blockId": "ncs-why:map:v6:block:1",
+              "blockId": "ncs-why:map:v7:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -442,7 +442,7 @@
               }
             },
             {
-              "blockId": "ncs-why:map:v6:block:2",
+              "blockId": "ncs-why:map:v7:block:2",
               "kind": "core.table",
               "typeVersion": 1,
               "required": true,
@@ -498,12 +498,12 @@
           ]
         },
         {
-          "sectionId": "ncs-why:try-more:v6",
+          "sectionId": "ncs-why:try-more:v7",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "ncs-why:try-more:v6:block:1",
+              "blockId": "ncs-why:try-more:v7:block:1",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -518,12 +518,12 @@
           ]
         },
         {
-          "sectionId": "ncs-why:check:v6",
+          "sectionId": "ncs-why:check:v7",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "ncs-why:check:v6:block:1",
+              "blockId": "ncs-why:check:v7:block:1",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -539,12 +539,12 @@
           ]
         },
         {
-          "sectionId": "ncs-why:summary:v6",
+          "sectionId": "ncs-why:summary:v7",
           "role": "summary",
           "title": "배운 것 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "ncs-why:summary:v6:block:1",
+              "blockId": "ncs-why:summary:v7:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1497,7 +1497,7 @@
     {
       "public": {
         "lessonKey": "ncs-chart-basics",
-        "versionId": "ncs-chart-basics:v6",
+        "versionId": "ncs-chart-basics:v7",
         "title": "도표분석 시작하기: 그래프와 비율 읽기",
         "summary": "그래프를 목적에 맞게 고르고, 증가율과 퍼센트포인트를 구별해요.",
         "estimatedMinutes": 20,
@@ -1514,12 +1514,12 @@
       },
       "sections": [
         {
-          "sectionId": "ncs-chart-basics:overview:v6",
+          "sectionId": "ncs-chart-basics:overview:v7",
           "role": "explanation",
           "title": "표와 그래프에서 정보 찾기",
           "contentBlocks": [
             {
-              "blockId": "ncs-chart-basics:overview:v6:block:1",
+              "blockId": "ncs-chart-basics:overview:v7:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1537,12 +1537,12 @@
           ]
         },
         {
-          "sectionId": "ncs-chart-basics:kinds:v6",
+          "sectionId": "ncs-chart-basics:kinds:v7",
           "role": "explanation",
           "title": "자료의 목적에 맞는 그래프 고르기",
           "contentBlocks": [
             {
-              "blockId": "ncs-chart-basics:kinds:v6:block:1",
+              "blockId": "ncs-chart-basics:kinds:v7:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1558,14 +1558,14 @@
               }
             },
             {
-              "blockId": "ncs-chart-basics:kinds:v6:block:2",
+              "blockId": "ncs-chart-basics:kinds:v7:block:2",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
               "payload": {
                 "width": 320,
                 "height": 200,
-                "alt": "꺾은선·막대·원그래프를 나란히 그려 각각 언제 쓰는지 짚는 그림",
+                "alt": "꺾은선·막대·원그래프를 나란히 그려 각각 언제 쓰는지 보여 주는 그림",
                 "caption": "전달할 내용에 맞게 그래프를 골라요",
                 "items": [
                   {
@@ -1828,12 +1828,12 @@
           ]
         },
         {
-          "sectionId": "ncs-chart-basics:try-kinds:v6",
+          "sectionId": "ncs-chart-basics:try-kinds:v7",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "ncs-chart-basics:try-kinds:v6:block:1",
+              "blockId": "ncs-chart-basics:try-kinds:v7:block:1",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1849,12 +1849,12 @@
           ]
         },
         {
-          "sectionId": "ncs-chart-basics:pitfalls:v6",
+          "sectionId": "ncs-chart-basics:pitfalls:v7",
           "role": "explanation",
           "title": "40% 깎고 또 40% 깎으면 얼마나 깎인 걸까",
           "contentBlocks": [
             {
-              "blockId": "ncs-chart-basics:pitfalls:v6:block:1",
+              "blockId": "ncs-chart-basics:pitfalls:v7:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1866,12 +1866,12 @@
           ]
         },
         {
-          "sectionId": "ncs-chart-basics:base:v6",
+          "sectionId": "ncs-chart-basics:base:v7",
           "role": "explanation",
           "title": "증가율과 퍼센트포인트 구별하기",
           "contentBlocks": [
             {
-              "blockId": "ncs-chart-basics:base:v6:block:1",
+              "blockId": "ncs-chart-basics:base:v7:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1883,12 +1883,12 @@
           ]
         },
         {
-          "sectionId": "ncs-chart-basics:try-rate:v6",
+          "sectionId": "ncs-chart-basics:try-rate:v7",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "ncs-chart-basics:try-rate:v6:block:1",
+              "blockId": "ncs-chart-basics:try-rate:v7:block:1",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1903,12 +1903,12 @@
           ]
         },
         {
-          "sectionId": "ncs-chart-basics:example:v6",
+          "sectionId": "ncs-chart-basics:example:v7",
           "role": "worked_example",
           "title": "표로 확인할 수 있는 정보 구별하기",
           "contentBlocks": [
             {
-              "blockId": "ncs-chart-basics:example:v6:block:1",
+              "blockId": "ncs-chart-basics:example:v7:block:1",
               "kind": "core.table",
               "typeVersion": 1,
               "required": true,
@@ -1949,7 +1949,7 @@
               }
             },
             {
-              "blockId": "ncs-chart-basics:example:v6:block:2",
+              "blockId": "ncs-chart-basics:example:v7:block:2",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1961,12 +1961,12 @@
           ]
         },
         {
-          "sectionId": "ncs-chart-basics:check:v6",
+          "sectionId": "ncs-chart-basics:check:v7",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "ncs-chart-basics:check:v6:block:1",
+              "blockId": "ncs-chart-basics:check:v7:block:1",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1982,12 +1982,12 @@
           ]
         },
         {
-          "sectionId": "ncs-chart-basics:summary:v6",
+          "sectionId": "ncs-chart-basics:summary:v7",
           "role": "summary",
           "title": "배운 것 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "ncs-chart-basics:summary:v6:block:1",
+              "blockId": "ncs-chart-basics:summary:v7:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,

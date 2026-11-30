@@ -947,7 +947,7 @@
     {
       "public": {
         "lessonKey": "percentage-of",
-        "versionId": "percentage-of:v2",
+        "versionId": "percentage-of:v3",
         "title": "비율만큼의 양: 할인과 이자",
         "summary": "기준량에 비율을 곱해 깎이는 양과 내는 양을 구해요.",
         "estimatedMinutes": 10,
@@ -963,12 +963,12 @@
       },
       "sections": [
         {
-          "sectionId": "percentage-of:explanation:v2",
+          "sectionId": "percentage-of:explanation:v3",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "percentage-of:explanation:text:v2",
+              "blockId": "percentage-of:explanation:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -994,7 +994,7 @@
               }
             },
             {
-              "blockId": "percentage-of:explanation:drawing:v2",
+              "blockId": "percentage-of:explanation:drawing:v3",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -1002,7 +1002,7 @@
                 "width": 320,
                 "height": 200,
                 "alt": "전체 열 칸 중 세 칸이 할인, 일곱 칸이 내는 금액인 막대",
-                "caption": "깎이는 양과 내는 양을 갈라서 본다",
+                "caption": "깎이는 양과 내는 양을 따로 본다",
                 "items": [
                   {
                     "kind": "strip",
@@ -1122,12 +1122,12 @@
           ]
         },
         {
-          "sectionId": "percentage-of:example:v2",
+          "sectionId": "percentage-of:example:v3",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "percentage-of:example:text:v2",
+              "blockId": "percentage-of:example:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1145,12 +1145,12 @@
           ]
         },
         {
-          "sectionId": "percentage-of:practice:v2",
+          "sectionId": "percentage-of:practice:v3",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "percentage-of:practice:problems:v2",
+              "blockId": "percentage-of:practice:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1167,12 +1167,12 @@
           ]
         },
         {
-          "sectionId": "percentage-of:check:v2",
+          "sectionId": "percentage-of:check:v3",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "percentage-of:check:problems:v2",
+              "blockId": "percentage-of:check:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1188,12 +1188,12 @@
           ]
         },
         {
-          "sectionId": "percentage-of:summary:v2",
+          "sectionId": "percentage-of:summary:v3",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "percentage-of:summary:text:v2",
+              "blockId": "percentage-of:summary:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,

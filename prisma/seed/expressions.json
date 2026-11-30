@@ -61,7 +61,7 @@
     {
       "public": {
         "lessonKey": "variable-expression",
-        "versionId": "variable-expression:v1",
+        "versionId": "variable-expression:v2",
         "title": "문자로 나타내기: 모르는 수에 이름 붙이기",
         "summary": "아직 모르는 수를 문자로 세워 식을 만들고, 항과 계수라는 이름으로 그 식을 읽어요.",
         "estimatedMinutes": 10,
@@ -77,17 +77,17 @@
       },
       "sections": [
         {
-          "sectionId": "variable-expression:explanation:v1",
+          "sectionId": "variable-expression:explanation:v2",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "variable-expression:explanation:text:v1",
+              "blockId": "variable-expression:explanation:text:v2",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
               "payload": {
-                "text": "연필 한 자루가 500원이에요. 3자루면 $500 \\times 3$원, 5자루면 $500 \\times 5$원이죠. 자루 수만 바뀌고 나머지는 그대로예요.\n\n바뀌는 자리에 글자를 하나 세워 두면 이 규칙을 한 줄로 적을 수 있어요. 자루 수를 $x$라 하면 값은 $500 \\times x$원이고, 줄여서 $500x$라고 써요. 곱셈 기호는 생략하고 수를 문자 앞에 적는 것이 약속이에요.\n\n$500x$처럼 덧셈과 뺄셈으로 더 쪼갤 수 없는 덩어리 하나를 항이라고 해요. $3x+2$는 $3x$와 $2$로 끊어지니 항이 둘이에요. 그리고 항에서 문자 앞에 붙은 수를 계수라고 하는데, $3x$의 계수는 $3$이에요.\n\n$x$가 특별한 수인 것은 아니에요. 3이 들어갈 수도 있고 $-2$가 들어갈 수도 있는, 아직 정해지지 않은 수일 뿐이에요.",
+                "text": "연필 한 자루가 500원이에요. 3자루면 $500 \\times 3$원, 5자루면 $500 \\times 5$원이죠. 자루 수만 바뀌고 나머지는 그대로예요.\n\n바뀌는 수를 글자 하나로 써 두면 이 규칙을 한 줄로 적을 수 있어요. 자루 수를 $x$라 하면 값은 $500 \\times x$원이고, 줄여서 $500x$라고 써요. 곱셈 기호는 생략하고 수를 문자 앞에 적는 것이 약속이에요.\n\n$500x$처럼 덧셈과 뺄셈으로 더 쪼갤 수 없는 부분 하나를 항이라고 해요. $3x+2$는 $3x$와 $2$로 끊어지니 항이 둘이에요. 그리고 항에서 문자 앞에 붙은 수를 계수라고 하는데, $3x$의 계수는 $3$이에요.\n\n$x$가 특별한 수인 것은 아니에요. 3이 들어갈 수도 있고 $-2$가 들어갈 수도 있는, 아직 정해지지 않은 수일 뿐이에요.",
                 "definitions": [
                   {
                     "conceptKey": "variable",
@@ -108,7 +108,7 @@
               }
             },
             {
-              "blockId": "variable-expression:explanation:drawing:v1",
+              "blockId": "variable-expression:explanation:drawing:v2",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -116,7 +116,7 @@
                 "width": 320,
                 "height": 200,
                 "alt": "연필 세 자루, 다섯 자루, 그리고 자루 수를 문자로 둔 식이 차례로 나타나는 그림",
-                "caption": "바뀌는 자리에 문자를 세운다",
+                "caption": "바뀌는 수를 문자로 쓴다",
                 "items": [
                   {
                     "kind": "text",
@@ -337,17 +337,17 @@
           ]
         },
         {
-          "sectionId": "variable-expression:example:v1",
+          "sectionId": "variable-expression:example:v2",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "variable-expression:example:text:v1",
+              "blockId": "variable-expression:example:text:v2",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
               "payload": {
-                "text": "한 권에 $a$원인 공책 4권과 800원짜리 필통 하나를 샀을 때 낸 돈을 식으로 써 볼게요.\n\n공책값은 $a \\times 4$인데, 수를 앞에 적기로 했으니 $4a$라고 씁니다. 여기에 필통값 800원을 더하면 $4a + 800$이에요.\n\n이 식의 항은 $4a$와 $800$ 둘이에요. $+$에서 끊으면 두 덩어리가 되니까요. $4a$의 계수는 $4$이고, $800$은 문자가 없는 항이라 계수라는 말을 쓰지 않아요.\n\n$-x$처럼 수가 안 보이는 경우도 있어요. 이건 $-1 \\times x$를 줄여 쓴 것이라 계수가 $-1$이에요. 안 보인다고 없는 것이 아니라 $1$이 숨어 있는 거예요.",
+                "text": "한 권에 $a$원인 공책 4권과 800원짜리 필통 하나를 샀을 때 낸 돈을 식으로 써 볼게요.\n\n공책값은 $a \\times 4$인데, 수를 앞에 적기로 했으니 $4a$라고 씁니다. 여기에 필통값 800원을 더하면 $4a + 800$이에요.\n\n이 식의 항은 $4a$와 $800$ 둘이에요. $+$에서 끊으면 두 부분이 되니까요. $4a$의 계수는 $4$이고, $800$은 문자가 없는 항이라 계수라는 말을 쓰지 않아요.\n\n$-x$처럼 수가 안 보이는 경우도 있어요. 이건 $-1 \\times x$를 줄여 쓴 것이라 계수가 $-1$이에요. 안 보인다고 없는 것이 아니라 $1$이 숨어 있는 거예요.",
                 "definitions": [
                   {
                     "conceptKey": "term",
@@ -365,12 +365,12 @@
           ]
         },
         {
-          "sectionId": "variable-expression:practice:v1",
+          "sectionId": "variable-expression:practice:v2",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "variable-expression:practice:problems:v1",
+              "blockId": "variable-expression:practice:problems:v2",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -387,12 +387,12 @@
           ]
         },
         {
-          "sectionId": "variable-expression:check:v1",
+          "sectionId": "variable-expression:check:v2",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "variable-expression:check:problems:v1",
+              "blockId": "variable-expression:check:problems:v2",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -408,17 +408,17 @@
           ]
         },
         {
-          "sectionId": "variable-expression:summary:v1",
+          "sectionId": "variable-expression:summary:v2",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "variable-expression:summary:text:v1",
+              "blockId": "variable-expression:summary:text:v2",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
               "payload": {
-                "text": "바뀌는 수의 자리에 문자를 세우면 규칙을 한 줄로 적을 수 있어요. 곱셈 기호는 생략하고 수를 앞에 씁니다.\n\n식을 $+$와 $-$에서 끊은 덩어리가 항이고, 항에서 문자 앞에 붙은 수가 계수예요. $x$의 계수는 보이지 않아도 $1$이에요.\n\n이 수업의 개념은 문자, 항, 계수예요. 이름을 눌러 뜻풀이를 다시 읽을 수 있어요.",
+                "text": "바뀌는 수를 문자로 쓰면 규칙을 한 줄로 적을 수 있어요. 곱셈 기호는 생략하고 수를 앞에 씁니다.\n\n식을 $+$와 $-$에서 끊은 부분이 항이고, 항에서 문자 앞에 붙은 수가 계수예요. $x$의 계수는 보이지 않아도 $1$이에요.\n\n이 수업의 개념은 문자, 항, 계수예요. 이름을 눌러 뜻풀이를 다시 읽을 수 있어요.",
                 "definitions": [
                   {
                     "conceptKey": "term",

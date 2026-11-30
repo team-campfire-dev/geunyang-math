@@ -46,7 +46,7 @@
     {
       "public": {
         "lessonKey": "polyhedron",
-        "versionId": "polyhedron:v4",
+        "versionId": "polyhedron:v5",
         "title": "다면체와 회전체: 면으로 둘러싸인 것과 돌려서 만든 것",
         "summary": "입체도형을 두 종류로 나누고, 이름이 무엇을 말하는지 읽어요.",
         "estimatedMinutes": 10,
@@ -61,12 +61,12 @@
       },
       "sections": [
         {
-          "sectionId": "polyhedron:explanation:v4",
+          "sectionId": "polyhedron:explanation:v5",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "polyhedron:explanation:text:v4",
+              "blockId": "polyhedron:explanation:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -82,7 +82,7 @@
               }
             },
             {
-              "blockId": "polyhedron:explanation:prism:v4",
+              "blockId": "polyhedron:explanation:prism:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -92,7 +92,7 @@
               }
             },
             {
-              "blockId": "polyhedron:explanation:regular:v4",
+              "blockId": "polyhedron:explanation:regular:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -108,7 +108,7 @@
               }
             },
             {
-              "blockId": "polyhedron:explanation:revolution:v4",
+              "blockId": "polyhedron:explanation:revolution:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -124,7 +124,7 @@
               }
             },
             {
-              "blockId": "polyhedron:explanation:drawing:v4",
+              "blockId": "polyhedron:explanation:drawing:v5",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -260,7 +260,7 @@
                     ]
                   },
                   {
-                    "caption": "축을 끼고 돌려 봐요. 위아래 변이 지나간 자리가 원을 그려요.",
+                    "caption": "축을 끼고 돌려 봐요. 위아래 변이 돌며 원을 그려요.",
                     "changes": [
                       {
                         "id": "sheet",
@@ -334,12 +334,12 @@
           ]
         },
         {
-          "sectionId": "polyhedron:example:v4",
+          "sectionId": "polyhedron:example:v5",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "polyhedron:example:text:v4",
+              "blockId": "polyhedron:example:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -357,34 +357,34 @@
           ]
         },
         {
-          "sectionId": "polyhedron:practice:v4",
+          "sectionId": "polyhedron:practice:v5",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "polyhedron:practice:problems:v4",
+              "blockId": "polyhedron:practice:problems:v5",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
               "payload": {
                 "problemSetId": "polyhedron:practice",
-                "problemSetVersionId": "polyhedron:practice:v1",
+                "problemSetVersionId": "polyhedron:practice:v2",
                 "problemVersionIds": [
                   "polyhedron:practice-1:v1",
                   "polyhedron:practice-2:v1",
-                  "polyhedron:practice-3:v1"
+                  "polyhedron:practice-3:v2"
                 ]
               }
             }
           ]
         },
         {
-          "sectionId": "polyhedron:check:v4",
+          "sectionId": "polyhedron:check:v5",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "polyhedron:check:problems:v4",
+              "blockId": "polyhedron:check:problems:v5",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -400,12 +400,12 @@
           ]
         },
         {
-          "sectionId": "polyhedron:summary:v4",
+          "sectionId": "polyhedron:summary:v5",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "polyhedron:summary:text:v4",
+              "blockId": "polyhedron:summary:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -425,10 +425,10 @@
       ],
       "review": {
         "problemSetId": "polyhedron:review",
-        "problemSetVersionId": "polyhedron:review:v1",
+        "problemSetVersionId": "polyhedron:review:v2",
         "problemVersionIds": [
           "polyhedron:homework-1:v1",
-          "polyhedron:homework-2:v1"
+          "polyhedron:homework-2:v2"
         ]
       }
     },
@@ -2033,6 +2033,161 @@
       ]
     },
     {
+      "problemSetId": "polyhedron:practice",
+      "courseKey": "solid-figures",
+      "name": "다면체와 회전체 연습",
+      "versionId": "polyhedron:practice:v2",
+      "problems": [
+        {
+          "problemVersionId": "polyhedron:practice-1:v1",
+          "conceptKeys": [
+            "polyhedron"
+          ],
+          "promptContent": [
+            {
+              "blockId": "polyhedron:practice-1:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "오각기둥의 면은 몇 개인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 7
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "polyhedron:practice-1:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "밑면 둘에 옆면 다섯이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "polyhedron:practice-2:v1",
+          "conceptKeys": [
+            "polyhedron"
+          ],
+          "promptContent": [
+            {
+              "blockId": "polyhedron:practice-2:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "오각기둥의 꼭짓점은 몇 개인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 10
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "polyhedron:practice-2:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "밑면마다 다섯씩이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "polyhedron:practice-3:v2",
+          "conceptKeys": [
+            "polyhedron"
+          ],
+          "promptContent": [
+            {
+              "blockId": "polyhedron:practice-3:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "직사각형을 한 변을 축으로 돌리면 어떤 입체가 되나요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "원기둥"
+              },
+              {
+                "id": "b",
+                "text": "원뿔"
+              },
+              {
+                "id": "c",
+                "text": "구"
+              },
+              {
+                "id": "d",
+                "text": "각기둥"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "원기둥"
+              },
+              {
+                "id": "b",
+                "text": "원뿔"
+              },
+              {
+                "id": "c",
+                "text": "구"
+              },
+              {
+                "id": "d",
+                "text": "각기둥"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "polyhedron:practice-3:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "돌면서 그리는 모양을 떠올려 보세요."
+              }
+            }
+          ],
+          "solution": []
+        }
+      ]
+    },
+    {
       "problemSetId": "polyhedron:check",
       "courseKey": "solid-figures",
       "name": "다면체와 회전체 확인",
@@ -2225,6 +2380,124 @@
               "required": true,
               "payload": {
                 "text": "한 바퀴 돌아 나온 자리예요."
+              }
+            }
+          ],
+          "solution": []
+        }
+      ]
+    },
+    {
+      "problemSetId": "polyhedron:review",
+      "courseKey": "solid-figures",
+      "name": "다면체와 회전체 복습",
+      "versionId": "polyhedron:review:v2",
+      "problems": [
+        {
+          "problemVersionId": "polyhedron:homework-1:v1",
+          "conceptKeys": [
+            "polyhedron"
+          ],
+          "promptContent": [
+            {
+              "blockId": "polyhedron:homework-1:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "육각뿔의 면은 몇 개인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 7
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "polyhedron:homework-1:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "밑면 하나에 옆면 여섯이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "polyhedron:homework-2:v2",
+          "conceptKeys": [
+            "polyhedron"
+          ],
+          "promptContent": [
+            {
+              "blockId": "polyhedron:homework-2:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "회전체를 축에 수직으로 자른 면의 모양은 무엇인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "원"
+              },
+              {
+                "id": "b",
+                "text": "직사각형"
+              },
+              {
+                "id": "c",
+                "text": "삼각형"
+              },
+              {
+                "id": "d",
+                "text": "자를 때마다 다르다"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "원"
+              },
+              {
+                "id": "b",
+                "text": "직사각형"
+              },
+              {
+                "id": "c",
+                "text": "삼각형"
+              },
+              {
+                "id": "d",
+                "text": "자를 때마다 다르다"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "polyhedron:homework-2:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "한 바퀴 돌며 그린 모양이에요."
               }
             }
           ],
@@ -3056,6 +3329,862 @@
               "required": true,
               "payload": {
                 "text": "지나간 자리를 떠올려 보세요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-6:v1",
+          "conceptKeys": [
+            "polyhedron"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-6:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "직각삼각형을 한 변을 축으로 돌리면 어떤 입체가 되나요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "원뿔"
+              },
+              {
+                "id": "b",
+                "text": "원기둥"
+              },
+              {
+                "id": "c",
+                "text": "구"
+              },
+              {
+                "id": "d",
+                "text": "각기둥"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "원뿔"
+              },
+              {
+                "id": "b",
+                "text": "원기둥"
+              },
+              {
+                "id": "c",
+                "text": "구"
+              },
+              {
+                "id": "d",
+                "text": "각기둥"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-6:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "한 점으로 모여요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-7:v1",
+          "conceptKeys": [
+            "polyhedron"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-7:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "오각뿔의 모서리는 몇 개인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 10
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-7:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$2n$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-8:v1",
+          "conceptKeys": [
+            "surface-area"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-8:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "한 모서리가 $3$인 정육면체의 겉넓이를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 54
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-8:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$9$인 면이 여섯이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-9:v1",
+          "conceptKeys": [
+            "surface-area"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-9:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "가로 $2$, 세로 $3$, 높이 $4$인 직육면체의 겉넓이를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 52
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-9:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$2 \\times (6 + 12 + 8)$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-10:v1",
+          "conceptKeys": [
+            "surface-area"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-10:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "밑면의 반지름이 $2$, 높이가 $5$인 원기둥의 옆넓이가 $a\\pi$일 때 $a$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 20
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-10:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "둘레 $4\\pi$에 높이 $5$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-11:v1",
+          "conceptKeys": [
+            "surface-area"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-11:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "반지름이 $3$인 구의 겉넓이가 $a\\pi$일 때 $a$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 36
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-11:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$4r^2$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-12:v1",
+          "conceptKeys": [
+            "surface-area"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-12:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "기둥의 옆면을 펼치면 어떤 도형이 되나요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "직사각형"
+              },
+              {
+                "id": "b",
+                "text": "부채꼴"
+              },
+              {
+                "id": "c",
+                "text": "삼각형"
+              },
+              {
+                "id": "d",
+                "text": "원"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "직사각형"
+              },
+              {
+                "id": "b",
+                "text": "부채꼴"
+              },
+              {
+                "id": "c",
+                "text": "삼각형"
+              },
+              {
+                "id": "d",
+                "text": "원"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-12:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "가로가 밑면의 둘레예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-13:v1",
+          "conceptKeys": [
+            "surface-area"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-13:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "밑면이 한 변 $5$인 정사각형이고 높이가 $4$인 사각기둥의 옆넓이를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 80
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-13:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "둘레 $20$에 높이 $4$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-14:v1",
+          "conceptKeys": [
+            "volume"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-14:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "가로 $2$, 세로 $3$, 높이 $4$인 직육면체의 부피를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 24
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-14:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$2 \\times 3 \\times 4$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-15:v1",
+          "conceptKeys": [
+            "volume"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-15:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "한 모서리가 $4$인 정육면체의 부피를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 64
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-15:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$4^3$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-16:v1",
+          "conceptKeys": [
+            "volume"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-16:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "밑면의 반지름이 $2$, 높이가 $9$인 원기둥의 부피가 $a\\pi$일 때 $a$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 36
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-16:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "밑넓이 $4\\pi$에 높이 $9$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-17:v1",
+          "conceptKeys": [
+            "volume"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-17:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "밑넓이가 $30$이고 높이가 $8$인 각기둥의 부피를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 240
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-17:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "밑넓이 곱하기 높이예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-18:v1",
+          "conceptKeys": [
+            "volume"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-18:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "밑넓이가 $30$이고 높이가 $8$인 각뿔의 부피를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 80
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-18:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "기둥의 $\\dfrac{1}{3}$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-19:v1",
+          "conceptKeys": [
+            "volume"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-19:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "반지름이 $6$인 구의 부피가 $a\\pi$일 때 $a$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 288
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-19:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$\\dfrac{4}{3} \\times 216$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-20:v1",
+          "conceptKeys": [
+            "volume"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-20:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "길이가 세 배가 되면 부피는 몇 배가 되나요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 27
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-20:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "길이가 세 번 들어 있어요."
+              }
+            }
+          ],
+          "solution": []
+        }
+      ]
+    },
+    {
+      "problemSetId": "solid-figures:drill",
+      "courseKey": "solid-figures",
+      "name": "입체도형 모아 풀기",
+      "versionId": "solid-figures:drill:v2",
+      "problems": [
+        {
+          "problemVersionId": "solid-figures:drill-1:v1",
+          "conceptKeys": [
+            "polyhedron"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-1:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "삼각기둥의 면은 몇 개인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 5
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-1:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "밑면 둘에 옆면 셋이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-2:v1",
+          "conceptKeys": [
+            "polyhedron"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-2:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "사각뿔의 꼭짓점은 몇 개인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 5
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-2:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "밑면 넷에 꼭대기 하나예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-3:v1",
+          "conceptKeys": [
+            "polyhedron"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-3:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "육각기둥의 모서리는 몇 개인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 18
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-3:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$3n$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-4:v1",
+          "conceptKeys": [
+            "polyhedron"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-4:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "정다면체는 모두 몇 가지인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 5
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-4:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "다섯 가지뿐이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "solid-figures:drill-5:v2",
+          "conceptKeys": [
+            "polyhedron"
+          ],
+          "promptContent": [
+            {
+              "blockId": "solid-figures:drill-5:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "반원을 지름을 축으로 돌리면 어떤 입체가 되나요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "구"
+              },
+              {
+                "id": "b",
+                "text": "원기둥"
+              },
+              {
+                "id": "c",
+                "text": "원뿔"
+              },
+              {
+                "id": "d",
+                "text": "각뿔"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "구"
+              },
+              {
+                "id": "b",
+                "text": "원기둥"
+              },
+              {
+                "id": "c",
+                "text": "원뿔"
+              },
+              {
+                "id": "d",
+                "text": "각뿔"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "solid-figures:drill-5:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "돌면서 그리는 모양을 떠올려 보세요."
               }
             }
           ],
