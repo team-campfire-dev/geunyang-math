@@ -385,7 +385,7 @@
     {
       "public": {
         "lessonKey": "special-angles",
-        "versionId": "special-angles:v2",
+        "versionId": "special-angles:v3",
         "title": "특별한 각의 삼각비: 외우지 않고 그려서",
         "summary": "30도, 45도, 60도의 삼각비를 정삼각형과 정사각형에서 끌어내고, 0도와 90도까지 봐요.",
         "estimatedMinutes": 12,
@@ -401,12 +401,12 @@
       },
       "sections": [
         {
-          "sectionId": "special-angles:explanation:v2",
+          "sectionId": "special-angles:explanation:v3",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "special-angles:explanation:text:v2",
+              "blockId": "special-angles:explanation:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -427,7 +427,7 @@
               }
             },
             {
-              "blockId": "special-angles:explanation:drawing:v2",
+              "blockId": "special-angles:explanation:drawing:v3",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -738,7 +738,7 @@
               }
             },
             {
-              "blockId": "special-angles:explanation:text-2:v2",
+              "blockId": "special-angles:explanation:text-2:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -754,7 +754,7 @@
               }
             },
             {
-              "blockId": "special-angles:explanation:text-3:v2",
+              "blockId": "special-angles:explanation:text-3:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -766,12 +766,12 @@
           ]
         },
         {
-          "sectionId": "special-angles:example:v2",
+          "sectionId": "special-angles:example:v3",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "special-angles:example:text:v2",
+              "blockId": "special-angles:example:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -789,20 +789,20 @@
           ]
         },
         {
-          "sectionId": "special-angles:practice:v2",
+          "sectionId": "special-angles:practice:v3",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "special-angles:practice:problems:v2",
+              "blockId": "special-angles:practice:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
               "payload": {
                 "problemSetId": "special-angles:practice",
-                "problemSetVersionId": "special-angles:practice:v1",
+                "problemSetVersionId": "special-angles:practice:v2",
                 "problemVersionIds": [
-                  "special-angles:practice-1:v1",
+                  "special-angles:practice-1:v2",
                   "special-angles:practice-2:v1",
                   "special-angles:practice-3:v1"
                 ]
@@ -811,12 +811,12 @@
           ]
         },
         {
-          "sectionId": "special-angles:check:v2",
+          "sectionId": "special-angles:check:v3",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "special-angles:check:problems:v2",
+              "blockId": "special-angles:check:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -832,12 +832,12 @@
           ]
         },
         {
-          "sectionId": "special-angles:summary:v2",
+          "sectionId": "special-angles:summary:v3",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "special-angles:summary:text:v2",
+              "blockId": "special-angles:summary:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1640,6 +1640,170 @@
               "required": true,
               "payload": {
                 "text": "정삼각형을 반으로 갈라요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "special-angles:practice-2:v1",
+          "conceptKeys": [
+            "special-angles"
+          ],
+          "promptContent": [
+            {
+              "blockId": "special-angles:practice-2:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$\\tan 45°$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 1
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "special-angles:practice-2:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "맞변과 밑변이 같아요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "special-angles:practice-3:v1",
+          "conceptKeys": [
+            "special-angles"
+          ],
+          "promptContent": [
+            {
+              "blockId": "special-angles:practice-3:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$\\sin 30°$와 값이 같은 것은 무엇인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\\cos 60°$"
+              },
+              {
+                "id": "b",
+                "text": "$\\cos 30°$"
+              },
+              {
+                "id": "c",
+                "text": "$\\tan 60°$"
+              },
+              {
+                "id": "d",
+                "text": "$\\sin 60°$"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\\cos 60°$"
+              },
+              {
+                "id": "b",
+                "text": "$\\cos 30°$"
+              },
+              {
+                "id": "c",
+                "text": "$\\tan 60°$"
+              },
+              {
+                "id": "d",
+                "text": "$\\sin 60°$"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "special-angles:practice-3:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "두 각을 더하면 $90°$예요."
+              }
+            }
+          ],
+          "solution": [],
+          "misreadings": [
+            {
+              "answer": "b",
+              "misconception": "complement-ignored"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "problemSetId": "special-angles:practice",
+      "courseKey": "trigonometry",
+      "name": "특별한 각 연습",
+      "versionId": "special-angles:practice:v2",
+      "problems": [
+        {
+          "problemVersionId": "special-angles:practice-1:v2",
+          "conceptKeys": [
+            "special-angles"
+          ],
+          "promptContent": [
+            {
+              "blockId": "special-angles:practice-1:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$\\sin 30°$의 값을 기약분수로 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "rational",
+            "requiredForm": "reduced_fraction"
+          },
+          "gradingSpec": {
+            "kind": "rational",
+            "numerator": 1,
+            "denominator": 2,
+            "requiredForm": "reduced_fraction"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "special-angles:practice-1:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "정삼각형을 반으로 나눠요."
               }
             }
           ],
@@ -2567,6 +2731,853 @@
               "required": true,
               "payload": {
                 "text": "정삼각형을 반으로 갈라요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-9:v1",
+          "conceptKeys": [
+            "special-angles"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-9:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$\\cos 60°$의 값을 기약분수로 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "rational",
+            "requiredForm": "reduced_fraction"
+          },
+          "gradingSpec": {
+            "kind": "rational",
+            "numerator": 1,
+            "denominator": 2,
+            "requiredForm": "reduced_fraction"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-9:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$\\sin 30°$과 같아요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-10:v1",
+          "conceptKeys": [
+            "special-angles"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-10:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$\\tan 45°$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 1
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-10:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "맞변과 밑변이 같아요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-11:v1",
+          "conceptKeys": [
+            "special-angles"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-11:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$\\sin 90°$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 1
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-11:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "맞변이 빗변과 같아져요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-12:v1",
+          "conceptKeys": [
+            "special-angles"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-12:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$\\cos 90°$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 0
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-12:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "밑변이 사라져요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-13:v1",
+          "conceptKeys": [
+            "special-angles"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-13:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$\\sin 0°$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 0
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-13:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "맞변이 사라져요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-14:v1",
+          "conceptKeys": [
+            "special-angles"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-14:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$2\\sin 30° + 2\\cos 60°$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 2
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-14:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$1 + 1$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-15:v1",
+          "conceptKeys": [
+            "trig-use"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-15:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "빗변이 $10$이고 한 예각이 $30°$인 직각삼각형에서 그 각의 맞은편 변의 길이를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 5
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-15:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "빗변의 절반이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-16:v1",
+          "conceptKeys": [
+            "trig-use"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-16:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "빗변이 $14$이고 한 예각이 $30°$인 직각삼각형에서 그 각의 맞은편 변의 길이를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 7
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-16:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "빗변의 절반이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-17:v1",
+          "conceptKeys": [
+            "trig-use"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-17:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "밑변이 $9$이고 밑각이 $45°$인 직각삼각형의 높이를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 9
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-17:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$\\tan 45° = 1$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-18:v1",
+          "conceptKeys": [
+            "trig-use"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-18:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "두 변이 $6$과 $8$이고 그 사이 각이 $30°$인 삼각형의 넓이를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 12
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-18:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$\\frac{1}{2}ab\\sin C$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-19:v1",
+          "conceptKeys": [
+            "trig-use"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-19:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "두 변이 $5$와 $8$이고 그 사이 각이 $30°$인 삼각형의 넓이를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 10
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-19:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$\\frac{1}{2} \\times 40 \\times \\frac{1}{2}$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-20:v1",
+          "conceptKeys": [
+            "trig-use"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-20:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "두 변과 그 사이 각으로 삼각형의 넓이를 구할 때 쓰는 삼각비는 무엇인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "사인"
+              },
+              {
+                "id": "b",
+                "text": "코사인"
+              },
+              {
+                "id": "c",
+                "text": "탄젠트"
+              },
+              {
+                "id": "d",
+                "text": "쓸 수 없다"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "사인"
+              },
+              {
+                "id": "b",
+                "text": "코사인"
+              },
+              {
+                "id": "c",
+                "text": "탄젠트"
+              },
+              {
+                "id": "d",
+                "text": "쓸 수 없다"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-20:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "높이가 $b\\sin C$예요."
+              }
+            }
+          ],
+          "solution": []
+        }
+      ]
+    },
+    {
+      "problemSetId": "trigonometry:drill",
+      "courseKey": "trigonometry",
+      "name": "삼각비 모아 풀기",
+      "versionId": "trigonometry:drill:v2",
+      "problems": [
+        {
+          "problemVersionId": "trigonometry:drill-1:v1",
+          "conceptKeys": [
+            "trig-ratio"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-1:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "세 변이 $3$, $4$, $5$인 직각삼각형에서 $3$의 맞은편 각을 $A$라 할 때 $\\sin A$를 기약분수로 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "rational",
+            "requiredForm": "reduced_fraction"
+          },
+          "gradingSpec": {
+            "kind": "rational",
+            "numerator": 3,
+            "denominator": 5,
+            "requiredForm": "reduced_fraction"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-1:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "맞변÷빗변이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-2:v1",
+          "conceptKeys": [
+            "trig-ratio"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-2:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "같은 삼각형에서 $\\cos A$를 기약분수로 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "rational",
+            "requiredForm": "reduced_fraction"
+          },
+          "gradingSpec": {
+            "kind": "rational",
+            "numerator": 4,
+            "denominator": 5,
+            "requiredForm": "reduced_fraction"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-2:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "밑변÷빗변이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-3:v1",
+          "conceptKeys": [
+            "trig-ratio"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-3:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "같은 삼각형에서 $\\tan A$를 기약분수로 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "rational",
+            "requiredForm": "reduced_fraction"
+          },
+          "gradingSpec": {
+            "kind": "rational",
+            "numerator": 3,
+            "denominator": 4,
+            "requiredForm": "reduced_fraction"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-3:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "맞변÷밑변이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-4:v1",
+          "conceptKeys": [
+            "trig-ratio"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-4:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "세 변이 $5$, $12$, $13$인 직각삼각형에서 가장 작은 각을 $A$라 할 때 $\\sin A$를 기약분수로 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "rational",
+            "requiredForm": "reduced_fraction"
+          },
+          "gradingSpec": {
+            "kind": "rational",
+            "numerator": 5,
+            "denominator": 13,
+            "requiredForm": "reduced_fraction"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-4:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "가장 짧은 변이 맞변이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-5:v1",
+          "conceptKeys": [
+            "trig-ratio"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-5:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$\\sin A = \\frac{3}{5}$인 직각삼각형에서 $\\cos A$를 기약분수로 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "rational",
+            "requiredForm": "reduced_fraction"
+          },
+          "gradingSpec": {
+            "kind": "rational",
+            "numerator": 4,
+            "denominator": 5,
+            "requiredForm": "reduced_fraction"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-5:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "밑변은 $25 - 9$로 구해요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-6:v1",
+          "conceptKeys": [
+            "trig-ratio"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-6:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$\\tan A = 1$일 때 $\\angle A$는 몇 도인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 45
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-6:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "맞변과 밑변이 같아요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "trigonometry:drill-7:v1",
+          "conceptKeys": [
+            "trig-ratio"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-7:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "삼각비의 값을 정하는 것은 무엇인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "각의 크기"
+              },
+              {
+                "id": "b",
+                "text": "삼각형의 크기"
+              },
+              {
+                "id": "c",
+                "text": "넓이"
+              },
+              {
+                "id": "d",
+                "text": "둘레"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "각의 크기"
+              },
+              {
+                "id": "b",
+                "text": "삼각형의 크기"
+              },
+              {
+                "id": "c",
+                "text": "넓이"
+              },
+              {
+                "id": "d",
+                "text": "둘레"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-7:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "닮음이라 크기와는 상관없어요."
+              }
+            }
+          ],
+          "solution": [],
+          "misreadings": [
+            {
+              "answer": "b",
+              "misconception": "ratio-depends-on-size"
+            }
+          ]
+        },
+        {
+          "problemVersionId": "trigonometry:drill-8:v2",
+          "conceptKeys": [
+            "special-angles"
+          ],
+          "promptContent": [
+            {
+              "blockId": "trigonometry:drill-8:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$\\sin 30°$의 값을 기약분수로 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "rational",
+            "requiredForm": "reduced_fraction"
+          },
+          "gradingSpec": {
+            "kind": "rational",
+            "numerator": 1,
+            "denominator": 2,
+            "requiredForm": "reduced_fraction"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "trigonometry:drill-8:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "정삼각형을 반으로 나눠요."
               }
             }
           ],

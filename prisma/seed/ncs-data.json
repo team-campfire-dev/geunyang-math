@@ -2220,11 +2220,11 @@
               "required": true,
               "payload": {
                 "problemSetId": "ncs-graph:practice",
-                "problemSetVersionId": "ncs-graph:practice:v3",
+                "problemSetVersionId": "ncs-graph:practice:v4",
                 "problemVersionIds": [
-                  "ncs-graph:practice-1:v2",
-                  "ncs-graph:practice-2:v2",
-                  "ncs-graph:practice-3:v3"
+                  "ncs-graph:practice-1:v3",
+                  "ncs-graph:practice-2:v3",
+                  "ncs-graph:practice-3:v4"
                 ]
               }
             }
@@ -2242,10 +2242,10 @@
               "required": true,
               "payload": {
                 "problemSetId": "ncs-graph:check",
-                "problemSetVersionId": "ncs-graph:check:v3",
+                "problemSetVersionId": "ncs-graph:check:v4",
                 "problemVersionIds": [
                   "ncs-graph:check-1:v2",
-                  "ncs-graph:check-2:v3"
+                  "ncs-graph:check-2:v4"
                 ]
               }
             }
@@ -15437,6 +15437,1007 @@
       ]
     },
     {
+      "problemSetId": "ncs-graph:practice",
+      "courseKey": "ncs-data",
+      "name": "그래프 읽기 연습",
+      "versionId": "ncs-graph:practice:v4",
+      "problems": [
+        {
+          "problemVersionId": "ncs-graph:practice-1:v3",
+          "conceptKeys": [
+            "graph-reading"
+          ],
+          "promptContent": [
+            {
+              "blockId": "ncs-graph:practice-1:v3:promptContent:1",
+              "kind": "core.scene",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "width": 320,
+                "height": 225,
+                "alt": "1월부터 5월까지 판매량은 14, 20, 18, 32, 35이고 단위는 천 개입니다.",
+                "caption": "월별 판매량이에요. 각 점에 정확한 값을 표시했어요.",
+                "items": [
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 180,
+                    "x2": 305,
+                    "y2": 180,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 184,
+                    "text": "0",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 150,
+                    "x2": 305,
+                    "y2": 150,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 154,
+                    "text": "10",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 120,
+                    "x2": 305,
+                    "y2": 120,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 124,
+                    "text": "20",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 90,
+                    "x2": 305,
+                    "y2": 90,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 94,
+                    "text": "30",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 60,
+                    "x2": 305,
+                    "y2": 60,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 64,
+                    "text": "40",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 55,
+                    "x2": 42,
+                    "y2": 180,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 65,
+                    "cy": 138,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 65,
+                    "y": 129,
+                    "text": "14",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 65,
+                    "y": 202,
+                    "text": "1월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 117,
+                    "cy": 120,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 117,
+                    "y": 111,
+                    "text": "20",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 117,
+                    "y": 202,
+                    "text": "2월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 169,
+                    "cy": 126,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 169,
+                    "y": 117,
+                    "text": "18",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 169,
+                    "y": 202,
+                    "text": "3월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 221,
+                    "cy": 84,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 221,
+                    "y": 75,
+                    "text": "32",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 221,
+                    "y": 202,
+                    "text": "4월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 273,
+                    "cy": 75,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 273,
+                    "y": 66,
+                    "text": "35",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 273,
+                    "y": 202,
+                    "text": "5월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 65,
+                    "y1": 138,
+                    "x2": 117,
+                    "y2": 120,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 117,
+                    "y1": 120,
+                    "x2": 169,
+                    "y2": 126,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 169,
+                    "y1": 126,
+                    "x2": 221,
+                    "y2": 84,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 221,
+                    "y1": 84,
+                    "x2": 273,
+                    "y2": 75,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 48,
+                    "y": 28,
+                    "text": "단위: 천 개",
+                    "size": 12,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            {
+              "blockId": "ncs-graph:practice-1:v3:promptContent:2",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "그래프의 세로축 눈금 한 칸의 간격을 ‘천 개’ 단위로 써 주세요. 숫자만 입력하세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 10
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "ncs-graph:practice-1:v3:hints:1",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "이웃한 눈금값의 차이를 읽어요."
+              }
+            }
+          ],
+          "solution": [
+            {
+              "blockId": "ncs-graph:practice-1:v3:solution:1",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$10-0=10$, $20-10=10$이에요. 따라서 눈금 한 칸은 10이에요."
+              }
+            }
+          ]
+        },
+        {
+          "problemVersionId": "ncs-graph:practice-2:v3",
+          "conceptKeys": [
+            "graph-reading"
+          ],
+          "promptContent": [
+            {
+              "blockId": "ncs-graph:practice-2:v3:promptContent:1",
+              "kind": "core.scene",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "width": 320,
+                "height": 225,
+                "alt": "1월부터 5월까지 판매량은 14, 20, 18, 32, 35이고 단위는 천 개입니다.",
+                "caption": "월별 판매량이에요. 각 점에 정확한 값을 표시했어요.",
+                "items": [
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 180,
+                    "x2": 305,
+                    "y2": 180,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 184,
+                    "text": "0",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 150,
+                    "x2": 305,
+                    "y2": 150,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 154,
+                    "text": "10",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 120,
+                    "x2": 305,
+                    "y2": 120,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 124,
+                    "text": "20",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 90,
+                    "x2": 305,
+                    "y2": 90,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 94,
+                    "text": "30",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 60,
+                    "x2": 305,
+                    "y2": 60,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 64,
+                    "text": "40",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 55,
+                    "x2": 42,
+                    "y2": 180,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 65,
+                    "cy": 138,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 65,
+                    "y": 129,
+                    "text": "14",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 65,
+                    "y": 202,
+                    "text": "1월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 117,
+                    "cy": 120,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 117,
+                    "y": 111,
+                    "text": "20",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 117,
+                    "y": 202,
+                    "text": "2월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 169,
+                    "cy": 126,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 169,
+                    "y": 117,
+                    "text": "18",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 169,
+                    "y": 202,
+                    "text": "3월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 221,
+                    "cy": 84,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 221,
+                    "y": 75,
+                    "text": "32",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 221,
+                    "y": 202,
+                    "text": "4월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 273,
+                    "cy": 75,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 273,
+                    "y": 66,
+                    "text": "35",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 273,
+                    "y": 202,
+                    "text": "5월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 65,
+                    "y1": 138,
+                    "x2": 117,
+                    "y2": 120,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 117,
+                    "y1": 120,
+                    "x2": 169,
+                    "y2": 126,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 169,
+                    "y1": 126,
+                    "x2": 221,
+                    "y2": 84,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 221,
+                    "y1": 84,
+                    "x2": 273,
+                    "y2": 75,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 48,
+                    "y": 28,
+                    "text": "단위: 천 개",
+                    "size": 12,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            {
+              "blockId": "ncs-graph:practice-2:v3:promptContent:2",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "그래프에서 2월의 판매량은 몇 개인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 20000
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "ncs-graph:practice-2:v3:hints:1",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "2월 점의 표시값을 읽고 천 개 단위로 바꿔요."
+              }
+            }
+          ],
+          "solution": [
+            {
+              "blockId": "ncs-graph:practice-2:v3:solution:1",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "2월 점의 표시값은 20이고 단위는 천 개예요. $20\\times1{,}000=20{,}000$개예요."
+              }
+            }
+          ]
+        },
+        {
+          "problemVersionId": "ncs-graph:practice-3:v4",
+          "conceptKeys": [
+            "graph-reading"
+          ],
+          "promptContent": [
+            {
+              "blockId": "ncs-graph:practice-3:v4:promptContent:1",
+              "kind": "core.scene",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "width": 320,
+                "height": 225,
+                "alt": "1월부터 5월까지 판매량은 14, 20, 18, 32, 35이고 단위는 천 개입니다.",
+                "caption": "월별 판매량이에요. 각 점에 정확한 값을 표시했어요.",
+                "items": [
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 180,
+                    "x2": 305,
+                    "y2": 180,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 184,
+                    "text": "0",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 150,
+                    "x2": 305,
+                    "y2": 150,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 154,
+                    "text": "10",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 120,
+                    "x2": 305,
+                    "y2": 120,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 124,
+                    "text": "20",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 90,
+                    "x2": 305,
+                    "y2": 90,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 94,
+                    "text": "30",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 60,
+                    "x2": 305,
+                    "y2": 60,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 64,
+                    "text": "40",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 55,
+                    "x2": 42,
+                    "y2": 180,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 65,
+                    "cy": 138,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 65,
+                    "y": 129,
+                    "text": "14",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 65,
+                    "y": 202,
+                    "text": "1월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 117,
+                    "cy": 120,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 117,
+                    "y": 111,
+                    "text": "20",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 117,
+                    "y": 202,
+                    "text": "2월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 169,
+                    "cy": 126,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 169,
+                    "y": 117,
+                    "text": "18",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 169,
+                    "y": 202,
+                    "text": "3월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 221,
+                    "cy": 84,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 221,
+                    "y": 75,
+                    "text": "32",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 221,
+                    "y": 202,
+                    "text": "4월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 273,
+                    "cy": 75,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 273,
+                    "y": 66,
+                    "text": "35",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 273,
+                    "y": 202,
+                    "text": "5월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 65,
+                    "y1": 138,
+                    "x2": 117,
+                    "y2": 120,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 117,
+                    "y1": 120,
+                    "x2": 169,
+                    "y2": 126,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 169,
+                    "y1": 126,
+                    "x2": 221,
+                    "y2": 84,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 221,
+                    "y1": 84,
+                    "x2": 273,
+                    "y2": 75,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 48,
+                    "y": 28,
+                    "text": "단위: 천 개",
+                    "size": 12,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            {
+              "blockId": "ncs-graph:practice-3:v4:promptContent:2",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "판매량이 가장 많이 늘어난 구간은 어디인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "3월→4월"
+              },
+              {
+                "id": "b",
+                "text": "1월→2월"
+              },
+              {
+                "id": "c",
+                "text": "2월→3월"
+              },
+              {
+                "id": "d",
+                "text": "4월→5월"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "3월→4월"
+              },
+              {
+                "id": "b",
+                "text": "1월→2월"
+              },
+              {
+                "id": "c",
+                "text": "2월→3월"
+              },
+              {
+                "id": "d",
+                "text": "4월→5월"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "ncs-graph:practice-3:v4:hints:1",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "각 구간의 끝값에서 시작값을 빼 보세요."
+              }
+            }
+          ],
+          "solution": [
+            {
+              "blockId": "ncs-graph:practice-3:v4:solution:1",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "각 구간의 증가량은 6, -2, 14, 3천 개예요. 가장 큰 증가량은 14천 개이므로 3월→4월이에요. 가장 높은 점인 5월을 고르는 것과 달라요."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "problemSetId": "ncs-graph:check",
       "courseKey": "ncs-data",
       "name": "그래프 읽기 확인",
@@ -15927,6 +16928,508 @@
           "solution": [
             {
               "blockId": "ncs-graph:check-2:v3:solution:1",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$35\\div14=2.5$배예요. $5/2$배로 써도 같아요. 21은 두 달 값의 차이이며 배수를 나타내는 답이 아니에요."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "problemSetId": "ncs-graph:check",
+      "courseKey": "ncs-data",
+      "name": "그래프 읽기 확인",
+      "versionId": "ncs-graph:check:v4",
+      "problems": [
+        {
+          "problemVersionId": "ncs-graph:check-1:v2",
+          "conceptKeys": [
+            "graph-reading"
+          ],
+          "promptContent": [
+            {
+              "blockId": "ncs-graph:check-1:v2:promptContent:1",
+              "kind": "core.scene",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "width": 320,
+                "height": 225,
+                "caption": "상품별 판매량을 쌓은 누적 막대그래프",
+                "alt": "누적 막대그래프입니다. 아래 A상품 구간은 0에서 40, 위 B상품 구간은 40에서 100까지이고 단위는 개입니다.",
+                "items": [
+                  {
+                    "kind": "line",
+                    "x1": 65,
+                    "y1": 180,
+                    "x2": 255,
+                    "y2": 180,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 65,
+                    "y1": 40,
+                    "x2": 65,
+                    "y2": 180,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "rect",
+                    "x": 120,
+                    "y": 124,
+                    "width": 70,
+                    "height": 56,
+                    "fill": "fill-soft",
+                    "stroke": "ink"
+                  },
+                  {
+                    "kind": "rect",
+                    "x": 120,
+                    "y": 40,
+                    "width": 70,
+                    "height": 84,
+                    "fill": "fill",
+                    "stroke": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 55,
+                    "y": 184.0,
+                    "text": "0",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 55,
+                    "y": 156.0,
+                    "text": "20",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 55,
+                    "y": 128.0,
+                    "text": "40",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 55,
+                    "y": 100.0,
+                    "text": "60",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 55,
+                    "y": 72.0,
+                    "text": "80",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 55,
+                    "y": 44.0,
+                    "text": "100",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 205,
+                    "y": 157,
+                    "text": "A상품",
+                    "size": 13
+                  },
+                  {
+                    "kind": "text",
+                    "x": 205,
+                    "y": 88,
+                    "text": "B상품",
+                    "size": 13
+                  },
+                  {
+                    "kind": "text",
+                    "x": 70,
+                    "y": 22,
+                    "text": "단위: 개",
+                    "size": 12
+                  },
+                  {
+                    "kind": "text",
+                    "x": 155,
+                    "y": 204,
+                    "text": "하루 판매량",
+                    "size": 13,
+                    "anchor": "middle"
+                  }
+                ]
+              }
+            },
+            {
+              "blockId": "ncs-graph:check-1:v2:promptContent:2",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "누적 막대그래프에서 B상품의 판매량은 몇 개인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 60
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "ncs-graph:check-1:v2:hints:1",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "B구간 위쪽과 아래쪽 경계의 값을 읽어 빼요."
+              }
+            }
+          ],
+          "solution": [
+            {
+              "blockId": "ncs-graph:check-1:v2:solution:1",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "위 경계는 100, 아래 경계는 40이에요. 따라서 B상품은 $100-40=60$개예요. 100은 A와 B의 합계예요."
+              }
+            }
+          ]
+        },
+        {
+          "problemVersionId": "ncs-graph:check-2:v4",
+          "conceptKeys": [
+            "graph-reading"
+          ],
+          "promptContent": [
+            {
+              "blockId": "ncs-graph:check-2:v4:promptContent:1",
+              "kind": "core.scene",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "width": 320,
+                "height": 225,
+                "alt": "1월부터 5월까지 판매량은 14, 20, 18, 32, 35이고 단위는 천 개입니다.",
+                "caption": "월별 판매량이에요. 각 점에 정확한 값을 표시했어요.",
+                "items": [
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 180,
+                    "x2": 305,
+                    "y2": 180,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 184,
+                    "text": "0",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 150,
+                    "x2": 305,
+                    "y2": 150,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 154,
+                    "text": "10",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 120,
+                    "x2": 305,
+                    "y2": 120,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 124,
+                    "text": "20",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 90,
+                    "x2": 305,
+                    "y2": 90,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 94,
+                    "text": "30",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 60,
+                    "x2": 305,
+                    "y2": 60,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 32,
+                    "y": 64,
+                    "text": "40",
+                    "size": 12,
+                    "anchor": "end"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 42,
+                    "y1": 55,
+                    "x2": 42,
+                    "y2": 180,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 65,
+                    "cy": 138,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 65,
+                    "y": 129,
+                    "text": "14",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 65,
+                    "y": 202,
+                    "text": "1월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 117,
+                    "cy": 120,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 117,
+                    "y": 111,
+                    "text": "20",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 117,
+                    "y": 202,
+                    "text": "2월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 169,
+                    "cy": 126,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 169,
+                    "y": 117,
+                    "text": "18",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 169,
+                    "y": 202,
+                    "text": "3월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 221,
+                    "cy": 84,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 221,
+                    "y": 75,
+                    "text": "32",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 221,
+                    "y": 202,
+                    "text": "4월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "ellipse",
+                    "cx": 273,
+                    "cy": 75,
+                    "rx": 3,
+                    "ry": 3,
+                    "fill": "ink"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 273,
+                    "y": 66,
+                    "text": "35",
+                    "size": 13,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 273,
+                    "y": 202,
+                    "text": "5월",
+                    "size": 12,
+                    "anchor": "middle"
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 65,
+                    "y1": 138,
+                    "x2": 117,
+                    "y2": 120,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 117,
+                    "y1": 120,
+                    "x2": 169,
+                    "y2": 126,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 169,
+                    "y1": 126,
+                    "x2": 221,
+                    "y2": 84,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "line",
+                    "x1": 221,
+                    "y1": 84,
+                    "x2": 273,
+                    "y2": 75,
+                    "stroke": "ink",
+                    "strokeWidth": 1
+                  },
+                  {
+                    "kind": "text",
+                    "x": 48,
+                    "y": 28,
+                    "text": "단위: 천 개",
+                    "size": 12,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            {
+              "blockId": "ncs-graph:check-2:v4:promptContent:2",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "그래프에서 5월 판매량은 1월의 몇 배인가요? 소수나 분수로 써도 좋아요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "rational"
+          },
+          "gradingSpec": {
+            "kind": "rational",
+            "numerator": 5,
+            "denominator": 2
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "ncs-graph:check-2:v4:hints:1",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "5월 값을 기준인 1월 값으로 나눠요."
+              }
+            }
+          ],
+          "solution": [
+            {
+              "blockId": "ncs-graph:check-2:v4:solution:1",
               "kind": "core.rich_text",
               "typeVersion": 1,
               "required": true,

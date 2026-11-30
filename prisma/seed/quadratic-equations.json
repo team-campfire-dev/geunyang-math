@@ -56,7 +56,7 @@
     {
       "public": {
         "lessonKey": "quadratic-equation",
-        "versionId": "quadratic-equation:v3",
+        "versionId": "quadratic-equation:v4",
         "title": "이차방정식과 그 해: 곱이 0이 될 때",
         "summary": "차수가 둘인 방정식을 만나고, 곱이 0이 되는 경우를 찾아 인수분해로 풀어요.",
         "estimatedMinutes": 12,
@@ -73,12 +73,12 @@
       },
       "sections": [
         {
-          "sectionId": "quadratic-equation:explanation:v3",
+          "sectionId": "quadratic-equation:explanation:v4",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "quadratic-equation:explanation:text:v3",
+              "blockId": "quadratic-equation:explanation:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -99,7 +99,7 @@
               }
             },
             {
-              "blockId": "quadratic-equation:explanation:text-2:v3",
+              "blockId": "quadratic-equation:explanation:text-2:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -120,7 +120,7 @@
               }
             },
             {
-              "blockId": "quadratic-equation:explanation:drawing:v3",
+              "blockId": "quadratic-equation:explanation:drawing:v4",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -381,7 +381,7 @@
               }
             },
             {
-              "blockId": "quadratic-equation:explanation:text-3:v3",
+              "blockId": "quadratic-equation:explanation:text-3:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -399,12 +399,12 @@
           ]
         },
         {
-          "sectionId": "quadratic-equation:example:v3",
+          "sectionId": "quadratic-equation:example:v4",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "quadratic-equation:example:text:v3",
+              "blockId": "quadratic-equation:example:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -422,55 +422,55 @@
           ]
         },
         {
-          "sectionId": "quadratic-equation:practice:v3",
+          "sectionId": "quadratic-equation:practice:v4",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "quadratic-equation:practice:problems:v3",
+              "blockId": "quadratic-equation:practice:problems:v4",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
               "payload": {
                 "problemSetId": "quadratic-equation:practice",
-                "problemSetVersionId": "quadratic-equation:practice:v1",
+                "problemSetVersionId": "quadratic-equation:practice:v2",
                 "problemVersionIds": [
                   "quadratic-equation:practice-1:v1",
-                  "quadratic-equation:practice-2:v1",
-                  "quadratic-equation:practice-3:v1"
+                  "quadratic-equation:practice-2:v2",
+                  "quadratic-equation:practice-3:v2"
                 ]
               }
             }
           ]
         },
         {
-          "sectionId": "quadratic-equation:check:v3",
+          "sectionId": "quadratic-equation:check:v4",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "quadratic-equation:check:problems:v3",
+              "blockId": "quadratic-equation:check:problems:v4",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
               "payload": {
                 "problemSetId": "quadratic-equation:check",
-                "problemSetVersionId": "quadratic-equation:check:v1",
+                "problemSetVersionId": "quadratic-equation:check:v2",
                 "problemVersionIds": [
                   "quadratic-equation:check-1:v1",
-                  "quadratic-equation:check-2:v1"
+                  "quadratic-equation:check-2:v2"
                 ]
               }
             }
           ]
         },
         {
-          "sectionId": "quadratic-equation:summary:v3",
+          "sectionId": "quadratic-equation:summary:v4",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "quadratic-equation:summary:text:v3",
+              "blockId": "quadratic-equation:summary:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1499,6 +1499,161 @@
       ]
     },
     {
+      "problemSetId": "quadratic-equation:practice",
+      "courseKey": "quadratic-equations",
+      "name": "이차방정식 연습",
+      "versionId": "quadratic-equation:practice:v2",
+      "problems": [
+        {
+          "problemVersionId": "quadratic-equation:practice-1:v1",
+          "conceptKeys": [
+            "quadratic-equation"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equation:practice-1:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "다음 중 이차방정식인 것은 무엇인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "$x^2 - 3x + 1 = 0$"
+              },
+              {
+                "id": "b",
+                "text": "$2x + 5 = 0$"
+              },
+              {
+                "id": "c",
+                "text": "$x^3 = 8$"
+              },
+              {
+                "id": "d",
+                "text": "$\\frac{1}{x} = 2$"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "$x^2 - 3x + 1 = 0$"
+              },
+              {
+                "id": "b",
+                "text": "$2x + 5 = 0$"
+              },
+              {
+                "id": "c",
+                "text": "$x^3 = 8$"
+              },
+              {
+                "id": "d",
+                "text": "$\\frac{1}{x} = 2$"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equation:practice-1:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "문자의 가장 높은 차수가 $2$인 것을 찾아요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equation:practice-2:v2",
+          "conceptKeys": [
+            "zero-product"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equation:practice-2:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$(x-2)(x+3) = 0$의 해 중 양수인 것을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 2
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equation:practice-2:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x - 2 = 0$인 경우를 보세요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equation:practice-3:v2",
+          "conceptKeys": [
+            "zero-product"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equation:practice-3:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x(x-5) = 0$의 해 중 $0$이 아닌 것을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 5
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equation:practice-3:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x - 5 = 0$인 경우를 보세요."
+              }
+            }
+          ],
+          "solution": []
+        }
+      ]
+    },
+    {
       "problemSetId": "quadratic-equation:check",
       "courseKey": "quadratic-equations",
       "name": "이차방정식 확인",
@@ -1573,6 +1728,88 @@
               "required": true,
               "payload": {
                 "text": "$x + 4 = 0$인 갈래를 보세요."
+              }
+            }
+          ],
+          "solution": []
+        }
+      ]
+    },
+    {
+      "problemSetId": "quadratic-equation:check",
+      "courseKey": "quadratic-equations",
+      "name": "이차방정식 확인",
+      "versionId": "quadratic-equation:check:v2",
+      "problems": [
+        {
+          "problemVersionId": "quadratic-equation:check-1:v1",
+          "conceptKeys": [
+            "quadratic-equation"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equation:check-1:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x = 3$이 $x^2 - 5x + a = 0$의 해일 때 $a$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 6
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equation:check-1:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x$ 자리에 $3$을 넣으면 $9 - 15 + a = 0$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equation:check-2:v2",
+          "conceptKeys": [
+            "zero-product"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equation:check-2:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$(2x-1)(x+4) = 0$의 해 중 정수인 것을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": -4
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equation:check-2:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x + 4 = 0$인 경우를 보세요."
               }
             }
           ],
@@ -2558,6 +2795,858 @@
               "required": true,
               "payload": {
                 "text": "$x + 8 = 0$인 갈래를 보세요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-8:v1",
+          "conceptKeys": [
+            "zero-product"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-8:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$(3x-6)(x-5) = 0$의 두 해를 더하면 얼마인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 7
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-8:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "두 해는 $2$와 $5$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-9:v1",
+          "conceptKeys": [
+            "zero-product"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-9:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$(x+2)(x+9) = 0$의 해 중 큰 것을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": -2
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-9:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "두 해는 $-2$와 $-9$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-10:v1",
+          "conceptKeys": [
+            "zero-product"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-10:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x^2 + 5x + 4 = 0$의 해 중 큰 것을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": -1
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-10:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$(x+1)(x+4) = 0$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-11:v1",
+          "conceptKeys": [
+            "completing-square"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-11:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x^2 = 49$의 해 중 양수인 것을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 7
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-11:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "제곱해서 $49$가 되는 수예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-12:v1",
+          "conceptKeys": [
+            "completing-square"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-12:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$(x-5)^2 = 16$의 해 중 큰 것을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 9
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-12:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x - 5 = \\pm 4$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-13:v1",
+          "conceptKeys": [
+            "completing-square"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-13:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x^2 + 12x + a$가 완전제곱식이 되도록 하는 $a$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 36
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-13:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$12$의 절반을 제곱해요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-14:v1",
+          "conceptKeys": [
+            "completing-square"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-14:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x^2 - 8x + a$가 완전제곱식이 되도록 하는 $a$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 16
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-14:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$-8$의 절반은 $-4$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-15:v1",
+          "conceptKeys": [
+            "completing-square"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-15:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$(x+1)^2 = 4$의 해 중 작은 것을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": -3
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-15:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x + 1 = -2$인 쪽이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-16:v1",
+          "conceptKeys": [
+            "discriminant"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-16:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x^2 + 6x + 5 = 0$에서 $b^2 - 4ac$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 16
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-16:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$36 - 20$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-17:v1",
+          "conceptKeys": [
+            "discriminant"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-17:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x^2 + 2x + 3 = 0$의 해는 몇 개인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "없다"
+              },
+              {
+                "id": "b",
+                "text": "한 개"
+              },
+              {
+                "id": "c",
+                "text": "두 개"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "없다"
+              },
+              {
+                "id": "b",
+                "text": "한 개"
+              },
+              {
+                "id": "c",
+                "text": "두 개"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-17:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "판별식 $4 - 12$가 음수예요."
+              }
+            }
+          ],
+          "solution": [],
+          "misreadings": [
+            {
+              "answer": "c",
+              "misconception": "always-two-roots"
+            }
+          ]
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-18:v1",
+          "conceptKeys": [
+            "discriminant"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-18:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x^2 - 6x + 9 = 0$의 해는 몇 개인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "없다"
+              },
+              {
+                "id": "b",
+                "text": "한 개"
+              },
+              {
+                "id": "c",
+                "text": "두 개"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "없다"
+              },
+              {
+                "id": "b",
+                "text": "한 개"
+              },
+              {
+                "id": "c",
+                "text": "두 개"
+              }
+            ],
+            "correct": "b"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-18:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "판별식이 $0$이에요."
+              }
+            }
+          ],
+          "solution": [],
+          "misreadings": [
+            {
+              "answer": "c",
+              "misconception": "always-two-roots"
+            }
+          ]
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-19:v1",
+          "conceptKeys": [
+            "quadratic-formula"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-19:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x^2 - 7x + 12 = 0$의 해 중 큰 것을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 4
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-19:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "판별식은 $49 - 48 = 1$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-20:v1",
+          "conceptKeys": [
+            "quadratic-formula"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-20:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$2x^2 - 5x + 2 = 0$의 해 중 정수인 것을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 2
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-20:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "판별식은 $25 - 16 = 9$예요."
+              }
+            }
+          ],
+          "solution": []
+        }
+      ]
+    },
+    {
+      "problemSetId": "quadratic-equations:drill",
+      "courseKey": "quadratic-equations",
+      "name": "이차방정식 모아 풀기",
+      "versionId": "quadratic-equations:drill:v2",
+      "problems": [
+        {
+          "problemVersionId": "quadratic-equations:drill-1:v1",
+          "conceptKeys": [
+            "quadratic-equation"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-1:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "다음 중 이차방정식인 것은 무엇인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "$x^2 = 4x$"
+              },
+              {
+                "id": "b",
+                "text": "$3x - 1 = 0$"
+              },
+              {
+                "id": "c",
+                "text": "$x^3 + x = 0$"
+              },
+              {
+                "id": "d",
+                "text": "$2x + y = 5$"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "$x^2 = 4x$"
+              },
+              {
+                "id": "b",
+                "text": "$3x - 1 = 0$"
+              },
+              {
+                "id": "c",
+                "text": "$x^3 + x = 0$"
+              },
+              {
+                "id": "d",
+                "text": "$2x + y = 5$"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-1:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "옮겨 정리했을 때 가장 높은 차수가 $2$인 것이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-2:v1",
+          "conceptKeys": [
+            "quadratic-equation"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-2:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x = 2$가 $x^2 + ax - 6 = 0$의 해일 때 $a$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 1
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-2:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$4 + 2a - 6 = 0$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-3:v1",
+          "conceptKeys": [
+            "quadratic-equation"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-3:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x^2 = 7x$의 해 중 $0$이 아닌 것을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 7
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-3:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "이항한 뒤 $x$를 빼내요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-4:v1",
+          "conceptKeys": [
+            "quadratic-equation"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-4:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x^2 - 9 = 0$의 해 중 음수인 것을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": -3
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-4:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$(x+3)(x-3) = 0$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-5:v2",
+          "conceptKeys": [
+            "quadratic-equation"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-5:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$(x-4)^2 = 0$의 해를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 4
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-5:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "두 일차방정식이 같은 답을 내놓는 중근이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-6:v2",
+          "conceptKeys": [
+            "zero-product"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-6:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$(x-6)(x+1) = 0$의 해 중 양수인 것을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 6
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-6:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x - 6 = 0$인 경우를 보세요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "quadratic-equations:drill-7:v2",
+          "conceptKeys": [
+            "zero-product"
+          ],
+          "promptContent": [
+            {
+              "blockId": "quadratic-equations:drill-7:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x(x+8) = 0$의 해 중 $0$이 아닌 것을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": -8
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "quadratic-equations:drill-7:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$x + 8 = 0$인 경우를 보세요."
               }
             }
           ],

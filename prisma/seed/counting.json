@@ -3401,6 +3401,878 @@
           "solution": []
         }
       ]
+    },
+    {
+      "problemSetId": "counting:drill",
+      "courseKey": "counting",
+      "name": "경우의 수 모아 풀기",
+      "versionId": "counting:drill:v2",
+      "problems": [
+        {
+          "problemVersionId": "counting:drill-1:v1",
+          "conceptKeys": [
+            "counting-rule"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-1:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "윗옷 $4$벌과 바지 $3$벌로 입을 수 있는 옷차림은 몇 가지인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 12
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-1:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "둘 다 골라야 하니 곱해요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "counting:drill-2:v1",
+          "conceptKeys": [
+            "counting-rule"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-2:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "버스 $2$개 노선과 지하철 $4$개 노선 중 하나로 갈 때 가는 방법은 몇 가지인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 6
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-2:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "둘 중 하나이니 더해요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "counting:drill-3:v1",
+          "conceptKeys": [
+            "counting-rule"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-3:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "동전 하나와 주사위 하나를 함께 던질 때 나올 수 있는 경우는 몇 가지인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 12
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-3:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$2 \\times 6$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "counting:drill-4:v1",
+          "conceptKeys": [
+            "counting-rule"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-4:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "동전 네 개를 던질 때 나올 수 있는 경우는 몇 가지인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 16
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-4:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$2$를 네 번 곱해요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "counting:drill-5:v1",
+          "conceptKeys": [
+            "counting-rule"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-5:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "주사위 하나를 던질 때 $3$의 배수 또는 $4$ 이상이 나오는 경우는 몇 가지인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 4
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-5:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$6$이 양쪽에 다 들어 있어요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "counting:drill-6:v1",
+          "conceptKeys": [
+            "counting-rule"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-6:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "주사위 두 개를 던질 때 나올 수 있는 경우는 몇 가지인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 36
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-6:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$6 \\times 6$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "counting:drill-7:v2",
+          "conceptKeys": [
+            "counting-rule"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-7:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "「그리고」로 이어진 두 단계를 셀 때 옳은 것은 무엇인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "단계마다의 가짓수를 곱한다"
+              },
+              {
+                "id": "b",
+                "text": "언제나 더한다"
+              },
+              {
+                "id": "c",
+                "text": "큰 쪽만 센다"
+              },
+              {
+                "id": "d",
+                "text": "뺀다"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "단계마다의 가짓수를 곱한다"
+              },
+              {
+                "id": "b",
+                "text": "언제나 더한다"
+              },
+              {
+                "id": "c",
+                "text": "큰 쪽만 센다"
+              },
+              {
+                "id": "d",
+                "text": "뺀다"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-7:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "경우마다 또 경우가 나뉘어요."
+              }
+            }
+          ],
+          "solution": [],
+          "misreadings": [
+            {
+              "answer": "b",
+              "misconception": "or-and-swapped"
+            }
+          ]
+        },
+        {
+          "problemVersionId": "counting:drill-8:v1",
+          "conceptKeys": [
+            "permutation"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-8:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$4$명이 한 줄로 서는 방법은 몇 가지인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 24
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-8:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$4!$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "counting:drill-9:v1",
+          "conceptKeys": [
+            "permutation"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-9:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$3!$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 6
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-9:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$3 \\times 2 \\times 1$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "counting:drill-10:v1",
+          "conceptKeys": [
+            "permutation"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-10:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$6$명 중 $2$명을 뽑아 줄을 세우는 방법은 몇 가지인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 30
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-10:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$6 \\times 5$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "counting:drill-11:v1",
+          "conceptKeys": [
+            "permutation"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-11:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$1$부터 $5$까지 적힌 카드에서 서로 다른 두 장을 뽑아 만드는 두 자리 수는 몇 개인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 20
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-11:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$5 \\times 4$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "counting:drill-12:v1",
+          "conceptKeys": [
+            "permutation"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-12:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$5$명 중 회장, 부회장, 총무를 한 명씩 뽑는 방법은 몇 가지인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 60
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-12:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$5 \\times 4 \\times 3$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "counting:drill-13:v1",
+          "conceptKeys": [
+            "permutation"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-13:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$6!$의 값을 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 720
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-13:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$6 \\times 5!$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "counting:drill-14:v1",
+          "conceptKeys": [
+            "permutation"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-14:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "순서를 따져 세야 하는 경우는 무엇인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "$4$명이 한 줄로 선다"
+              },
+              {
+                "id": "b",
+                "text": "$4$명 중 대표 $2$명을 뽑는다"
+              },
+              {
+                "id": "c",
+                "text": "$4$명이 악수를 한다"
+              },
+              {
+                "id": "d",
+                "text": "$4$명 중 청소 당번 $2$명을 뽑는다"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "$4$명이 한 줄로 선다"
+              },
+              {
+                "id": "b",
+                "text": "$4$명 중 대표 $2$명을 뽑는다"
+              },
+              {
+                "id": "c",
+                "text": "$4$명이 악수를 한다"
+              },
+              {
+                "id": "d",
+                "text": "$4$명 중 청소 당번 $2$명을 뽑는다"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-14:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "자리가 서로 다른가요?"
+              }
+            }
+          ],
+          "solution": [],
+          "misreadings": [
+            {
+              "answer": "b",
+              "misconception": "order-mattering-swapped"
+            },
+            {
+              "answer": "d",
+              "misconception": "order-mattering-swapped"
+            }
+          ]
+        },
+        {
+          "problemVersionId": "counting:drill-15:v1",
+          "conceptKeys": [
+            "combination"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-15:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$6$명 중 대표 $2$명을 뽑는 방법은 몇 가지인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 15
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-15:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$30 \\div 2$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "counting:drill-16:v1",
+          "conceptKeys": [
+            "combination"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-16:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$5$명 중 $3$명을 뽑는 방법은 몇 가지인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 10
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-16:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$60 \\div 6$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "counting:drill-17:v1",
+          "conceptKeys": [
+            "combination"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-17:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$8$명 중 $2$명을 뽑는 방법은 몇 가지인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 28
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-17:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$56 \\div 2$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "counting:drill-18:v1",
+          "conceptKeys": [
+            "combination"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-18:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$6$명이 서로 한 번씩 악수하면 악수는 모두 몇 번인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 15
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-18:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "둘을 뽑는 일이고 순서는 없어요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "counting:drill-19:v1",
+          "conceptKeys": [
+            "combination"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-19:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "$7$명 중 $5$명을 뽑는 방법은 몇 가지인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 21
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-19:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "남길 $2$명을 고르는 것과 같아요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "counting:drill-20:v2",
+          "conceptKeys": [
+            "combination"
+          ],
+          "promptContent": [
+            {
+              "blockId": "counting:drill-20:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "순서를 따지지 않는 뽑기를 셀 때 옳은 것은 무엇인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "순열로 센 뒤 뽑는 개수의 팩토리얼로 나눈다"
+              },
+              {
+                "id": "b",
+                "text": "순열로 센 값에 더한다"
+              },
+              {
+                "id": "c",
+                "text": "순열과 같다"
+              },
+              {
+                "id": "d",
+                "text": "언제나 절반이다"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "순열로 센 뒤 뽑는 개수의 팩토리얼로 나눈다"
+              },
+              {
+                "id": "b",
+                "text": "순열로 센 값에 더한다"
+              },
+              {
+                "id": "c",
+                "text": "순열과 같다"
+              },
+              {
+                "id": "d",
+                "text": "언제나 절반이다"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "counting:drill-20:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "순서만 다른 것들이 한 묶음이 돼요."
+              }
+            }
+          ],
+          "solution": []
+        }
+      ]
     }
   ],
   "diagnostics": [],

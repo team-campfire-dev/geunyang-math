@@ -1290,10 +1290,10 @@
               "required": true,
               "payload": {
                 "problemSetId": "inscribed-angle:check",
-                "problemSetVersionId": "inscribed-angle:check:v1",
+                "problemSetVersionId": "inscribed-angle:check:v2",
                 "problemVersionIds": [
                   "inscribed-angle:check-1:v1",
-                  "inscribed-angle:check-2:v1"
+                  "inscribed-angle:check-2:v2"
                 ]
               }
             }
@@ -2248,6 +2248,130 @@
               "required": true,
               "payload": {
                 "text": "자리를 옮겨도 그대로예요."
+              }
+            }
+          ],
+          "solution": [],
+          "misreadings": [
+            {
+              "answer": "d",
+              "misconception": "inscribed-as-central"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "problemSetId": "inscribed-angle:check",
+      "courseKey": "circle-properties",
+      "name": "원주각 확인",
+      "versionId": "inscribed-angle:check:v2",
+      "problems": [
+        {
+          "problemVersionId": "inscribed-angle:check-1:v1",
+          "conceptKeys": [
+            "inscribed-angle"
+          ],
+          "promptContent": [
+            {
+              "blockId": "inscribed-angle:check-1:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "원에 내접하는 사각형의 한 각이 $70°$일 때 마주 보는 각은 몇 도인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 110
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "inscribed-angle:check-1:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "합이 $180°$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "inscribed-angle:check-2:v2",
+          "conceptKeys": [
+            "inscribed-angle"
+          ],
+          "promptContent": [
+            {
+              "blockId": "inscribed-angle:check-2:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "같은 호를 바라보는 두 원주각에 대한 설명으로 옳은 것은 무엇인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "크기가 서로 같다"
+              },
+              {
+                "id": "b",
+                "text": "합이 $180°$다"
+              },
+              {
+                "id": "c",
+                "text": "보는 위치에 따라 다르다"
+              },
+              {
+                "id": "d",
+                "text": "중심각과 같다"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "크기가 서로 같다"
+              },
+              {
+                "id": "b",
+                "text": "합이 $180°$다"
+              },
+              {
+                "id": "c",
+                "text": "보는 위치에 따라 다르다"
+              },
+              {
+                "id": "d",
+                "text": "중심각과 같다"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "inscribed-angle:check-2:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "위치를 옮겨도 그대로예요."
               }
             }
           ],
@@ -4443,6 +4567,908 @@
               "required": true,
               "payload": {
                 "text": "자리를 옮겨도 그대로예요."
+              }
+            }
+          ],
+          "solution": [],
+          "misreadings": [
+            {
+              "answer": "d",
+              "misconception": "inscribed-as-central"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "problemSetId": "circle-properties:drill",
+      "courseKey": "circle-properties",
+      "name": "원의 성질 모아 풀기",
+      "versionId": "circle-properties:drill:v3",
+      "problems": [
+        {
+          "problemVersionId": "circle-properties:drill-1:v1",
+          "conceptKeys": [
+            "circle-chord"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-1:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "반지름이 $5$인 원에서 중심으로부터 $4$만큼 떨어진 현의 길이를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 6
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-1:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "절반이 $3$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "circle-properties:drill-2:v1",
+          "conceptKeys": [
+            "circle-chord"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-2:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "반지름이 $10$인 원에서 중심으로부터 $8$만큼 떨어진 현의 길이를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 12
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-2:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "절반이 $6$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "circle-properties:drill-3:v1",
+          "conceptKeys": [
+            "circle-chord"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-3:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "반지름이 $13$인 원에서 길이가 $10$인 현과 중심 사이의 거리를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 12
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-3:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "절반은 $5$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "circle-properties:drill-4:v1",
+          "conceptKeys": [
+            "circle-chord"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-4:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "반지름이 $25$인 원에서 중심으로부터 $20$만큼 떨어진 현의 길이를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 30
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-4:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "절반이 $15$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "circle-properties:drill-5:v1",
+          "conceptKeys": [
+            "circle-chord"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-5:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "한 원에서 가장 긴 현은 무엇인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "지름"
+              },
+              {
+                "id": "b",
+                "text": "반지름"
+              },
+              {
+                "id": "c",
+                "text": "접선"
+              },
+              {
+                "id": "d",
+                "text": "호"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "지름"
+              },
+              {
+                "id": "b",
+                "text": "반지름"
+              },
+              {
+                "id": "c",
+                "text": "접선"
+              },
+              {
+                "id": "d",
+                "text": "호"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-5:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "중심에서의 거리가 $0$이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "circle-properties:drill-6:v1",
+          "conceptKeys": [
+            "circle-chord"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-6:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "반지름이 $17$인 원에서 길이가 $30$인 현과 중심 사이의 거리를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 8
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-6:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "절반은 $15$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "circle-properties:drill-7:v2",
+          "conceptKeys": [
+            "circle-tangent"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-7:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "반지름이 $5$인 원의 중심에서 $13$만큼 떨어진 점에서 그은 접선의 길이를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 12
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-7:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "접선과 접점까지의 반지름은 수직이에요. 접선의 길이를 $x$라 하면 $x^2+5^2=13^2$이에요. $x^2$을 구한 뒤, 제곱해서 그 값이 되는 양수 $x$를 구해 보세요."
+              }
+            }
+          ],
+          "solution": [
+            {
+              "blockId": "circle-properties:drill-7:v2:solution",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "원 밖의 점, 접점, 원의 중심을 이으면 직각삼각형이 돼요. 빗변의 길이는 $13$, 나머지 두 변은 반지름 $5$와 접선의 길이 $x$예요. 피타고라스 정리에 따라 $x^2=13^2-5^2=144$이에요. 길이는 양수이므로 $x=12$이에요."
+              }
+            }
+          ]
+        },
+        {
+          "problemVersionId": "circle-properties:drill-8:v2",
+          "conceptKeys": [
+            "circle-tangent"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-8:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "반지름이 $8$인 원의 중심에서 $17$만큼 떨어진 점에서 그은 접선의 길이를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 15
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-8:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "접선과 접점까지의 반지름은 수직이에요. 접선의 길이를 $x$라 하면 $x^2+8^2=17^2$이에요. $x^2$을 구한 뒤, 제곱해서 그 값이 되는 양수 $x$를 구해 보세요."
+              }
+            }
+          ],
+          "solution": [
+            {
+              "blockId": "circle-properties:drill-8:v2:solution",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "원 밖의 점, 접점, 원의 중심을 이으면 직각삼각형이 돼요. 빗변의 길이는 $17$, 나머지 두 변은 반지름 $8$와 접선의 길이 $x$예요. 피타고라스 정리에 따라 $x^2=17^2-8^2=225$이에요. 길이는 양수이므로 $x=15$이에요."
+              }
+            }
+          ]
+        },
+        {
+          "problemVersionId": "circle-properties:drill-9:v1",
+          "conceptKeys": [
+            "circle-tangent"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-9:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "접선과 접점을 지나는 반지름이 이루는 각은 몇 도인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 90
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-9:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "수직이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "circle-properties:drill-10:v2",
+          "conceptKeys": [
+            "circle-tangent"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-10:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "반지름이 $9$인 원에서 접선의 길이가 $12$일 때 중심에서 그 점까지의 거리를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 15
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-10:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "중심과 접점을 이은 반지름은 접선에 수직이에요. 구하려는 거리를 $d$라 하면 $d^2=9^2+12^2$이에요. 두 제곱의 합을 구한 뒤, 제곱해서 그 값이 되는 양수 $d$를 찾아보세요."
+              }
+            }
+          ],
+          "solution": [
+            {
+              "blockId": "circle-properties:drill-10:v2:solution",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "구하려는 거리는 직각삼각형의 빗변이에요. $d^2=9^2+12^2=81+144=225$예요. 길이는 양수이므로 $d=15$예요."
+              }
+            }
+          ]
+        },
+        {
+          "problemVersionId": "circle-properties:drill-11:v2",
+          "conceptKeys": [
+            "circle-tangent"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-11:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "반지름이 $7$인 원의 중심에서 $25$만큼 떨어진 점에서 그은 접선의 길이를 써 주세요."
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 24
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-11:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "접선과 접점까지의 반지름은 수직이에요. 접선의 길이를 $x$라 하면 $x^2+7^2=25^2$이에요. $x^2$을 구한 뒤, 제곱해서 그 값이 되는 양수 $x$를 구해 보세요."
+              }
+            }
+          ],
+          "solution": [
+            {
+              "blockId": "circle-properties:drill-11:v2:solution",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "원 밖의 점, 접점, 원의 중심을 이으면 직각삼각형이 돼요. 빗변의 길이는 $25$, 나머지 두 변은 반지름 $7$와 접선의 길이 $x$예요. 피타고라스 정리에 따라 $x^2=25^2-7^2=576$이에요. 길이는 양수이므로 $x=24$이에요."
+              }
+            }
+          ]
+        },
+        {
+          "problemVersionId": "circle-properties:drill-12:v1",
+          "conceptKeys": [
+            "circle-tangent"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-12:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "원 밖의 한 점에서 접선은 몇 개 그을 수 있나요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 2
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-12:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "위아래로 하나씩이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "circle-properties:drill-13:v1",
+          "conceptKeys": [
+            "circle-tangent"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-13:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "원 밖의 한 점에서 그은 두 접선의 길이는 어떤가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "서로 같다"
+              },
+              {
+                "id": "b",
+                "text": "서로 다르다"
+              },
+              {
+                "id": "c",
+                "text": "합이 지름이다"
+              },
+              {
+                "id": "d",
+                "text": "알 수 없다"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "서로 같다"
+              },
+              {
+                "id": "b",
+                "text": "서로 다르다"
+              },
+              {
+                "id": "c",
+                "text": "합이 지름이다"
+              },
+              {
+                "id": "d",
+                "text": "알 수 없다"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-13:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "두 직각삼각형이 합동이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "circle-properties:drill-14:v1",
+          "conceptKeys": [
+            "inscribed-angle"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-14:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "중심각이 $100°$인 호를 바라보는 원주각은 몇 도인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 50
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-14:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "절반이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "circle-properties:drill-15:v1",
+          "conceptKeys": [
+            "inscribed-angle"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-15:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "원주각이 $25°$일 때 같은 호의 중심각은 몇 도인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 50
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-15:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "두 배예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "circle-properties:drill-16:v1",
+          "conceptKeys": [
+            "inscribed-angle"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-16:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "반원을 바라보는 원주각은 몇 도인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 90
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-16:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "중심각이 $180°$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "circle-properties:drill-17:v1",
+          "conceptKeys": [
+            "inscribed-angle"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-17:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "원에 내접하는 사각형의 한 각이 $80°$일 때 마주 보는 각은 몇 도인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 100
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-17:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "합이 $180°$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "circle-properties:drill-18:v1",
+          "conceptKeys": [
+            "inscribed-angle"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-18:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "중심각이 $60°$인 호를 바라보는 원주각은 몇 도인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 30
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-18:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "절반이에요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "circle-properties:drill-19:v1",
+          "conceptKeys": [
+            "inscribed-angle"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-19:v1:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "원에 내접하는 사각형의 한 각이 $120°$일 때 마주 보는 각은 몇 도인가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "integer"
+          },
+          "gradingSpec": {
+            "kind": "integer",
+            "value": 60
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-19:v1:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "합이 $180°$예요."
+              }
+            }
+          ],
+          "solution": []
+        },
+        {
+          "problemVersionId": "circle-properties:drill-20:v2",
+          "conceptKeys": [
+            "inscribed-angle"
+          ],
+          "promptContent": [
+            {
+              "blockId": "circle-properties:drill-20:v2:prompt",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "같은 호를 바라보는 원주각들의 크기는 어떤가요?"
+              }
+            }
+          ],
+          "responseSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "모두 같다"
+              },
+              {
+                "id": "b",
+                "text": "보는 위치마다 다르다"
+              },
+              {
+                "id": "c",
+                "text": "합이 $360°$다"
+              },
+              {
+                "id": "d",
+                "text": "중심각과 같다"
+              }
+            ]
+          },
+          "gradingSpec": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": "a",
+                "text": "모두 같다"
+              },
+              {
+                "id": "b",
+                "text": "보는 위치마다 다르다"
+              },
+              {
+                "id": "c",
+                "text": "합이 $360°$다"
+              },
+              {
+                "id": "d",
+                "text": "중심각과 같다"
+              }
+            ],
+            "correct": "a"
+          },
+          "hintAvailable": true,
+          "hints": [
+            {
+              "blockId": "circle-properties:drill-20:v2:hint",
+              "kind": "core.rich_text",
+              "typeVersion": 1,
+              "required": true,
+              "payload": {
+                "text": "위치를 옮겨도 그대로예요."
               }
             }
           ],
