@@ -56,9 +56,9 @@
     {
       "public": {
         "lessonKey": "composite-inverse",
-        "versionId": "composite-inverse:v2",
+        "versionId": "composite-inverse:v3",
         "title": "합성함수와 역함수: 이어 붙이기와 되돌리기",
-        "summary": "함수를 차례로 지나게 이어 붙이고, 지나온 길을 거꾸로 되짚어요.",
+        "summary": "함수를 차례로 지나게 이어 붙이고, 지나온 길을 거꾸로 되돌아가요.",
         "estimatedMinutes": 12,
         "conceptKeys": [
           "composite-function",
@@ -73,12 +73,12 @@
       },
       "sections": [
         {
-          "sectionId": "composite-inverse:explanation:v2",
+          "sectionId": "composite-inverse:explanation:v3",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "composite-inverse:explanation:text:v2",
+              "blockId": "composite-inverse:explanation:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -94,7 +94,7 @@
               }
             },
             {
-              "blockId": "composite-inverse:explanation:compose:v2",
+              "blockId": "composite-inverse:explanation:compose:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -110,7 +110,7 @@
               }
             },
             {
-              "blockId": "composite-inverse:explanation:inverse:v2",
+              "blockId": "composite-inverse:explanation:inverse:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -126,7 +126,7 @@
               }
             },
             {
-              "blockId": "composite-inverse:explanation:how:v2",
+              "blockId": "composite-inverse:explanation:how:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -136,7 +136,7 @@
               }
             },
             {
-              "blockId": "composite-inverse:explanation:drawing:v2",
+              "blockId": "composite-inverse:explanation:drawing:v3",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -337,7 +337,7 @@
                     ]
                   },
                   {
-                    "caption": "두 상자를 이어 붙인 것이 합성함수예요. 거꾸로 돌아오려면 뺀 뒤 반으로 나눠요 — 그것이 역함수고요.",
+                    "caption": "두 상자를 이어 붙인 것이 합성함수예요. 거꾸로 돌아오려면 뺀 뒤 반으로 나눠요. 그것이 역함수예요.",
                     "changes": [
                       {
                         "id": "mid",
@@ -364,12 +364,12 @@
           ]
         },
         {
-          "sectionId": "composite-inverse:example:v2",
+          "sectionId": "composite-inverse:example:v3",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "composite-inverse:example:text:v2",
+              "blockId": "composite-inverse:example:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -387,12 +387,12 @@
           ]
         },
         {
-          "sectionId": "composite-inverse:practice:v2",
+          "sectionId": "composite-inverse:practice:v3",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "composite-inverse:practice:problems:v2",
+              "blockId": "composite-inverse:practice:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -409,12 +409,12 @@
           ]
         },
         {
-          "sectionId": "composite-inverse:check:v2",
+          "sectionId": "composite-inverse:check:v3",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "composite-inverse:check:problems:v2",
+              "blockId": "composite-inverse:check:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -430,12 +430,12 @@
           ]
         },
         {
-          "sectionId": "composite-inverse:summary:v2",
+          "sectionId": "composite-inverse:summary:v3",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "composite-inverse:summary:text:v2",
+              "blockId": "composite-inverse:summary:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,

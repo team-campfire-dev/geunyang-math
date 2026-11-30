@@ -557,7 +557,7 @@
     {
       "public": {
         "lessonKey": "histogram",
-        "versionId": "histogram:v2",
+        "versionId": "histogram:v3",
         "title": "히스토그램: 표를 그림으로 세우기",
         "summary": "표의 숫자를 막대 높이로 세워, 한눈에 비교할 수 있게 만들어요.",
         "estimatedMinutes": 10,
@@ -572,12 +572,12 @@
       },
       "sections": [
         {
-          "sectionId": "histogram:explanation:v2",
+          "sectionId": "histogram:explanation:v3",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "histogram:explanation:text:v2",
+              "blockId": "histogram:explanation:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -598,12 +598,12 @@
               }
             },
             {
-              "blockId": "histogram:explanation:area:v2",
+              "blockId": "histogram:explanation:area:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
               "payload": {
-                "text": "막대의 넓이에도 뜻이 있어요. 계급의 크기가 모두 같으면 막대의 넓이는 도수에 정비례해요. 그래서 막대 전체의 넓이는 「계급의 크기 × 전체 도수」예요.\n\n막대 끝의 한가운데를 차례로 이으면 도수분포다각형이 돼요. 양 끝에는 도수가 $0$인 계급이 있다고 보고 축까지 내려 닫아요.\n\n다각형으로 그리면 두 집단을 겹쳐 그려 비교하기 좋아요. 막대는 겹치면 가려지지만 선은 겹쳐도 둘 다 보이거든요.",
+                "text": "막대의 넓이에도 뜻이 있어요. 계급의 크기가 모두 같으면 막대의 넓이는 도수에 정비례해요. 그래서 막대 전체의 넓이는 「계급의 크기 × 전체 도수」예요.\n\n막대 끝의 한가운데를 차례로 이으면 도수분포다각형이 돼요. 양 끝에는 도수가 $0$인 계급이 있다고 보고 축까지 내려 이어요.\n\n다각형으로 그리면 두 집단을 겹쳐 그려 비교하기 좋아요. 막대는 겹치면 가려지지만 선은 겹쳐도 둘 다 보이거든요.",
                 "definitions": [
                   {
                     "conceptKey": "direct-proportion",
@@ -614,7 +614,7 @@
               }
             },
             {
-              "blockId": "histogram:explanation:shape:v2",
+              "blockId": "histogram:explanation:shape:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -630,7 +630,7 @@
               }
             },
             {
-              "blockId": "histogram:explanation:drawing:v2",
+              "blockId": "histogram:explanation:drawing:v3",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -885,12 +885,12 @@
           ]
         },
         {
-          "sectionId": "histogram:example:v2",
+          "sectionId": "histogram:example:v3",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "histogram:example:text:v2",
+              "blockId": "histogram:example:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -913,12 +913,12 @@
           ]
         },
         {
-          "sectionId": "histogram:practice:v2",
+          "sectionId": "histogram:practice:v3",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "histogram:practice:problems:v2",
+              "blockId": "histogram:practice:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -935,12 +935,12 @@
           ]
         },
         {
-          "sectionId": "histogram:check:v2",
+          "sectionId": "histogram:check:v3",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "histogram:check:problems:v2",
+              "blockId": "histogram:check:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -956,12 +956,12 @@
           ]
         },
         {
-          "sectionId": "histogram:summary:v2",
+          "sectionId": "histogram:summary:v3",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "histogram:summary:text:v2",
+              "blockId": "histogram:summary:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,

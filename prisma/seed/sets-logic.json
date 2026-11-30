@@ -462,7 +462,7 @@
     {
       "public": {
         "lessonKey": "set-operation",
-        "versionId": "set-operation:v2",
+        "versionId": "set-operation:v3",
         "title": "교집합과 합집합, 여집합: 겹치는 것과 모은 것",
         "summary": "두 집합을 겹쳐 보고, 모아 보고, 뒤집어 보며 원소의 개수를 세요.",
         "estimatedMinutes": 12,
@@ -477,12 +477,12 @@
       },
       "sections": [
         {
-          "sectionId": "set-operation:explanation:v2",
+          "sectionId": "set-operation:explanation:v3",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "set-operation:explanation:text:v2",
+              "blockId": "set-operation:explanation:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -498,7 +498,7 @@
               }
             },
             {
-              "blockId": "set-operation:explanation:union:v2",
+              "blockId": "set-operation:explanation:union:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -508,7 +508,7 @@
               }
             },
             {
-              "blockId": "set-operation:explanation:complement:v2",
+              "blockId": "set-operation:explanation:complement:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -518,7 +518,7 @@
               }
             },
             {
-              "blockId": "set-operation:explanation:count:v2",
+              "blockId": "set-operation:explanation:count:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -534,7 +534,7 @@
               }
             },
             {
-              "blockId": "set-operation:explanation:drawing:v2",
+              "blockId": "set-operation:explanation:drawing:v3",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -634,7 +634,7 @@
                     "kind": "text",
                     "x": 160,
                     "y": 170,
-                    "text": "겹치는 자리에 $2$와 $3$",
+                    "text": "겹치는 부분에 $2$와 $3$",
                     "size": 12,
                     "anchor": "middle",
                     "fill": "orange",
@@ -700,7 +700,7 @@
                     ]
                   },
                   {
-                    "caption": "$2$와 $3$이 겹치는 자리에 놓여요. 이것이 교집합이에요.",
+                    "caption": "$2$와 $3$이 겹치는 부분에 놓여요. 이것이 교집합이에요.",
                     "changes": [
                       {
                         "id": "cb",
@@ -736,12 +736,12 @@
           ]
         },
         {
-          "sectionId": "set-operation:example:v2",
+          "sectionId": "set-operation:example:v3",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "set-operation:example:text:v2",
+              "blockId": "set-operation:example:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -759,12 +759,12 @@
           ]
         },
         {
-          "sectionId": "set-operation:practice:v2",
+          "sectionId": "set-operation:practice:v3",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "set-operation:practice:problems:v2",
+              "blockId": "set-operation:practice:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -781,12 +781,12 @@
           ]
         },
         {
-          "sectionId": "set-operation:check:v2",
+          "sectionId": "set-operation:check:v3",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "set-operation:check:problems:v2",
+              "blockId": "set-operation:check:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -802,12 +802,12 @@
           ]
         },
         {
-          "sectionId": "set-operation:summary:v2",
+          "sectionId": "set-operation:summary:v3",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "set-operation:summary:text:v2",
+              "blockId": "set-operation:summary:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -837,7 +837,7 @@
     {
       "public": {
         "lessonKey": "proposition",
-        "versionId": "proposition:v2",
+        "versionId": "proposition:v3",
         "title": "명제와 대우: 뒤집어도 같은 말",
         "summary": "참인지 거짓인지 가려지는 문장을 다루고, 뒤집어도 참·거짓이 변하지 않는 짝을 찾아요.",
         "estimatedMinutes": 12,
@@ -853,12 +853,12 @@
       },
       "sections": [
         {
-          "sectionId": "proposition:explanation:v2",
+          "sectionId": "proposition:explanation:v3",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "proposition:explanation:text:v2",
+              "blockId": "proposition:explanation:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -874,7 +874,7 @@
               }
             },
             {
-              "blockId": "proposition:explanation:not:v2",
+              "blockId": "proposition:explanation:not:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -890,7 +890,7 @@
               }
             },
             {
-              "blockId": "proposition:explanation:parts:v2",
+              "blockId": "proposition:explanation:parts:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -900,7 +900,7 @@
               }
             },
             {
-              "blockId": "proposition:explanation:three:v2",
+              "blockId": "proposition:explanation:three:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -916,7 +916,7 @@
               }
             },
             {
-              "blockId": "proposition:explanation:same:v2",
+              "blockId": "proposition:explanation:same:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -926,7 +926,7 @@
               }
             },
             {
-              "blockId": "proposition:explanation:drawing:v2",
+              "blockId": "proposition:explanation:drawing:v3",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -1084,7 +1084,7 @@
                     ]
                   },
                   {
-                    "caption": "두 상자의 자리를 바꿔요. 화살표의 방향이 뒤집히는 셈이에요.",
+                    "caption": "두 상자의 위치를 바꿔요. 화살표의 방향이 뒤집히는 셈이에요.",
                     "changes": [
                       {
                         "id": "p",
@@ -1180,12 +1180,12 @@
           ]
         },
         {
-          "sectionId": "proposition:example:v2",
+          "sectionId": "proposition:example:v3",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "proposition:example:text:v2",
+              "blockId": "proposition:example:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1197,12 +1197,12 @@
           ]
         },
         {
-          "sectionId": "proposition:practice:v2",
+          "sectionId": "proposition:practice:v3",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "proposition:practice:problems:v2",
+              "blockId": "proposition:practice:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1219,12 +1219,12 @@
           ]
         },
         {
-          "sectionId": "proposition:check:v2",
+          "sectionId": "proposition:check:v3",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "proposition:check:problems:v2",
+              "blockId": "proposition:check:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1240,12 +1240,12 @@
           ]
         },
         {
-          "sectionId": "proposition:summary:v2",
+          "sectionId": "proposition:summary:v3",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "proposition:summary:text:v2",
+              "blockId": "proposition:summary:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,

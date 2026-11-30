@@ -841,7 +841,7 @@
     {
       "public": {
         "lessonKey": "inscribed-angle",
-        "versionId": "inscribed-angle:v2",
+        "versionId": "inscribed-angle:v3",
         "title": "원주각: 어디에서 보아도 같은 각",
         "summary": "같은 호를 보는 원주각이 모두 같고 중심각의 절반이라는 것을 보고, 반원의 원주각까지 가요.",
         "estimatedMinutes": 12,
@@ -857,12 +857,12 @@
       },
       "sections": [
         {
-          "sectionId": "inscribed-angle:explanation:v2",
+          "sectionId": "inscribed-angle:explanation:v3",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "inscribed-angle:explanation:text:v2",
+              "blockId": "inscribed-angle:explanation:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -883,7 +883,7 @@
               }
             },
             {
-              "blockId": "inscribed-angle:explanation:drawing:v2",
+              "blockId": "inscribed-angle:explanation:drawing:v3",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -1190,7 +1190,7 @@
               }
             },
             {
-              "blockId": "inscribed-angle:explanation:text-2:v2",
+              "blockId": "inscribed-angle:explanation:text-2:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1211,7 +1211,7 @@
               }
             },
             {
-              "blockId": "inscribed-angle:explanation:text-3:v2",
+              "blockId": "inscribed-angle:explanation:text-3:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1229,17 +1229,17 @@
           ]
         },
         {
-          "sectionId": "inscribed-angle:example:v2",
+          "sectionId": "inscribed-angle:example:v3",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "inscribed-angle:example:text:v2",
+              "blockId": "inscribed-angle:example:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
               "payload": {
-                "text": "중심각이 $80°$인 호를 바라보는 원주각을 구해 볼게요.\n\n원주각은 중심각의 절반이니 $80° \\div 2 = 40°$예요.\n\n거꾸로 원주각이 $35°$라면 중심각은 두 배인 $70°$고요.\n\n반원이면 어떨까요. 중심각이 $180°$이니 원주각은 $90°$예요. 지름의 양 끝과 원 위의 아무 점을 이어 보세요. 언제나 직각삼각형이 만들어져요.\n\n원에 내접하는 사각형도 자주 나와요. 한 각이 $70°$라면 마주 보는 각은 $180° - 70° = 110°$예요.\n\n문제를 풀 때는 「어느 호를 보고 있는가」를 먼저 짚으세요. 같은 호를 보는 각끼리만 같아요. 다른 호를 보면 다른 각이고요.",
+                "text": "중심각이 $80°$인 호를 바라보는 원주각을 구해 볼게요.\n\n원주각은 중심각의 절반이니 $80° \\div 2 = 40°$예요.\n\n거꾸로 원주각이 $35°$라면 중심각은 두 배인 $70°$고요.\n\n반원이면 어떨까요. 중심각이 $180°$이니 원주각은 $90°$예요. 지름의 양 끝과 원 위의 아무 점을 이어 보세요. 언제나 직각삼각형이 만들어져요.\n\n원에 내접하는 사각형도 자주 나와요. 한 각이 $70°$라면 마주 보는 각은 $180° - 70° = 110°$예요.\n\n문제를 풀 때는 「어느 호를 보고 있는가」를 먼저 확인하세요. 같은 호를 보는 각끼리만 같아요. 다른 호를 보면 다른 각이고요.",
                 "definitions": [
                   {
                     "conceptKey": "sector",
@@ -1257,12 +1257,12 @@
           ]
         },
         {
-          "sectionId": "inscribed-angle:practice:v2",
+          "sectionId": "inscribed-angle:practice:v3",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "inscribed-angle:practice:problems:v2",
+              "blockId": "inscribed-angle:practice:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1279,12 +1279,12 @@
           ]
         },
         {
-          "sectionId": "inscribed-angle:check:v2",
+          "sectionId": "inscribed-angle:check:v3",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "inscribed-angle:check:problems:v2",
+              "blockId": "inscribed-angle:check:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1300,12 +1300,12 @@
           ]
         },
         {
-          "sectionId": "inscribed-angle:summary:v2",
+          "sectionId": "inscribed-angle:summary:v3",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "inscribed-angle:summary:text:v2",
+              "blockId": "inscribed-angle:summary:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,

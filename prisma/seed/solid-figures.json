@@ -46,7 +46,7 @@
     {
       "public": {
         "lessonKey": "polyhedron",
-        "versionId": "polyhedron:v4",
+        "versionId": "polyhedron:v5",
         "title": "다면체와 회전체: 면으로 둘러싸인 것과 돌려서 만든 것",
         "summary": "입체도형을 두 종류로 나누고, 이름이 무엇을 말하는지 읽어요.",
         "estimatedMinutes": 10,
@@ -61,12 +61,12 @@
       },
       "sections": [
         {
-          "sectionId": "polyhedron:explanation:v4",
+          "sectionId": "polyhedron:explanation:v5",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "polyhedron:explanation:text:v4",
+              "blockId": "polyhedron:explanation:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -82,7 +82,7 @@
               }
             },
             {
-              "blockId": "polyhedron:explanation:prism:v4",
+              "blockId": "polyhedron:explanation:prism:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -92,7 +92,7 @@
               }
             },
             {
-              "blockId": "polyhedron:explanation:regular:v4",
+              "blockId": "polyhedron:explanation:regular:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -108,7 +108,7 @@
               }
             },
             {
-              "blockId": "polyhedron:explanation:revolution:v4",
+              "blockId": "polyhedron:explanation:revolution:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -124,7 +124,7 @@
               }
             },
             {
-              "blockId": "polyhedron:explanation:drawing:v4",
+              "blockId": "polyhedron:explanation:drawing:v5",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -260,7 +260,7 @@
                     ]
                   },
                   {
-                    "caption": "축을 끼고 돌려 봐요. 위아래 변이 지나간 자리가 원을 그려요.",
+                    "caption": "축을 끼고 돌려 봐요. 위아래 변이 돌며 원을 그려요.",
                     "changes": [
                       {
                         "id": "sheet",
@@ -334,12 +334,12 @@
           ]
         },
         {
-          "sectionId": "polyhedron:example:v4",
+          "sectionId": "polyhedron:example:v5",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "polyhedron:example:text:v4",
+              "blockId": "polyhedron:example:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -357,12 +357,12 @@
           ]
         },
         {
-          "sectionId": "polyhedron:practice:v4",
+          "sectionId": "polyhedron:practice:v5",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "polyhedron:practice:problems:v4",
+              "blockId": "polyhedron:practice:problems:v5",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -379,12 +379,12 @@
           ]
         },
         {
-          "sectionId": "polyhedron:check:v4",
+          "sectionId": "polyhedron:check:v5",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "polyhedron:check:problems:v4",
+              "blockId": "polyhedron:check:problems:v5",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -400,12 +400,12 @@
           ]
         },
         {
-          "sectionId": "polyhedron:summary:v4",
+          "sectionId": "polyhedron:summary:v5",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "polyhedron:summary:text:v4",
+              "blockId": "polyhedron:summary:text:v5",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,

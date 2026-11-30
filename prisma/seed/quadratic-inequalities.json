@@ -412,7 +412,7 @@
     {
       "public": {
         "lessonKey": "simultaneous-inequality",
-        "versionId": "simultaneous-inequality:v3",
+        "versionId": "simultaneous-inequality:v4",
         "title": "연립부등식: 두 조건이 겹치는 구간",
         "summary": "조건마다 구간을 따로 구한 뒤, 둘 다에 드는 부분만 남겨요.",
         "estimatedMinutes": 12,
@@ -428,12 +428,12 @@
       },
       "sections": [
         {
-          "sectionId": "simultaneous-inequality:explanation:v3",
+          "sectionId": "simultaneous-inequality:explanation:v4",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "simultaneous-inequality:explanation:text:v3",
+              "blockId": "simultaneous-inequality:explanation:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -449,7 +449,7 @@
               }
             },
             {
-              "blockId": "simultaneous-inequality:explanation:method:v3",
+              "blockId": "simultaneous-inequality:explanation:method:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -465,7 +465,7 @@
               }
             },
             {
-              "blockId": "simultaneous-inequality:explanation:overlap:v3",
+              "blockId": "simultaneous-inequality:explanation:overlap:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -481,7 +481,7 @@
               }
             },
             {
-              "blockId": "simultaneous-inequality:explanation:drawing:v3",
+              "blockId": "simultaneous-inequality:explanation:drawing:v4",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -688,7 +688,7 @@
                     ]
                   },
                   {
-                    "caption": "두 조건을 함께 만족하려면 둘 다에 들어야 해요. 겹치는 자리만 남아요.",
+                    "caption": "두 조건을 함께 만족하려면 둘 다에 들어야 해요. 겹치는 구간만 남아요.",
                     "changes": [
                       {
                         "id": "bar2",
@@ -720,12 +720,12 @@
           ]
         },
         {
-          "sectionId": "simultaneous-inequality:example:v3",
+          "sectionId": "simultaneous-inequality:example:v4",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "simultaneous-inequality:example:text:v3",
+              "blockId": "simultaneous-inequality:example:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -743,12 +743,12 @@
           ]
         },
         {
-          "sectionId": "simultaneous-inequality:practice:v3",
+          "sectionId": "simultaneous-inequality:practice:v4",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "simultaneous-inequality:practice:problems:v3",
+              "blockId": "simultaneous-inequality:practice:problems:v4",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -765,12 +765,12 @@
           ]
         },
         {
-          "sectionId": "simultaneous-inequality:check:v3",
+          "sectionId": "simultaneous-inequality:check:v4",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "simultaneous-inequality:check:problems:v3",
+              "blockId": "simultaneous-inequality:check:problems:v4",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -786,12 +786,12 @@
           ]
         },
         {
-          "sectionId": "simultaneous-inequality:summary:v3",
+          "sectionId": "simultaneous-inequality:summary:v4",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "simultaneous-inequality:summary:text:v3",
+              "blockId": "simultaneous-inequality:summary:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,

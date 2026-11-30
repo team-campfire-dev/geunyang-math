@@ -1369,7 +1369,7 @@
     {
       "public": {
         "lessonKey": "ncs-graph",
-        "versionId": "ncs-graph:v4",
+        "versionId": "ncs-graph:v5",
         "title": "그래프 읽기: 값·변화·누적 막대",
         "summary": "실제 그래프의 눈금과 단위를 읽어 값과 증가량을 구해요.",
         "estimatedMinutes": 20,
@@ -1385,12 +1385,12 @@
       },
       "sections": [
         {
-          "sectionId": "ncs-graph:scale:v4",
+          "sectionId": "ncs-graph:scale:v5",
           "role": "explanation",
           "title": "눈금 한 칸이 얼마인가",
           "contentBlocks": [
             {
-              "blockId": "ncs-graph:scale:v4:block:1",
+              "blockId": "ncs-graph:scale:v5:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1406,7 +1406,7 @@
               }
             },
             {
-              "blockId": "ncs-graph:scale:v4:block:2",
+              "blockId": "ncs-graph:scale:v5:block:2",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -1414,7 +1414,7 @@
                 "width": 320,
                 "height": 225,
                 "alt": "1월부터 5월까지 판매량은 14, 20, 18, 32, 35이고 단위는 천 개입니다.",
-                "caption": "월별 판매량 — 각 점에 정확한 값을 표시했어요.",
+                "caption": "월별 판매량이에요. 각 점에 정확한 값을 표시했어요.",
                 "items": [
                   {
                     "kind": "line",
@@ -1722,12 +1722,12 @@
           ]
         },
         {
-          "sectionId": "ncs-graph:kinds:v4",
+          "sectionId": "ncs-graph:kinds:v5",
           "role": "explanation",
           "title": "그래프마다 먼저 볼 곳이 다르다",
           "contentBlocks": [
             {
-              "blockId": "ncs-graph:kinds:v4:block:1",
+              "blockId": "ncs-graph:kinds:v5:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1737,7 +1737,7 @@
               }
             },
             {
-              "blockId": "ncs-graph:kinds:v4:block:2",
+              "blockId": "ncs-graph:kinds:v5:block:2",
               "kind": "core.table",
               "typeVersion": 1,
               "required": true,
@@ -1791,7 +1791,7 @@
               }
             },
             {
-              "blockId": "ncs-graph:kinds:v4:block:3",
+              "blockId": "ncs-graph:kinds:v5:block:3",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -1920,12 +1920,12 @@
           ]
         },
         {
-          "sectionId": "ncs-graph:example:v4",
+          "sectionId": "ncs-graph:example:v5",
           "role": "worked_example",
           "title": "한 그래프로 세 가지 묻기",
           "contentBlocks": [
             {
-              "blockId": "ncs-graph:example:v4:block:1",
+              "blockId": "ncs-graph:example:v5:block:1",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -1933,7 +1933,7 @@
                 "width": 320,
                 "height": 225,
                 "alt": "1월부터 5월까지 판매량은 14, 20, 18, 32, 35이고 단위는 천 개입니다.",
-                "caption": "월별 판매량 — 각 점에 정확한 값을 표시했어요.",
+                "caption": "월별 판매량이에요. 각 점에 정확한 값을 표시했어요.",
                 "items": [
                   {
                     "kind": "line",
@@ -2197,7 +2197,7 @@
               }
             },
             {
-              "blockId": "ncs-graph:example:v4:block:2",
+              "blockId": "ncs-graph:example:v5:block:2",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -2209,12 +2209,12 @@
           ]
         },
         {
-          "sectionId": "ncs-graph:practice:v4",
+          "sectionId": "ncs-graph:practice:v5",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "ncs-graph:practice:v4:block:1",
+              "blockId": "ncs-graph:practice:v5:block:1",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -2231,12 +2231,12 @@
           ]
         },
         {
-          "sectionId": "ncs-graph:check:v4",
+          "sectionId": "ncs-graph:check:v5",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "ncs-graph:check:v4:block:1",
+              "blockId": "ncs-graph:check:v5:block:1",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -2252,12 +2252,12 @@
           ]
         },
         {
-          "sectionId": "ncs-graph:summary:v4",
+          "sectionId": "ncs-graph:summary:v5",
           "role": "summary",
           "title": "배운 것 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "ncs-graph:summary:v4:block:1",
+              "blockId": "ncs-graph:summary:v5:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,

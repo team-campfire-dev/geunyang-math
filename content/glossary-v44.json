@@ -1,0 +1,1148 @@
+{
+  "schemaVersion": 1,
+  "courses": [],
+  "concepts": [],
+  "lessons": [],
+  "problemSets": [],
+  "diagnostics": [],
+  "definitions": [
+    {
+      "conceptKey": "decimal",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "소수",
+      "summary": "소수점을 찍어 1보다 작은 부분까지 나타낸 수예요.",
+      "blocks": [
+        {
+          "blockId": "global:decimal:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "하나를 열, 백, 천으로 나눈 조각을 소수점 오른쪽에 적어 나타낸 수예요. $0.1$은 $\\frac{1}{10}$과 같은 양이고, $0.25$는 $\\frac{25}{100}$과 같은 양이에요. 분모가 10을 거듭 곱한 수인 분수는 소수로 그대로 옮겨 쓸 수 있어요. 소수는 1보다 클 수도 있어요. $2.5$는 2와 $\\frac{5}{10}$을 합한 수예요.",
+            "definitions": [
+              {
+                "conceptKey": "fraction",
+                "surface": "분수"
+              }
+            ]
+          }
+        }
+      ],
+      "usageNote": "소수점으로 나타낸 수와 그 계산"
+    },
+    {
+      "conceptKey": "decimal-place",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "소수의 자릿값",
+      "summary": "소수점 오른쪽 각 자리가 얼마를 세는 자리인지를 말해요.",
+      "blocks": [
+        {
+          "blockId": "global:decimal-place:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "소수점 오른쪽으로 첫째 자리는 $\\frac{1}{10}$이 몇 개인지, 둘째 자리는 $\\frac{1}{100}$이 몇 개인지를 세는 자리예요. 오른쪽으로 갈수록 한 자리마다 열 배씩 작아져요. $0.35$에서 3은 $\\frac{3}{10}$, 5는 $\\frac{5}{100}$을 뜻해요. 오른쪽 끝에 붙은 0은 세는 개수가 0이라는 뜻이라 값을 바꾸지 않아요. $0.5$와 $0.50$은 같은 수예요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "소수를 읽고 자리를 맞추는 일"
+    },
+    {
+      "conceptKey": "decimal-addition",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "소수의 덧셈",
+      "summary": "같은 자릿값끼리 더하고 빼는 계산이에요.",
+      "blocks": [
+        {
+          "blockId": "global:decimal-addition:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$\\frac{1}{10}$은 $\\frac{1}{10}$끼리, $\\frac{1}{100}$은 $\\frac{1}{100}$끼리 더해요. 분수를 더할 때 분모를 맞추는 것과 같은 이유예요. 조각의 크기가 다르면 개수만 세어서는 더할 수 없으니까요. 그래서 세로로 쓸 때 소수점을 나란히 맞추고, 자리가 모자라면 오른쪽에 0을 붙여요. $1.2+0.45$는 $1.20+0.45=1.65$예요.",
+            "definitions": [
+              {
+                "conceptKey": "common-denominator",
+                "surface": "분모를 맞추는"
+              }
+            ]
+          }
+        }
+      ],
+      "usageNote": "소수끼리 더하고 빼는 계산"
+    },
+    {
+      "conceptKey": "rate",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "비율",
+      "summary": "비교하는 양을 기준량으로 나눈 하나의 수예요.",
+      "blocks": [
+        {
+          "blockId": "global:rate:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "비교하는 양을 기준량으로 나눈 몫이에요. $a:b$의 비율은 $\\frac{a}{b}$예요. 분수로도 소수로도 쓸 수 있어요. 무엇을 기준량으로 삼았는지에 따라 값이 달라져요. 「세로에 대한 가로」는 세로가 기준이고, 「가로에 대한 세로」는 가로가 기준이에요. 「…에 대한」 앞에 오는 것이 기준량이에요.",
+            "definitions": [
+              {
+                "conceptKey": "fraction",
+                "surface": "분수"
+              }
+            ]
+          }
+        }
+      ],
+      "usageNote": "기준량에 대한 크기를 하나의 수로 나타내는 일"
+    },
+    {
+      "conceptKey": "percentage-of",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "비율만큼의 양",
+      "summary": "기준량에 비율을 곱해 구한 비교하는 양이에요.",
+      "blocks": [
+        {
+          "blockId": "global:percentage-of:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "기준량에 비율을 곱하면 비교하는 양이 나와요. 20000원의 30%는 $20000 \\times 0.3 = 6000$원이에요. 할인과 이자가 모두 이 계산이에요. 30% 할인이면 깎이는 양이 30%이고 내는 양은 70%예요. 어느 쪽을 묻는지 먼저 정하면 헷갈리지 않아요. 백분율은 계산하기 전에 비율(소수나 분수)로 바꿔요.",
+            "definitions": [
+              {
+                "conceptKey": "percentage",
+                "surface": "백분율"
+              },
+              {
+                "conceptKey": "rate",
+                "surface": "비율"
+              }
+            ]
+          }
+        }
+      ],
+      "usageNote": "비율을 아는 채로 실제 양을 구하는 일"
+    },
+    {
+      "conceptKey": "negative-number",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "음수",
+      "summary": "0보다 작은 수이고 앞에 부호 $-$를 붙여 써요.",
+      "blocks": [
+        {
+          "blockId": "global:negative-number:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "수직선에서 0의 왼쪽에 있는 수예요. $-1$, $-2$처럼 앞에 부호 $-$를 붙여 쓰는데, 이 $-$는 빼기가 아니라 0의 어느 쪽인지를 나타내는 표시예요. 기온이 영하로 내려가거나 통장에서 돈이 빠져나가는 것처럼, 0을 기준으로 반대 방향이 있는 곳에서 써요. 0은 음수도 양수도 아니에요. 양쪽을 나누는 기준일 뿐이에요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "0보다 작은 쪽을 나타내는 일"
+    },
+    {
+      "conceptKey": "absolute-value",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "절댓값",
+      "summary": "0에서 떨어진 거리이고 방향은 담지 않아요.",
+      "blocks": [
+        {
+          "blockId": "global:absolute-value:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "어떤 수가 수직선에서 0으로부터 얼마나 떨어져 있는지를 나타낸 값이고 $|-5|=5$처럼 써요. 거리만 남기므로 절댓값은 0이거나 0보다 커요. $-5$와 $5$는 절댓값이 둘 다 5예요. 0을 가운데 두고 반대쪽으로 같은 거리에 있으니까요. 그래서 절댓값만으로는 어느 쪽인지 알 수 없어요. 크기를 견주는 것과는 다른 이야기예요. 음수끼리는 「절댓값이 클수록 작은 수」예요.",
+            "definitions": [
+              {
+                "conceptKey": "negative-number",
+                "surface": "음수"
+              }
+            ]
+          }
+        }
+      ],
+      "usageNote": "방향을 빼고 거리만 볼 때"
+    },
+    {
+      "conceptKey": "rational-number",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "유리수",
+      "summary": "정수와, 정수의 비로 나타낼 수 있는 수를 통틀어 부르는 이름이에요.",
+      "blocks": [
+        {
+          "blockId": "global:rational-number:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "정수 $a$와 0이 아닌 정수 $b$로 $\\frac{a}{b}$처럼 쓸 수 있는 수예요. 정수도 $\\frac{3}{1}$처럼 쓸 수 있으니 유리수예요. $0.25=\\frac{1}{4}$처럼 끝이 있는 소수도 분수로 쓸 수 있으니 유리수이고, 음수도 마찬가지예요. 부호가 있는 수의 덧셈 규칙은 정수뿐 아니라 유리수 전체에 그대로 적용돼요. 수직선 위를 걷는다는 그림이 달라지지 않으니까요.",
+            "definitions": [
+              {
+                "conceptKey": "integer",
+                "surface": "정수"
+              },
+              {
+                "conceptKey": "fraction",
+                "surface": "분수"
+              }
+            ]
+          }
+        }
+      ],
+      "usageNote": "정수와 분수를 한 이름으로 부를 때"
+    },
+    {
+      "conceptKey": "variable",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "문자",
+      "summary": "아직 정해지지 않은 수를 대신 세워 두는 글자예요.",
+      "blocks": [
+        {
+          "blockId": "global:variable:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "수를 하나로 정하지 않고 비워 두고 싶을 때 $x$나 $a$ 같은 글자를 써요. 연필 한 자루가 500원일 때 자루 수를 $x$라 하면 값은 $500x$원이고, 자루 수가 몇이든 이 한 줄이 그대로 맞아요. 곱셈 기호는 생략하고 수를 글자 앞에 적는 것이 약속이에요. $500 \\times x$는 $500x$라고 씁니다. 글자는 특별한 수가 아니라 아직 정해지지 않은 수일 뿐이에요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "바뀌는 수를 문자로 나타낼 때"
+    },
+    {
+      "conceptKey": "term",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "항",
+      "summary": "덧셈과 뺄셈으로 더 쪼갤 수 없는 부분 하나예요.",
+      "blocks": [
+        {
+          "blockId": "global:term:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "식을 $+$와 $-$에서 끊었을 때 남는 부분 하나하나예요. $3x + 2$는 $3x$와 $2$ 둘로 끊어지니 항이 둘이고, $3x$는 곱으로만 이어져 있어 더 끊기지 않아요. 뺄셈은 음수를 더하는 것과 같으니 $5x - 4$의 항은 $5x$와 $-4$예요. 부호는 그 항의 것입니다.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "식을 낱낱으로 끊어 볼 때"
+    },
+    {
+      "conceptKey": "expression-value",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "식의 값",
+      "summary": "문자 자리에 수를 넣어 계산한 결과예요.",
+      "blocks": [
+        {
+          "blockId": "global:expression-value:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "식에 들어 있는 문자에 수를 하나씩 넣고 계산하면 값이 하나 나와요. $2x+1$에서 $x$에 $3$을 넣으면 $7$, $-2$를 넣으면 $-3$입니다. 음수를 넣을 때는 괄호로 감싸 두는 편이 안전해요. $2 \\times (-2) + 1$처럼요. 넣는 수가 달라지면 값도 달라지므로, 식의 값은 언제나 어떤 수를 넣었는지와 함께 말해야 합니다.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "문자에 수를 넣어 볼 때"
+    },
+    {
+      "conceptKey": "like-term",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "동류항",
+      "summary": "문자와 그 차수가 똑같은 항끼리를 부르는 이름이에요.",
+      "blocks": [
+        {
+          "blockId": "global:like-term:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$3x$와 $2x$처럼 문자 부분이 똑같은 항들이에요. 같은 물건끼리만 개수를 합칠 수 있듯이, 동류항끼리만 계수를 더하거나 뺄 수 있어요. $3x + 2x = 5x$입니다. $3x$와 $2$는 문자 부분이 다르니 합쳐지지 않고 $3x+2$로 그대로 둡니다. $x$와 $x^2$도 차수가 달라 동류항이 아니에요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "합칠 수 있는 항을 가려낼 때"
+    },
+    {
+      "conceptKey": "linear-expression",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "일차식",
+      "summary": "문자가 한 번만 곱해진 항으로 이루어진 식이에요.",
+      "blocks": [
+        {
+          "blockId": "global:linear-expression:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$2x+3$처럼 가장 높은 차수가 $1$인 식이에요. $x^2$이 들어 있으면 일차식이 아니고, 문자가 아예 없어도 일차식이라 부르지 않아요. 일차식을 정리한다는 것은 동류항끼리 모아 항의 수를 줄인다는 뜻입니다. 괄호가 있으면 먼저 분배해서 풀고($2(x+3) = 2x+6$), 그다음에 모읍니다.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "문자가 한 번만 곱해진 식을 다룰 때"
+    },
+    {
+      "conceptKey": "equation-solution",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "방정식의 해",
+      "summary": "넣었을 때 등식이 참이 되는 수예요.",
+      "blocks": [
+        {
+          "blockId": "global:equation-solution:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "방정식을 맞게 만드는 값이고, 그 값을 찾는 일을 방정식을 푼다고 해요. $x+2=5$의 해는 $3$입니다. 해는 하나일 수도, 여럿일 수도, 아예 없을 수도 있어요. 일차방정식은 보통 하나입니다. 구한 값을 원래 식에 다시 넣어 보면 맞았는지 스스로 확인할 수 있어요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "답을 찾아 확인할 때"
+    },
+    {
+      "conceptKey": "equality-property",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "등식의 성질",
+      "summary": "양변에 똑같이 하면 등식은 깨지지 않는다는 규칙이에요.",
+      "blocks": [
+        {
+          "blockId": "global:equality-property:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "양쪽이 같은 저울에서 양쪽에 같은 무게를 더하거나 덜어도 평형이 유지되는 것과 같아요. 양변에 같은 수를 더하거나 빼도, 같은 수를 곱해도 등식은 그대로입니다. 나눗셈만 조건이 하나 붙어요. $0$이 아닌 수로만 나눌 수 있어요. 방정식을 푸는 모든 과정이 이 성질을 반복해서 쓰는 일이에요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "식을 변형해도 되는지 판단할 때"
+    },
+    {
+      "conceptKey": "transposition",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "이항",
+      "summary": "한 항을 부호를 바꿔 등호 반대쪽으로 옮기는 일이에요.",
+      "blocks": [
+        {
+          "blockId": "global:transposition:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$x+2=5$에서 $+2$를 $-2$로 바꿔 오른쪽으로 옮기면 $x=5-2$가 돼요. 새로운 규칙이 아니라 양변에서 $2$를 빼는 일을 짧게 적은 것뿐이에요. 부호를 바꾸는 것을 잊는 실수가 가장 흔하니, 옮긴 뒤 부호부터 확인하세요. 곱해져 있는 수는 이렇게 옮길 수 없어요. 그건 나눗셈으로 처리합니다.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "문자를 한쪽으로 모을 때"
+    },
+    {
+      "conceptKey": "linear-equation",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "일차방정식",
+      "summary": "정리하면 문자가 한 번만 곱해진 꼴이 되는 방정식이에요.",
+      "blocks": [
+        {
+          "blockId": "global:linear-equation:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "모두 한쪽으로 모았을 때 $ax+b=0$ 꼴이 되고 $a$가 $0$이 아닌 방정식이에요. 푸는 순서는 늘 같아요. 괄호를 풀고, 문자 항은 왼쪽으로 수 항은 오른쪽으로 이항하고, 양변을 문자의 계수로 나눕니다. 분수나 소수가 섞여 있으면 양변에 같은 수를 곱해 정수로 만들어 두면 훨씬 수월해요. 해는 하나뿐입니다.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "문자가 한 번만 곱해진 방정식을 풀 때"
+    },
+    {
+      "conceptKey": "exponent-law",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "지수법칙",
+      "summary": "거듭제곱끼리 곱하고 나눌 때 지수를 어떻게 다루는지에 대한 규칙이에요.",
+      "blocks": [
+        {
+          "blockId": "global:exponent-law:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$a^2$은 $a$를 두 번 곱한 것이고 $a^3$은 세 번 곱한 것이니, 둘을 곱하면 $a$를 다섯 번 곱한 $a^5$이 돼요. 곱하면 지수가 더해집니다. 나누면 반대로 빼지고요. $(a^2)^3$처럼 거듭제곱을 다시 거듭제곱하면 지수끼리 곱해져 $a^6$이에요. 외울 것이 아니라 풀어 써 보면 매번 확인되는 규칙입니다. 밑이 다르면 쓸 수 없어요. $a^2 \\times b^3$은 더 줄일 수 없습니다.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "같은 문자의 거듭제곱을 곱하고 나눌 때"
+    },
+    {
+      "conceptKey": "monomial",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "단항식",
+      "summary": "수와 문자의 곱 하나로만 이루어진 식이에요.",
+      "blocks": [
+        {
+          "blockId": "global:monomial:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$3x^2$이나 $-5ab$처럼 덧셈과 뺄셈 없이 곱으로만 이어진 식이에요. 항이 하나뿐이라는 뜻입니다. 단항식끼리 곱할 때는 수는 수끼리, 문자는 문자끼리 따로 계산한 뒤 다시 합쳐요. $3x^2 \\times 4x = 12x^3$입니다. 나눗셈도 같은 방식으로 따로 하고, 문자 부분은 지수를 뺍니다.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "곱으로만 이어진 식을 다룰 때"
+    },
+    {
+      "conceptKey": "polynomial-arithmetic",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "다항식의 덧셈과 뺄셈",
+      "summary": "괄호를 풀고 동류항끼리 모으는 계산이에요.",
+      "blocks": [
+        {
+          "blockId": "global:polynomial-arithmetic:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "두 다항식을 더하거나 뺄 때는 괄호를 먼저 풀고 같은 항끼리 계수를 더합니다. 더할 때는 괄호 안이 그대로 나오지만, 뺄 때는 뒤쪽 괄호의 모든 항의 부호가 바뀌어요. $(2x+3)-(x-1) = 2x+3-x+1$입니다. 뒤쪽 두 번째 항의 부호를 놓치는 것이 가장 흔한 실수예요. 차수가 다른 항은 끝까지 합쳐지지 않습니다.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "다항식을 더하고 뺄 때"
+    },
+    {
+      "conceptKey": "inequality",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "부등식",
+      "summary": "두 식의 크고 작음을 부등호로 나타낸 식이에요.",
+      "blocks": [
+        {
+          "blockId": "global:inequality:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$x > 3$이나 $2x+1 \\leq 7$처럼 $<$, $>$, $\\leq$, $\\geq$로 이은 식이에요. 등식이 양쪽이 같다고 말하는 것과 달리 어느 쪽이 큰지를 말합니다. $\\leq$는 작거나 같다는 뜻이라 같은 경우도 포함해요. 경계값이 들어가는지 아닌지가 여기서 정해져요. 「이상」과 「이하」는 같은 경우를 포함하고, 「초과」와 「미만」은 포함하지 않아요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "크고 작음을 식으로 적을 때"
+    },
+    {
+      "conceptKey": "inequality-property",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "부등식의 성질",
+      "summary": "양변에 무엇을 하면 방향이 유지되고 무엇을 하면 뒤집히는지에 대한 규칙이에요.",
+      "blocks": [
+        {
+          "blockId": "global:inequality-property:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "양변에 같은 수를 더하거나 빼면 방향은 그대로예요. 양수를 곱하거나 나눌 때도 그대로고요. 음수를 곱하거나 나눌 때만 부등호의 방향이 뒤집힙니다. $2<5$의 양변에 $-1$을 곱하면 $-2>-5$예요. 수직선에서 0을 사이에 두고 반대쪽으로 옮겨 가니 앞뒤가 바뀌는 것입니다. 등식에는 없던 단 하나의 차이이고, 실수도 거의 여기서 나와요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "부등식을 변형해도 되는지 판단할 때"
+    },
+    {
+      "conceptKey": "linear-inequality",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "일차부등식",
+      "summary": "정리하면 문자가 한 번만 곱해진 꼴이 되는 부등식이에요.",
+      "blocks": [
+        {
+          "blockId": "global:linear-inequality:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$2x+1 \\leq 7$처럼 모두 한쪽으로 모으면 $ax+b \\leq 0$ 같은 꼴이 되는 부등식이에요. 푸는 순서는 일차방정식과 똑같아요. 괄호를 풀고, 이항하고, 계수로 나눕니다. 다른 점은 마지막 나눗셈 하나뿐이에요. 계수가 음수이면 부등호를 뒤집어야 합니다. 답은 범위로 나오므로 수직선에 칠해 두면 확인하기 쉬워요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "문자가 한 번만 곱해진 부등식을 풀 때"
+    },
+    {
+      "conceptKey": "two-variable-equation",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "미지수가 두 개인 일차방정식",
+      "summary": "문자가 둘이고 각각 한 번씩만 곱해진 방정식이에요.",
+      "blocks": [
+        {
+          "blockId": "global:two-variable-equation:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$x+y=5$처럼 문자가 둘인 일차방정식이에요. 식 하나만으로는 답이 하나로 정해지지 않아요. $(0,5)$, $(1,4)$, $(2,3)$처럼 짝이 줄줄이 나오니까요. 그래서 해를 수 하나가 아니라 $x$와 $y$의 짝으로 적습니다. 좌표평면에 찍어 보면 이 짝들이 직선 하나를 이뤄요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "문자가 둘인 식을 다룰 때"
+    },
+    {
+      "conceptKey": "function",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "함수",
+      "summary": "하나를 넣으면 나오는 값이 하나로 정해지는 관계예요.",
+      "blocks": [
+        {
+          "blockId": "global:function:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$x$를 정할 때마다 $y$가 딱 하나로 따라 정해지면 $y$는 $x$의 함수예요. 자판기와 비슷해요. 같은 버튼을 눌렀는데 어떤 때는 사이다가, 어떤 때는 콜라가 나온다면 함수가 아닙니다. $y=2x$는 함수이고, $x$가 $y$의 제곱인 관계는 $x=4$에 $y$가 $2$와 $-2$ 둘이라 함수가 아니에요. 그래프로는 세로선을 그어 두 번 만나면 함수가 아니라고 볼 수 있어요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "값 하나가 값 하나를 정하는지 볼 때"
+    },
+    {
+      "conceptKey": "function-value",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "함숫값",
+      "summary": "넣은 값에 대해 나온 값이에요.",
+      "blocks": [
+        {
+          "blockId": "global:function-value:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$f(x)=2x$에서 $x$에 $3$을 넣어 나온 $6$을 $f(3)$이라 쓰고 함숫값이라고 해요. $f(3)$은 $f$와 $3$을 곱하라는 뜻이 아니라 「$3$을 넣었을 때 나오는 값」이라는 하나의 이름입니다. 식의 값을 구하는 일과 계산은 똑같고, 이름만 달라진 것이에요. 그래프에서는 $x=3$인 곳의 높이예요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "넣은 값에 대한 결과를 가리킬 때"
+    },
+    {
+      "conceptKey": "linear-function",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "일차함수",
+      "summary": "$y$가 $x$에 대한 일차식으로 나타나는 함수예요.",
+      "blocks": [
+        {
+          "blockId": "global:linear-function:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$y=ax+b$ 꼴로 쓸 수 있고 $a$가 $0$이 아닌 함수예요. $y=2x-1$이 그렇습니다. 해가 되는 점들을 좌표평면에 찍으면 언제나 직선 하나가 나와요. 그래서 점 두 개만 찍어 이으면 그래프를 그릴 수 있습니다. $a$가 $0$이면 $y=b$인 가로선이 되어 일차함수라고 부르지 않아요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "직선으로 그려지는 관계를 다룰 때"
+    },
+    {
+      "conceptKey": "intercept",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "절편",
+      "summary": "$x$절편은 그래프와 $x$축의 교점의 $x$좌표, $y$절편은 그래프와 $y$축의 교점의 $y$좌표예요.",
+      "blocks": [
+        {
+          "blockId": "global:intercept:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$y=ax+b$에서 $b$가 $y$절편이고, 그래프가 $y$축과 만나는 점의 $y$좌표예요. $x=0$을 넣으면 바로 나옵니다. $x$절편은 그래프가 $x$축과 만나는 점의 $x$좌표이고, $y=0$을 넣어 풀면 나와요. 기울기와 $y$절편 둘만 알면 직선을 그릴 수 있어요. $y$절편에 점을 찍고 기울기만큼 이동해 한 점을 더 잡으면 됩니다.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "그래프가 축과 만나는 점을 말할 때"
+    },
+    {
+      "conceptKey": "factorization-formula",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "인수분해 공식",
+      "summary": "곱셈 공식을 거꾸로 읽어 인수분해해요.",
+      "blocks": [
+        {
+          "blockId": "global:factorization-formula:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$x^2 + (a+b)x + ab = (x+a)(x+b)$를 「더해서 가운데, 곱해서 끝」으로 읽어요. 후보가 적은 곱부터 찾는 편이 빨라요. 끝의 수가 음수이면 두 수의 부호가 서로 달라요. 끝이 제곱수이고 가운데가 그 수의 두 배이면 $(x+a)^2$ 꼴의 완전제곱식이고, $x^2 - 9$처럼 제곱에서 제곱을 뺀 모양은 $(x+3)(x-3)$처럼 합과 차의 곱으로 인수분해돼요. 어느 경우든 공통인수를 먼저 빼내고 시작해요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "공통인수가 없는데 인수분해해야 할 때"
+    },
+    {
+      "conceptKey": "zero-product",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "곱이 0이 되는 성질",
+      "summary": "곱이 0이면 둘 중 적어도 하나가 0이에요.",
+      "blocks": [
+        {
+          "blockId": "global:zero-product:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "두 수를 곱해 $5$가 나왔다면 두 수가 무엇인지 알 수 없지만, $0$이 나왔다면 둘 중 적어도 하나는 $0$이에요. $0$에만 있는 성질이고, 이차방정식을 푸는 열쇠예요. $(x-3)(x+2) = 0$이면 $x - 3 = 0$이거나 $x + 2 = 0$이니, 각각 일차방정식이 돼요. 두 일차방정식이 같은 답을 내놓으면 그 해를 중근이라고 불러요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "인수분해된 식이 0과 같을 때"
+    },
+    {
+      "conceptKey": "completing-square",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "완전제곱식 만들기",
+      "summary": "제곱의 꼴로 고쳐 제곱근으로 풀어요.",
+      "blocks": [
+        {
+          "blockId": "global:completing-square:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "「무엇의 제곱 = 어떤 수」 꼴이면 제곱근으로 바로 풀 수 있어요. $(x-1)^2 = 16$이면 $x - 1 = \\pm 4$예요. 그 꼴로 만들려면 $x$ 계수의 절반을 제곱한 값을 더해요. $x^2 + 6x$라면 $6$의 절반인 $3$을 제곱한 $9$예요. 방정식에서는 한쪽에 더한 만큼 다른 쪽에도 더해야 해요. $6x$짜리 띠를 둘로 나눠 두 변에 붙일 때 비는 모서리가 $3 \\times 3$이라고 그림으로 보면 왜 절반인지 보여요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "인수분해가 되지 않는 이차방정식을 만났을 때"
+    },
+    {
+      "conceptKey": "quadratic-function",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "이차함수",
+      "summary": "차수가 2인 함수이고 그래프는 포물선이에요.",
+      "blocks": [
+        {
+          "blockId": "global:quadratic-function:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$y = ax^2 + bx + c$처럼 차수가 $2$인 함수예요. 그래프는 직선이 아니라 포물선이고, 세로축을 사이에 두고 좌우가 같아요. 부호만 다른 수를 넣으면 같은 값이 나오기 때문이에요. $x^2$의 계수가 양수이면 아래가 둥글고 음수이면 위가 둥글며, 계수의 크기가 클수록 가파르고 좁아요. 그래프가 가로축과 만나는 점의 $x$좌표는 $y=0$으로 둔 이차방정식의 해예요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "제곱이 들어간 관계를 그래프로 볼 때"
+    },
+    {
+      "conceptKey": "vertex",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "꼭짓점",
+      "summary": "포물선에서 가장 낮거나 가장 높은 점이에요.",
+      "blocks": [
+        {
+          "blockId": "global:vertex:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "아래가 둥근 포물선에서는 가장 낮은 점, 위가 둥근 포물선에서는 가장 높은 점이에요. $y = a(x-p)^2 + q$ 꼴이면 꼭짓점은 $(p, q)$로 식에서 바로 읽혀요. 이 꼴을 표준형이라고 불러요. 괄호 안의 부호를 뒤집어 읽는다는 것만 조심하세요. $y = (x+3)^2 - 1$의 꼭짓점은 $(-3, -1)$이에요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "포물선의 위치를 말할 때"
+    },
+    {
+      "conceptKey": "parabola-shift",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "포물선의 평행이동",
+      "summary": "모양은 그대로 두고 위치만 옮기는 것이에요.",
+      "blocks": [
+        {
+          "blockId": "global:parabola-shift:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "위로 $q$만큼 옮기면 상수항이 붙어 $y = x^2 + q$가 되고, 오른쪽으로 $p$만큼 옮기면 괄호 안에서 빼 $y = (x-p)^2$이 돼요. 좌우가 뺄셈인 이유는 옮긴 그래프에서 $x = p$일 때 원래 그래프의 $x = 0$과 같은 값이 나와야 하기 때문이에요. 둘을 함께 하면 $y = a(x-p)^2 + q$이고 꼭짓점은 $(p, q)$예요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "같은 모양의 포물선을 옮길 때"
+    },
+    {
+      "conceptKey": "remainder-theorem",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "나머지정리",
+      "summary": "x - a로 나눈 나머지는 f(a)예요.",
+      "blocks": [
+        {
+          "blockId": "global:remainder-theorem:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$f(x) = (x-a)Q(x) + R$에 $x = a$를 넣으면 앞부분이 통째로 사라져 $R = f(a)$가 돼요. 그래서 나눗셈을 하지 않고 대입 한 번으로 나머지를 알 수 있어요. 넣을 수는 나누는 식을 $0$으로 만드는 수예요. $x+2$로 나눈다면 $f(-2)$를 구해요. 거꾸로 나머지를 알려 주고 계수를 묻는 문제는 일차방정식이 돼요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "나머지만 필요할 때"
+    },
+    {
+      "conceptKey": "complex-arithmetic",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "복소수의 계산",
+      "summary": "다항식처럼 하되 i 제곱만 마이너스 1로 바꿔요.",
+      "blocks": [
+        {
+          "blockId": "global:complex-arithmetic:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$i$를 문자 하나로 보고 다항식처럼 더하고 곱해요. 딱 하나, $i^2$이 나오면 바로 $-1$로 바꿔 줘요. 덧셈과 뺄셈은 실수끼리, $i$가 붙은 것끼리 모으고, 곱셈은 괄호를 풀어요. $(2 + 3i)(1 + i) = 2 + 2i + 3i + 3i^2 = -1 + 5i$가 그 예예요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "복소수끼리 더하거나 곱할 때"
+    },
+    {
+      "conceptKey": "root-coefficient",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "근과 계수의 관계",
+      "summary": "두 근의 합과 곱이 계수에서 바로 읽혀요.",
+      "blocks": [
+        {
+          "blockId": "global:root-coefficient:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$ax^2 + bx + c = 0$의 두 근의 합은 $-\\dfrac{b}{a}$, 곱은 $\\dfrac{c}{a}$예요. 두 근이 $\\alpha$, $\\beta$이면 식이 $(x-\\alpha)(x-\\beta)$로 인수분해되고, 펼치면 $x^2 - (\\alpha+\\beta)x + \\alpha\\beta$가 되기 때문이에요. 근이 무리수나 허수여도 합과 곱은 깔끔한 경우가 많아, 근을 구하지 않고 답하는 길이 돼요. $\\alpha^2 + \\beta^2$은 $(\\alpha+\\beta)^2 - 2\\alpha\\beta$로 바꿔 구해요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "두 근의 합이나 곱만 물을 때"
+    },
+    {
+      "conceptKey": "simultaneous-inequality",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "연립부등식",
+      "summary": "조건마다 구간을 구해 겹치는 데만 남겨요.",
+      "blocks": [
+        {
+          "blockId": "global:simultaneous-inequality:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "조건이 둘 이상 붙은 부등식이에요. 연립방정식처럼 더하거나 대입하지 않아요. 조건마다 구간을 따로 구한 뒤 둘 다에 드는 구간만 남기면 돼요. 수직선에 그려 보면 경계에서 틀리지 않아요. 겹치는 데가 없으면 해가 없고, 그것도 답이에요. 구간이 있다고 그 안에 정수가 있는 것도 아니에요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "조건이 둘 이상일 때"
+    },
+    {
+      "conceptKey": "counting-rule",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "합의 법칙과 곱의 법칙",
+      "summary": "또는이면 더하고 그리고면 곱해요.",
+      "blocks": [
+        {
+          "blockId": "global:counting-rule:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "둘 중 하나를 고르는 일이면 가짓수를 더하고, 둘 다 잇달아 고르는 일이면 곱해요. 버스 $3$개와 지하철 $2$개 중 하나로 가면 $5$가지, 윗옷 $2$벌과 바지 $3$벌을 함께 입으면 $6$가지예요. 더할 때는 겹치는 것이 없는지 보세요. 겹치면 두 번 센 만큼 빼야 해요. 헷갈리면 수형도를 그려 보세요. 가지마다 또 가지를 친 그림에서 끝의 개수가 답이에요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "경우를 셀 때 가장 먼저"
+    },
+    {
+      "conceptKey": "combination",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "조합",
+      "summary": "뽑기만 하고 줄은 세우지 않아요.",
+      "blocks": [
+        {
+          "blockId": "global:combination:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "순서를 따지지 않는 뽑기예요. 순열로 센 다음 뽑는 개수의 팩토리얼로 나누면 돼요. $5$명 중 대표 $2$명은 $5 \\times 4 = 20$을 $2$로 나눈 $10$가지예요. 「가나」와 「나가」가 같은 경우이기 때문이에요. $n$개에서 $r$개를 뽑는 것은 남길 $n-r$개를 고르는 것과 같아 두 값이 늘 같아요. 순열인지 조합인지는 「뽑힌 것들끼리 자리가 다른가」만 물어보면 알 수 있어요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "뽑기만 하고 차례는 없을 때"
+    },
+    {
+      "conceptKey": "set",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "집합",
+      "summary": "무엇이 드는지 누구나 똑같이 가릴 수 있는 모임이에요.",
+      "blocks": [
+        {
+          "blockId": "global:set:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "「$10$보다 작은 $3$의 배수」는 누가 세어도 $3, 6, 9$라 집합이지만, 「키가 큰 사람」은 기준이 사람마다 갈려 집합이 아니에요. 집합에 든 하나하나가 원소이고, 원소를 다 적거나 조건을 적어 나타내요. 한 집합의 원소가 모두 다른 집합에도 들어 있으면 부분집합이에요. 원소가 $n$개이면 부분집합은 $2^n$개예요. 원소마다 넣거나 빼는 두 경우가 있는 곱의 법칙 그대로예요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "무엇을 모아 다룰 때"
+    },
+    {
+      "conceptKey": "contrapositive",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "대우",
+      "summary": "앞뒤를 바꾸고 둘 다 부정한 것이에요.",
+      "blocks": [
+        {
+          "blockId": "global:contrapositive:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "「$p$이면 $q$」에서 앞뒤만 바꾼 「$q$이면 $p$」는 역, 둘 다 부정한 것은 이, 앞뒤도 바꾸고 부정도 한 「$q$가 아니면 $p$가 아니다」가 대우예요. 역과 이는 참·거짓이 달라질 수 있지만 대우는 처음 명제와 늘 같아요. 「비가 오면 땅이 젖는다」가 참이어도 역은 거짓일 수 있지만(물을 뿌렸을 수도 있죠), 대우인 「땅이 젖지 않았으면 비가 오지 않았다」는 반드시 참이에요. 그래서 증명하기 어려운 명제는 대우를 대신 증명하기도 해요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "명제를 뒤집어 볼 때"
+    },
+    {
+      "conceptKey": "circle-equation",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "원의 방정식",
+      "summary": "중심에서 거리가 같은 점을 모은 식이에요.",
+      "blocks": [
+        {
+          "blockId": "global:circle-equation:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "원은 한 점에서 거리가 같은 점을 모두 모은 것이니, 거리를 재는 식이 곧 원의 식이 돼요. $(x-a)^2 + (y-b)^2 = r^2$에서 중심은 $(a, b)$, 반지름은 $r$이고, 괄호 안의 부호는 뒤집어 읽어요. $x^2 + y^2 - 4x + 2y + 1 = 0$처럼 풀어 쓴 꼴은 $x$끼리 $y$끼리 모아 완전제곱식을 만들어 되돌려요. 완전제곱식 만들기가 이차방정식과 이차함수에 이어 세 번째로 쓰여요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "원을 식으로 다룰 때"
+    },
+    {
+      "conceptKey": "rational-function",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "유리함수",
+      "summary": "분모에 문자가 든 함수예요.",
+      "blocks": [
+        {
+          "blockId": "global:rational-function:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$y = \\dfrac{1}{x}$처럼 분모에 문자가 있는 함수예요. 분모를 $0$으로 만드는 $x$에서는 값이 없어요. 어떤 수도 $0$으로는 나눌 수 없으니까요. $x$를 키우면 $y$가 $0$에 가까워지기만 하고 닿지는 않아요. 그래프는 두 부분으로 나뉜 곡선이에요. 옮기는 방법은 포물선과 같아요. 괄호 안이 좌우, 뒤에 더한 것이 위아래예요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "분모에 문자가 있을 때"
+    },
+    {
+      "conceptKey": "prime-factorization",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "소인수분해",
+      "summary": "소수들의 곱으로 쪼개 적는 것이에요.",
+      "blocks": [
+        {
+          "blockId": "global:prime-factorization:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "합성수를 더 쪼갤 수 없을 때까지 나눠 $60 = 2^2 \\times 3 \\times 5$처럼 적는 일이에요. 나누는 순서를 바꿔도 결과는 하나예요. 쪼개 놓으면 약수가 한눈에 보여요. 약수의 개수는 지수에 각각 $1$을 더해 곱하면 나와요. $60$이면 $3 \\times 2 \\times 2 = 12$개예요. 근호를 간단히 할 때도 쓰여요. $72 = 2^3 \\times 3^2$으로 쪼개면 짝이 맞는 것을 밖으로 꺼내 $6\\sqrt{2}$가 되는 것이 바로 보여요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "수가 무엇으로 이루어졌는지 볼 때"
+    },
+    {
+      "conceptKey": "coordinate-plane",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "좌표평면",
+      "summary": "두 수로 위치를 나타내는 평면이에요.",
+      "blocks": [
+        {
+          "blockId": "global:coordinate-plane:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "수직선 두 개를 직각으로 겹쳐 놓은 것이에요. 가로가 $x$축, 세로가 $y$축, 두 축이 만나는 점이 원점이에요. 위치는 $(3, 2)$처럼 순서쌍으로 적고, 앞이 가로 뒤가 세로라는 약속을 지켜야 해요. $(3,2)$와 $(2,3)$은 다른 위치예요. 축이 평면을 넷으로 나눈 것이 사분면이고 부호로 가릴 수 있어요. 축 위의 점은 어느 사분면에도 속하지 않아요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "평면 위의 위치를 말할 때"
+    },
+    {
+      "conceptKey": "inverse-proportion",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "반비례",
+      "summary": "한쪽이 몇 배가 되면 다른 쪽은 그만큼 나뉘어요.",
+      "blocks": [
+        {
+          "blockId": "global:inverse-proportion:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$y = \\dfrac{a}{x}$ 꼴이고, 곱 $xy$가 늘 일정해요. 정비례는 몫이, 반비례는 곱이 일정하다고 기억하면 헷갈리지 않아요. $x$는 $0$이 될 수 없어요. $0$으로는 나눌 수 없으니까요. 그래프는 직선이 아니라 두 부분으로 나뉜 곡선이고, 축에 한없이 가까워지되 닿지 않아요. 같은 거리를 갈 때의 속력과 시간, 같은 일을 할 때의 사람 수와 날수가 이 관계예요. 고등학교의 유리함수가 이 곡선이에요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "한쪽이 커지면 다른 쪽이 작아질 때"
+    },
+    {
+      "conceptKey": "construction-congruence",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "작도와 합동",
+      "summary": "포개어 완전히 겹쳐지면 합동이에요.",
+      "blocks": [
+        {
+          "blockId": "global:construction-congruence:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "눈금 없는 자와 컴퍼스만으로 그리는 것이 작도예요. 재지 않고 옮기는 것이 핵심이라, 컴퍼스로 길이와 각을 옮겨요. 두 도형을 포개어 완전히 겹쳐지면 합동이고, 대응하는 변과 각이 모두 같아요. 삼각형은 세 변이 같거나(SSS), 두 변과 그 사이 각이 같거나(SAS), 한 변과 그 양 끝 각이 같으면(ASA) 합동이에요. 여섯 개를 다 보지 않고 세 개만 보면 된다는 것이 쓸모예요. 세 각이 같은 것만으로는 합동이 아니에요. 모양은 같아도 크기가 다를 수 있고, 그것은 닮음이에요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "두 도형이 같은지 따질 때"
+    },
+    {
+      "conceptKey": "polygon-angles",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "다각형의 내각과 외각",
+      "summary": "삼각형으로 나눠서 세요.",
+      "blocks": [
+        {
+          "blockId": "global:polygon-angles:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "$n$각형은 한 꼭짓점에서 그은 대각선으로 삼각형 $n-2$개로 나뉘어요. 삼각형 하나가 $180°$이니 내각의 합은 $180° \\times (n-2)$예요. 외각은 한 변을 늘였을 때 이웃 변과 이루는 각이라 내각과 합이 $180°$고요. 외각의 합은 몇 각형이든 늘 $360°$예요. 둘레를 한 바퀴 걸으며 꼭짓점마다 도는 각을 모두 더하면 제자리로 돌아오기 때문이에요. 정다각형은 나누기만 하면 되고, 외각을 거치는 길이 대개 짧아요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "다각형의 각을 구할 때"
+    },
+    {
+      "conceptKey": "frequency-table",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "도수분포표",
+      "summary": "구간으로 묶어 개수를 센 표예요.",
+      "blocks": [
+        {
+          "blockId": "global:frequency-table:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "흩어진 자료를 구간으로 나누고 각 구간에 몇 개가 들었는지 센 표예요. 구간 하나가 계급, 구간의 폭이 계급의 크기, 든 개수가 도수고요. 묶으면 몰려 있는 구간이 보이지만 개별 값은 사라져요. $60$점대에 셋이라는 것은 알아도 그것이 $61$인지 $69$인지는 표에 없어요. 줄기와 잎 그림은 묶어 보면서도 원래 값을 남겨 둬요. 계급을 대표하는 값이 필요하면 한가운데 값인 계급값을 써요. 도수의 합은 반드시 전체 개수와 같아요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "자료가 어디에 몰렸는지 볼 때"
+    },
+    {
+      "conceptKey": "isosceles",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "이등변삼각형",
+      "summary": "두 변이 같으면 두 밑각도 같아요.",
+      "blocks": [
+        {
+          "blockId": "global:isosceles:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "두 변의 길이가 같은 삼각형이에요. 같은 두 변이 낀 각을 꼭지각, 나머지 두 각을 밑각이라 해요. 꼭지각의 이등분선을 그으면 삼각형이 합동인 둘로 나뉘므로 두 밑각의 크기가 같아요. 그 이등분선은 밑변을 수직이등분하기도 해요. 거꾸로 두 밑각이 같으면 두 변의 길이도 같아서, 「두 변이 같다」와 「두 밑각이 같다」는 같은 말이에요. 세 변이 모두 같은 정삼각형은 한 각이 $60°$예요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "삼각형에서 같은 것을 찾아낼 때"
+    },
+    {
+      "conceptKey": "parallelogram",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "평행사변형",
+      "summary": "반 바퀴 돌려도 제자리인 사각형이에요.",
+      "blocks": [
+        {
+          "blockId": "global:parallelogram:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "두 쌍의 대변이 각각 나란한 사각형이에요. 대각선을 그으면 합동인 삼각형 둘로 나뉘므로 대변끼리 길이가 같고 대각끼리 크기가 같아요. 이웃한 두 각의 합은 $180°$고요. 두 대각선은 서로 다른 것을 이등분하지만 길이가 같을 필요는 없어요. 두 대각선이 만나는 점을 중심으로 반 바퀴 돌리면 처음 모양에 포개진다는 한 문장이 이 성질들을 모두 담고 있어요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "사각형의 변과 각을 따질 때"
+    },
+    {
+      "conceptKey": "plane-length",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "평면에서 길이 구하기",
+      "summary": "숨어 있는 직각삼각형을 찾아요.",
+      "blocks": [
+        {
+          "blockId": "global:plane-length:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "피타고라스 정리는 직각삼각형에서만 쓰므로, 문제를 푸는 일은 대개 직각삼각형을 찾아내는 일이에요. 직사각형은 대각선을 그으면 직각삼각형 둘로 나뉘고 대각선이 빗변이 돼요. 이등변삼각형은 꼭지각에서 수선을 내리면 밑변이 반으로 나뉘면서 직각삼각형이 생기고요. 좌표평면에서 두 점 사이의 거리는 가로로 간 거리와 세로로 간 거리를 두 변으로 하는 직각삼각형의 빗변이에요. 구하려는 길이를 빗변으로 삼는 삼각형을 그릴 수 있는지 먼저 살펴보세요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "평면도형에서 길이를 구할 때"
+    },
+    {
+      "conceptKey": "circle-tangent",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "접선의 성질",
+      "summary": "닿는 점에서 반지름과 직각이에요.",
+      "blocks": [
+        {
+          "blockId": "global:circle-tangent:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "원에 한 점에서만 닿는 직선이 접선이고 닿는 점이 접점이에요. 직선을 원 쪽으로 밀어 보면 두 점에서 만나다가, 중심에서 직선까지의 거리가 반지름과 꼭 같아지는 순간 한 점에서만 닿고, 더 밀면 만나지 않아요. 그 거리는 수선의 길이이므로 접선은 접점을 지나는 반지름과 수직이에요. 그래서 접선 문제는 직각삼각형 문제가 돼요. 중심까지의 거리를 빗변, 반지름을 한 변으로 두면 접선의 길이가 나와요. 원 밖의 한 점에서 그은 두 접선의 길이는 서로 같아요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "접선의 길이를 구할 때"
+    },
+    {
+      "conceptKey": "inscribed-angle",
+      "scopeKind": "global",
+      "scopeKey": "",
+      "label": "원주각",
+      "summary": "같은 호를 보면 어디서든 같은 각이에요.",
+      "blocks": [
+        {
+          "blockId": "global:inscribed-angle:body",
+          "kind": "core.rich_text",
+          "typeVersion": 3,
+          "required": true,
+          "payload": {
+            "text": "원 위의 두 점이 만드는 호를 원 위의 다른 점에서 바라본 각이 원주각이고, 중심에서 바라본 각이 중심각이에요. 같은 호를 보는 원주각은 보는 위치를 옮겨도 크기가 같고, 언제나 중심각의 절반이에요. 반지름이 만드는 이등변삼각형과 외각의 성질에서 나오는 결과예요. 호가 반원이면 중심각이 $180°$이니 원주각은 $90°$라, 지름을 바라보는 각은 언제나 직각이에요. 원에 내접하는 사각형은 마주 보는 두 각의 합이 $180°$가 돼요.",
+            "definitions": []
+          }
+        }
+      ],
+      "usageNote": "원 안의 각을 구할 때"
+    }
+  ]
+}

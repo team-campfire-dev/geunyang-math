@@ -46,7 +46,7 @@
     {
       "public": {
         "lessonKey": "counting-rule",
-        "versionId": "counting-rule:v2",
+        "versionId": "counting-rule:v3",
         "title": "합의 법칙과 곱의 법칙: 더할 때와 곱할 때",
         "summary": "빠뜨리지도 겹치지도 않게 세는 두 가지 길을 나누고, 언제 더하고 언제 곱하는지 정해요.",
         "estimatedMinutes": 12,
@@ -61,12 +61,12 @@
       },
       "sections": [
         {
-          "sectionId": "counting-rule:explanation:v2",
+          "sectionId": "counting-rule:explanation:v3",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "counting-rule:explanation:text:v2",
+              "blockId": "counting-rule:explanation:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -82,7 +82,7 @@
               }
             },
             {
-              "blockId": "counting-rule:explanation:rules:v2",
+              "blockId": "counting-rule:explanation:rules:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -98,7 +98,7 @@
               }
             },
             {
-              "blockId": "counting-rule:explanation:overlap:v2",
+              "blockId": "counting-rule:explanation:overlap:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -108,7 +108,7 @@
               }
             },
             {
-              "blockId": "counting-rule:explanation:steps:v2",
+              "blockId": "counting-rule:explanation:steps:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -124,7 +124,7 @@
               }
             },
             {
-              "blockId": "counting-rule:explanation:drawing:v2",
+              "blockId": "counting-rule:explanation:drawing:v3",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -342,7 +342,7 @@
                 ],
                 "frames": [
                   {
-                    "caption": "윗옷을 고르는 갈래가 둘이에요.",
+                    "caption": "윗옷을 고르는 경우가 둘이에요.",
                     "changes": [
                       {
                         "id": "c1",
@@ -403,7 +403,7 @@
                     ]
                   },
                   {
-                    "caption": "갈래마다 바지를 고르는 갈래가 셋씩 또 생겨요.",
+                    "caption": "경우마다 바지를 고르는 경우가 셋씩 또 생겨요.",
                     "changes": [
                       {
                         "id": "c1",
@@ -531,12 +531,12 @@
           ]
         },
         {
-          "sectionId": "counting-rule:example:v2",
+          "sectionId": "counting-rule:example:v3",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "counting-rule:example:text:v2",
+              "blockId": "counting-rule:example:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -554,12 +554,12 @@
           ]
         },
         {
-          "sectionId": "counting-rule:practice:v2",
+          "sectionId": "counting-rule:practice:v3",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "counting-rule:practice:problems:v2",
+              "blockId": "counting-rule:practice:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -576,12 +576,12 @@
           ]
         },
         {
-          "sectionId": "counting-rule:check:v2",
+          "sectionId": "counting-rule:check:v3",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "counting-rule:check:problems:v2",
+              "blockId": "counting-rule:check:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -597,12 +597,12 @@
           ]
         },
         {
-          "sectionId": "counting-rule:summary:v2",
+          "sectionId": "counting-rule:summary:v3",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "counting-rule:summary:text:v2",
+              "blockId": "counting-rule:summary:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1049,7 +1049,7 @@
     {
       "public": {
         "lessonKey": "combination",
-        "versionId": "combination:v2",
+        "versionId": "combination:v3",
         "title": "조합: 순서가 없는 뽑기",
         "summary": "뽑기만 하고 줄은 세우지 않는 경우를 세고, 순열에서 순서를 지워 구해요.",
         "estimatedMinutes": 12,
@@ -1064,12 +1064,12 @@
       },
       "sections": [
         {
-          "sectionId": "combination:explanation:v2",
+          "sectionId": "combination:explanation:v3",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "combination:explanation:text:v2",
+              "blockId": "combination:explanation:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1085,7 +1085,7 @@
               }
             },
             {
-              "blockId": "combination:explanation:name:v2",
+              "blockId": "combination:explanation:name:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1101,17 +1101,17 @@
               }
             },
             {
-              "blockId": "combination:explanation:divide:v2",
+              "blockId": "combination:explanation:divide:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
               "payload": {
-                "text": "구하는 법은 간단해요. 먼저 순서를 따져 세요. 그다음 한 덩어리에 몇 개가 들어 있는지로 나눠요.\n\n둘을 줄 세우는 방법이 $2! = 2$가지이니 $20 \\div 2 = 10$가지예요.\n\n$n$개에서 $r$개를 뽑는 조합은 $_n\\mathrm{C}_r$로 적어요. $_n\\mathrm{P}_r$을 $r!$로 나눈 값이고요.\n\n셋을 뽑는다면 $3! = 6$으로 나눠요. $5$명 중 $3$명을 뽑는 경우는 $(5 \\times 4 \\times 3) \\div 6 = 10$가지예요.",
+                "text": "구하는 법은 간단해요. 먼저 순서를 따져 세요. 그다음 한 묶음에 몇 개가 들어 있는지로 나눠요.\n\n둘을 줄 세우는 방법이 $2! = 2$가지이니 $20 \\div 2 = 10$가지예요.\n\n$n$개에서 $r$개를 뽑는 조합은 $_n\\mathrm{C}_r$로 적어요. $_n\\mathrm{P}_r$을 $r!$로 나눈 값이고요.\n\n셋을 뽑는다면 $3! = 6$으로 나눠요. $5$명 중 $3$명을 뽑는 경우는 $(5 \\times 4 \\times 3) \\div 6 = 10$가지예요.",
                 "definitions": []
               }
             },
             {
-              "blockId": "combination:explanation:tell:v2",
+              "blockId": "combination:explanation:tell:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -1127,15 +1127,15 @@
               }
             },
             {
-              "blockId": "combination:explanation:drawing:v2",
+              "blockId": "combination:explanation:drawing:v3",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
               "payload": {
                 "width": 320,
                 "height": 200,
-                "alt": "흩어져 있던 여섯 줄이 같은 것끼리 세 칸으로 모여 덩어리가 셋이 되는 그림",
-                "caption": "순서만 다른 것끼리 모으면 덩어리가 셋이에요",
+                "alt": "흩어져 있던 여섯 줄이 같은 것끼리 세 칸으로 모여 묶음이 셋이 되는 그림",
+                "caption": "순서만 다른 것끼리 모으면 묶음이 셋이에요",
                 "items": [
                   {
                     "kind": "text",
@@ -1282,7 +1282,7 @@
                     "kind": "text",
                     "x": 76,
                     "y": 140,
-                    "text": "한 덩어리",
+                    "text": "한 묶음",
                     "size": 10,
                     "anchor": "middle",
                     "fill": "muted",
@@ -1293,7 +1293,7 @@
                     "kind": "text",
                     "x": 164,
                     "y": 140,
-                    "text": "한 덩어리",
+                    "text": "한 묶음",
                     "size": 10,
                     "anchor": "middle",
                     "fill": "muted",
@@ -1304,7 +1304,7 @@
                     "kind": "text",
                     "x": 252,
                     "y": 140,
-                    "text": "한 덩어리",
+                    "text": "한 묶음",
                     "size": 10,
                     "anchor": "middle",
                     "fill": "muted",
@@ -1401,7 +1401,7 @@
                     ]
                   },
                   {
-                    "caption": "덩어리가 셋이에요. 순서를 따지지 않으면 셋이라는 뜻이에요.",
+                    "caption": "묶음이 셋이에요. 순서를 따지지 않으면 셋이라는 뜻이에요.",
                     "changes": [
                       {
                         "id": "r2",
@@ -1456,29 +1456,29 @@
           ]
         },
         {
-          "sectionId": "combination:example:v2",
+          "sectionId": "combination:example:v3",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "combination:example:text:v2",
+              "blockId": "combination:example:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
               "payload": {
-                "text": "$6$명 중 청소 당번 $2$명을 뽑는 방법을 세어 볼게요.\n\n먼저 순서를 따져 세요. $6 \\times 5 = 30$가지예요.\n\n당번 둘 사이에는 차례가 없어요. 「가와 나」와 「나와 가」는 같은 경우죠.\n\n둘을 줄 세우는 방법이 $2$가지이니 한 덩어리에 둘씩 들어 있어요. $30 \\div 2 = 15$가지예요.\n\n이번에는 $7$명 중 $3$명을 뽑아 볼게요.\n\n순서를 따지면 $7 \\times 6 \\times 5 = 210$가지예요. 셋을 줄 세우는 방법은 $3! = 6$가지고요.\n\n$210 \\div 6 = 35$가지예요.\n\n나눌 때 $2$로 나눌지 $6$으로 나눌지는 뽑는 개수가 정해요. 뽑는 개수의 팩토리얼로 나누면 돼요.",
+                "text": "$6$명 중 청소 당번 $2$명을 뽑는 방법을 세어 볼게요.\n\n먼저 순서를 따져 세요. $6 \\times 5 = 30$가지예요.\n\n당번 둘 사이에는 차례가 없어요. 「가와 나」와 「나와 가」는 같은 경우죠.\n\n둘을 줄 세우는 방법이 $2$가지이니 한 묶음에 둘씩 들어 있어요. $30 \\div 2 = 15$가지예요.\n\n이번에는 $7$명 중 $3$명을 뽑아 볼게요.\n\n순서를 따지면 $7 \\times 6 \\times 5 = 210$가지예요. 셋을 줄 세우는 방법은 $3! = 6$가지고요.\n\n$210 \\div 6 = 35$가지예요.\n\n나눌 때 $2$로 나눌지 $6$으로 나눌지는 뽑는 개수가 정해요. 뽑는 개수의 팩토리얼로 나누면 돼요.",
                 "definitions": []
               }
             }
           ]
         },
         {
-          "sectionId": "combination:practice:v2",
+          "sectionId": "combination:practice:v3",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "combination:practice:problems:v2",
+              "blockId": "combination:practice:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1495,12 +1495,12 @@
           ]
         },
         {
-          "sectionId": "combination:check:v2",
+          "sectionId": "combination:check:v3",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "combination:check:problems:v2",
+              "blockId": "combination:check:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -1516,17 +1516,17 @@
           ]
         },
         {
-          "sectionId": "combination:summary:v2",
+          "sectionId": "combination:summary:v3",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "combination:summary:text:v2",
+              "blockId": "combination:summary:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
               "payload": {
-                "text": "뽑기만 하고 줄은 세우지 않는 것이 조합이에요.\n\n순열로 센 다음 뽑는 개수의 팩토리얼로 나누면 돼요. 순서만 다른 것들이 한 덩어리로 묶여요.\n\n$n$개에서 $r$개를 뽑는 것은 남길 $n-r$개를 고르는 것과 같아요. 그래서 두 값이 늘 같아요.\n\n두 가지를 나누는 물음은 하나예요. 뽑힌 것들의 순서가 중요한가요?\n\n이 수업의 개념은 조합이에요. 이름을 눌러 뜻풀이를 다시 읽을 수 있어요.",
+                "text": "뽑기만 하고 줄은 세우지 않는 것이 조합이에요.\n\n순열로 센 다음 뽑는 개수의 팩토리얼로 나누면 돼요. 순서만 다른 것들이 한 묶음이 돼요.\n\n$n$개에서 $r$개를 뽑는 것은 남길 $n-r$개를 고르는 것과 같아요. 그래서 두 값이 늘 같아요.\n\n두 가지를 나누는 물음은 하나예요. 뽑힌 것들의 순서가 중요한가요?\n\n이 수업의 개념은 조합이에요. 이름을 눌러 뜻풀이를 다시 읽을 수 있어요.",
                 "definitions": [
                   {
                     "conceptKey": "combination",

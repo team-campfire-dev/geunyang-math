@@ -69,7 +69,7 @@
     {
       "public": {
         "lessonKey": "ncs-frequency",
-        "versionId": "ncs-frequency:v3",
+        "versionId": "ncs-frequency:v4",
         "title": "빈도와 비중: 건수와 비율 구하기",
         "summary": "유형별 건수를 세고, 전체에 대한 비율을 구해요.",
         "estimatedMinutes": 10,
@@ -86,12 +86,12 @@
       },
       "sections": [
         {
-          "sectionId": "ncs-frequency:count:v3",
+          "sectionId": "ncs-frequency:count:v4",
           "role": "explanation",
           "title": "먼저 몇 건인지 센다",
           "contentBlocks": [
             {
-              "blockId": "ncs-frequency:count:v3:block:1",
+              "blockId": "ncs-frequency:count:v4:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -109,17 +109,17 @@
           ]
         },
         {
-          "sectionId": "ncs-frequency:share:v3",
+          "sectionId": "ncs-frequency:share:v4",
           "role": "explanation",
           "title": "전체로 나누면 비중이 된다",
           "contentBlocks": [
             {
-              "blockId": "ncs-frequency:share:v3:block:1",
+              "blockId": "ncs-frequency:share:v4:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
               "payload": {
-                "text": "그래서 전체로 나눈 값을 함께 봐요. 전체에서 그 부분이 차지하는 만큼이 비중이에요.\n\n$\\text{비중} = \\frac{\\text{부분}}{\\text{전체}}$이고, 백분율로 쓰려면 $100$을 곱해요. 배송 문의의 비중은 $\\frac{80}{250} = 0.32$, 즉 $32\\%$예요.\n\n거꾸로 전체와 비중을 알면 부분을 구할 수 있어요. 고객 $500$명의 $35\\%$가 신규라면 신규 고객은 $500 \\times 0.35 = 175$명이에요. 부분을 구하는지 비중을 구하는지에 따라 계산 방법을 골라요.",
+                "text": "그래서 전체로 나눈 값도 봐야 해요. 전체에서 그 부분이 차지하는 만큼이 비중이에요.\n\n$\\text{비중} = \\frac{\\text{부분}}{\\text{전체}}$이고, 백분율로 쓰려면 $100$을 곱해요. 배송 문의의 비중은 $\\frac{80}{250} = 0.32$, 즉 $32\\%$예요.\n\n거꾸로 전체와 비중을 알면 부분을 구할 수 있어요. 고객 $500$명의 $35\\%$가 신규라면 신규 고객은 $500 \\times 0.35 = 175$명이에요. 부분을 구하는지 비중을 구하는지에 따라 계산 방법을 골라요.",
                 "definitions": [
                   {
                     "conceptKey": "proportion",
@@ -130,7 +130,7 @@
               }
             },
             {
-              "blockId": "ncs-frequency:share:v3:block:2",
+              "blockId": "ncs-frequency:share:v4:block:2",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -354,12 +354,12 @@
           ]
         },
         {
-          "sectionId": "ncs-frequency:example:v3",
+          "sectionId": "ncs-frequency:example:v4",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "ncs-frequency:example:v3:block:1",
+              "blockId": "ncs-frequency:example:v4:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -371,12 +371,12 @@
           ]
         },
         {
-          "sectionId": "ncs-frequency:practice:v3",
+          "sectionId": "ncs-frequency:practice:v4",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "ncs-frequency:practice:v3:block:1",
+              "blockId": "ncs-frequency:practice:v4:block:1",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -393,12 +393,12 @@
           ]
         },
         {
-          "sectionId": "ncs-frequency:check:v3",
+          "sectionId": "ncs-frequency:check:v4",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "ncs-frequency:check:v3:block:1",
+              "blockId": "ncs-frequency:check:v4:block:1",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -414,12 +414,12 @@
           ]
         },
         {
-          "sectionId": "ncs-frequency:summary:v3",
+          "sectionId": "ncs-frequency:summary:v4",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "ncs-frequency:summary:v3:block:1",
+              "blockId": "ncs-frequency:summary:v4:block:1",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,

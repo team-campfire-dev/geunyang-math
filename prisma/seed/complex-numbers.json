@@ -56,7 +56,7 @@
     {
       "public": {
         "lessonKey": "imaginary-unit",
-        "versionId": "imaginary-unit:v3",
+        "versionId": "imaginary-unit:v4",
         "title": "허수와 복소수: 제곱해서 음수가 되는 수를 만들다",
         "summary": "제곱해서 음수가 되는 수가 없다는 벽을 넘어, 수를 한 칸 넓혀요.",
         "estimatedMinutes": 12,
@@ -73,12 +73,12 @@
       },
       "sections": [
         {
-          "sectionId": "imaginary-unit:explanation:v3",
+          "sectionId": "imaginary-unit:explanation:v4",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "imaginary-unit:explanation:text:v3",
+              "blockId": "imaginary-unit:explanation:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -94,7 +94,7 @@
               }
             },
             {
-              "blockId": "imaginary-unit:explanation:unit:v3",
+              "blockId": "imaginary-unit:explanation:unit:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -110,7 +110,7 @@
               }
             },
             {
-              "blockId": "imaginary-unit:explanation:number:v3",
+              "blockId": "imaginary-unit:explanation:number:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -126,7 +126,7 @@
               }
             },
             {
-              "blockId": "imaginary-unit:explanation:drawing:v3",
+              "blockId": "imaginary-unit:explanation:drawing:v4",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -259,7 +259,7 @@
                     ]
                   },
                   {
-                    "caption": "$i$를 곱하면 사분의 일 바퀴 돌아 위로 올라가요. 수직선 밖으로 나간 자리예요.",
+                    "caption": "$i$를 곱하면 사분의 일 바퀴 돌아 위로 올라가요. 수직선 밖으로 나간 곳이에요.",
                     "changes": [
                       {
                         "id": "pt",
@@ -308,12 +308,12 @@
           ]
         },
         {
-          "sectionId": "imaginary-unit:example:v3",
+          "sectionId": "imaginary-unit:example:v4",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "imaginary-unit:example:text:v3",
+              "blockId": "imaginary-unit:example:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -331,12 +331,12 @@
           ]
         },
         {
-          "sectionId": "imaginary-unit:practice:v3",
+          "sectionId": "imaginary-unit:practice:v4",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "imaginary-unit:practice:problems:v3",
+              "blockId": "imaginary-unit:practice:problems:v4",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -353,12 +353,12 @@
           ]
         },
         {
-          "sectionId": "imaginary-unit:check:v3",
+          "sectionId": "imaginary-unit:check:v4",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "imaginary-unit:check:problems:v3",
+              "blockId": "imaginary-unit:check:problems:v4",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -374,12 +374,12 @@
           ]
         },
         {
-          "sectionId": "imaginary-unit:summary:v3",
+          "sectionId": "imaginary-unit:summary:v4",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "imaginary-unit:summary:text:v3",
+              "blockId": "imaginary-unit:summary:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -414,9 +414,9 @@
     {
       "public": {
         "lessonKey": "complex-arithmetic",
-        "versionId": "complex-arithmetic:v2",
+        "versionId": "complex-arithmetic:v3",
         "title": "복소수의 계산: i 제곱만 바꿔 주면 된다",
-        "summary": "복소수를 문자식처럼 더하고 곱하되, i 제곱이 나오면 그 자리에서 마이너스 1로 바꿔요.",
+        "summary": "복소수를 문자식처럼 더하고 곱하되, i 제곱이 나오면 바로 마이너스 1로 바꿔요.",
         "estimatedMinutes": 12,
         "conceptKeys": [
           "complex-arithmetic",
@@ -431,12 +431,12 @@
       },
       "sections": [
         {
-          "sectionId": "complex-arithmetic:explanation:v2",
+          "sectionId": "complex-arithmetic:explanation:v3",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "complex-arithmetic:explanation:text:v2",
+              "blockId": "complex-arithmetic:explanation:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -452,7 +452,7 @@
               }
             },
             {
-              "blockId": "complex-arithmetic:explanation:gather:v2",
+              "blockId": "complex-arithmetic:explanation:gather:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -468,7 +468,7 @@
               }
             },
             {
-              "blockId": "complex-arithmetic:explanation:conjugate:v2",
+              "blockId": "complex-arithmetic:explanation:conjugate:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -484,7 +484,7 @@
               }
             },
             {
-              "blockId": "complex-arithmetic:explanation:drawing:v2",
+              "blockId": "complex-arithmetic:explanation:drawing:v3",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -699,12 +699,12 @@
           ]
         },
         {
-          "sectionId": "complex-arithmetic:example:v2",
+          "sectionId": "complex-arithmetic:example:v3",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "complex-arithmetic:example:text:v2",
+              "blockId": "complex-arithmetic:example:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -714,7 +714,7 @@
               }
             },
             {
-              "blockId": "complex-arithmetic:example:divide:v2",
+              "blockId": "complex-arithmetic:example:divide:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -732,12 +732,12 @@
           ]
         },
         {
-          "sectionId": "complex-arithmetic:practice:v2",
+          "sectionId": "complex-arithmetic:practice:v3",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "complex-arithmetic:practice:problems:v2",
+              "blockId": "complex-arithmetic:practice:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -754,12 +754,12 @@
           ]
         },
         {
-          "sectionId": "complex-arithmetic:check:v2",
+          "sectionId": "complex-arithmetic:check:v3",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "complex-arithmetic:check:problems:v2",
+              "blockId": "complex-arithmetic:check:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -775,12 +775,12 @@
           ]
         },
         {
-          "sectionId": "complex-arithmetic:summary:v2",
+          "sectionId": "complex-arithmetic:summary:v3",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "complex-arithmetic:summary:text:v2",
+              "blockId": "complex-arithmetic:summary:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,

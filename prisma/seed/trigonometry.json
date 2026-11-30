@@ -46,7 +46,7 @@
     {
       "public": {
         "lessonKey": "trig-ratio",
-        "versionId": "trig-ratio:v2",
+        "versionId": "trig-ratio:v3",
         "title": "삼각비의 뜻: 각이 변의 비를 정한다",
         "summary": "직각삼각형에서 각 하나가 세 변의 비를 정한다는 것을 닮음으로 확인해요.",
         "estimatedMinutes": 12,
@@ -61,12 +61,12 @@
       },
       "sections": [
         {
-          "sectionId": "trig-ratio:explanation:v2",
+          "sectionId": "trig-ratio:explanation:v3",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "trig-ratio:explanation:text:v2",
+              "blockId": "trig-ratio:explanation:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -87,7 +87,7 @@
               }
             },
             {
-              "blockId": "trig-ratio:explanation:drawing:v2",
+              "blockId": "trig-ratio:explanation:drawing:v3",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -246,7 +246,7 @@
               }
             },
             {
-              "blockId": "trig-ratio:explanation:text-2:v2",
+              "blockId": "trig-ratio:explanation:text-2:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -262,24 +262,24 @@
               }
             },
             {
-              "blockId": "trig-ratio:explanation:text-3:v2",
+              "blockId": "trig-ratio:explanation:text-3:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
               "payload": {
-                "text": "세 변이 $3$, $4$, $5$인 직각삼각형을 볼게요. $3$의 맞은편 각을 $A$라 하면 $\\sin A = \\dfrac{3}{5}$, $\\cos A = \\dfrac{4}{5}$, $\\tan A = \\dfrac{3}{4}$예요.\n\n헷갈릴 때는 기준이 되는 각을 먼저 찍으세요. 그 각에서 보아 맞은편이 어디인지, 붙어 있는 쪽이 어디인지 짚어 보세요. 각이 바뀌면 맞변과 밑변도 바뀌어요.",
+                "text": "세 변이 $3$, $4$, $5$인 직각삼각형을 볼게요. $3$의 맞은편 각을 $A$라 하면 $\\sin A = \\dfrac{3}{5}$, $\\cos A = \\dfrac{4}{5}$, $\\tan A = \\dfrac{3}{4}$예요.\n\n헷갈릴 때는 기준이 되는 각을 먼저 찍으세요. 그 각에서 보아 맞은편이 어디인지, 붙어 있는 쪽이 어디인지 찾아 보세요. 각이 바뀌면 맞변과 밑변도 바뀌어요.",
                 "definitions": []
               }
             }
           ]
         },
         {
-          "sectionId": "trig-ratio:example:v2",
+          "sectionId": "trig-ratio:example:v3",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "trig-ratio:example:text:v2",
+              "blockId": "trig-ratio:example:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -302,12 +302,12 @@
           ]
         },
         {
-          "sectionId": "trig-ratio:practice:v2",
+          "sectionId": "trig-ratio:practice:v3",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "trig-ratio:practice:problems:v2",
+              "blockId": "trig-ratio:practice:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -324,12 +324,12 @@
           ]
         },
         {
-          "sectionId": "trig-ratio:check:v2",
+          "sectionId": "trig-ratio:check:v3",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "trig-ratio:check:problems:v2",
+              "blockId": "trig-ratio:check:problems:v3",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -345,17 +345,17 @@
           ]
         },
         {
-          "sectionId": "trig-ratio:summary:v2",
+          "sectionId": "trig-ratio:summary:v3",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "trig-ratio:summary:text:v2",
+              "blockId": "trig-ratio:summary:text:v3",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
               "payload": {
-                "text": "직각삼각형에서 각 하나가 정해지면 세 변의 비가 따라 정해져요. 닮음이기 때문이에요. 그 비가 삼각비예요.\n\n$\\sin A$는 맞변÷빗변, $\\cos A$는 밑변÷빗변, $\\tan A$는 맞변÷밑변이에요.\n\n$\\tan A$는 $\\dfrac{\\sin A}{\\cos A}$와 같아요.\n\n기준이 되는 각을 먼저 찍고 맞변과 밑변을 짚는 것이 순서예요.",
+                "text": "직각삼각형에서 각 하나가 정해지면 세 변의 비가 따라 정해져요. 닮음이기 때문이에요. 그 비가 삼각비예요.\n\n$\\sin A$는 맞변÷빗변, $\\cos A$는 밑변÷빗변, $\\tan A$는 맞변÷밑변이에요.\n\n$\\tan A$는 $\\dfrac{\\sin A}{\\cos A}$와 같아요.\n\n기준이 되는 각을 먼저 찍고 맞변과 밑변을 찾는 것이 순서예요.",
                 "definitions": [
                   {
                     "conceptKey": "similar-triangles",

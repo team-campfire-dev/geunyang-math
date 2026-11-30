@@ -515,7 +515,7 @@
     {
       "public": {
         "lessonKey": "completing-square",
-        "versionId": "completing-square:v3",
+        "versionId": "completing-square:v4",
         "title": "제곱근으로 풀기와 완전제곱식 만들기",
         "summary": "인수분해가 되지 않는 이차방정식을 제곱의 형태로 고쳐, 제곱근으로 풀어요.",
         "estimatedMinutes": 12,
@@ -531,17 +531,17 @@
       },
       "sections": [
         {
-          "sectionId": "completing-square:explanation:v3",
+          "sectionId": "completing-square:explanation:v4",
           "role": "explanation",
           "title": "개념 만나기",
           "contentBlocks": [
             {
-              "blockId": "completing-square:explanation:text:v3",
+              "blockId": "completing-square:explanation:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
               "payload": {
-                "text": "$x^2 = 9$는 인수분해하지 않아도 풀려요. 제곱해서 $9$가 되는 수를 찾으면 되니 $x = \\pm 3$이에요.\n\n$(x-1)^2 = 16$도 같아요. 괄호 안을 하나의 덩어리로 보세요. 제곱해서 $16$이 되는 수이니 $x - 1 = \\pm 4$예요. 그래서 $x = 5$ 또는 $x = -3$이에요.\n\n그러니 이차방정식을 「무엇의 제곱 = 어떤 수」 형태로만 만들면 돼요. 그러면 제곱근으로 바로 풀 수 있어요. 그 형태로 고치는 것을 완전제곱식 만들기라고 해요.",
+                "text": "$x^2 = 9$는 인수분해하지 않아도 풀려요. 제곱해서 $9$가 되는 수를 찾으면 되니 $x = \\pm 3$이에요.\n\n$(x-1)^2 = 16$도 같아요. 괄호 안을 수 하나로 보세요. 제곱해서 $16$이 되는 수이니 $x - 1 = \\pm 4$예요. 그래서 $x = 5$ 또는 $x = -3$이에요.\n\n그러니 이차방정식을 「무엇의 제곱 = 어떤 수」 형태로만 만들면 돼요. 그러면 제곱근으로 바로 풀 수 있어요. 그 형태로 고치는 것을 완전제곱식 만들기라고 해요.",
                 "definitions": [
                   {
                     "conceptKey": "square-root",
@@ -557,7 +557,7 @@
               }
             },
             {
-              "blockId": "completing-square:explanation:text-2:v3",
+              "blockId": "completing-square:explanation:text-2:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -573,7 +573,7 @@
               }
             },
             {
-              "blockId": "completing-square:explanation:drawing:v3",
+              "blockId": "completing-square:explanation:drawing:v4",
               "kind": "core.scene",
               "typeVersion": 1,
               "required": true,
@@ -787,7 +787,7 @@
               }
             },
             {
-              "blockId": "completing-square:explanation:text-3:v3",
+              "blockId": "completing-square:explanation:text-3:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -805,12 +805,12 @@
           ]
         },
         {
-          "sectionId": "completing-square:example:v3",
+          "sectionId": "completing-square:example:v4",
           "role": "worked_example",
           "title": "함께 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "completing-square:example:text:v3",
+              "blockId": "completing-square:example:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
@@ -833,12 +833,12 @@
           ]
         },
         {
-          "sectionId": "completing-square:practice:v3",
+          "sectionId": "completing-square:practice:v4",
           "role": "practice",
           "title": "직접 풀어 보기",
           "contentBlocks": [
             {
-              "blockId": "completing-square:practice:problems:v3",
+              "blockId": "completing-square:practice:problems:v4",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -855,12 +855,12 @@
           ]
         },
         {
-          "sectionId": "completing-square:check:v3",
+          "sectionId": "completing-square:check:v4",
           "role": "check",
           "title": "혼자 확인하기",
           "contentBlocks": [
             {
-              "blockId": "completing-square:check:problems:v3",
+              "blockId": "completing-square:check:problems:v4",
               "kind": "core.problem_set",
               "typeVersion": 2,
               "required": true,
@@ -876,12 +876,12 @@
           ]
         },
         {
-          "sectionId": "completing-square:summary:v3",
+          "sectionId": "completing-square:summary:v4",
           "role": "summary",
           "title": "배운 개념 돌아보기",
           "contentBlocks": [
             {
-              "blockId": "completing-square:summary:text:v3",
+              "blockId": "completing-square:summary:text:v4",
               "kind": "core.rich_text",
               "typeVersion": 3,
               "required": true,
