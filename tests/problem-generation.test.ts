@@ -70,8 +70,8 @@ describe('writing questions and checking them before an author sees them', () =>
   });
 
   it('aims at a mistake guessed for one learner by the name it was given, and warns against giving it away', () => {
-    const text = writerRequest({ ...request, hypotheses: [{ key: 'hypothesis:1', mistake: '제곱근을 씌우지 않기 — 제곱의 합을 그대로 쓴다.' }] }, context);
-    expect(text).toContain('- hypothesis:1: 제곱근을 씌우지 않기 — 제곱의 합을 그대로 쓴다.');
+    const text = writerRequest({ ...request, hypotheses: [{ key: 'hypothesis:1', mistake: '제곱근을 씌우지 않기: 제곱의 합을 그대로 쓴다.' }] }, context);
+    expect(text).toContain('- hypothesis:1: 제곱근을 씌우지 않기: 제곱의 합을 그대로 쓴다.');
     expect(text).toContain('미리 알려 주거나 경고하지 않는다');
   });
 

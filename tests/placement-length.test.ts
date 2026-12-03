@@ -99,18 +99,15 @@ describe('placing a learner', () => {
 
   it('does not put a course beside the school line to somebody who chose nothing', () => {
     // Saying nothing is not asking for everything. Without a target the placement covers the line
-    // the catalogue is ordered along and no more — the same 48 concepts it covered before 응용계산
-    // was installed beside it, although the graph now holds 52.
-    const line = placementScope(graph, schoolLine.flatMap((lesson) => lesson.conceptKeys));
-    // 48 before 제곱근과 실수, 54 before 인수분해와 이차방정식, 63 before 이차함수와 다항식,
-    // 70 before 복소수와 이차부등식, 78 before 경우의 수와 집합·명제, 85 before 도형의 방정식과
-    // 함수와 그래프 added nine more and finished 고1. 94 before the 중학교 backfill began
-    // with 소인수분해 and 좌표평면, which are six more, 도형 opened with another six, and
-    // 입체도형·자료의 정리 finished 중1 with six more. 중2의 도형 두 과정이 여덟을 더했고,
-    // 피타고라스 정리와 확률이 일곱을 더해 중2가 끝났고, 삼각비·원의 성질·대푯값과
-    // 산포도가 아홉을 더해 중3의 빈 곳까지 메워졌다.
-    expect(line).toHaveLength(136);
-    expect(graph.keys.length).toBeGreaterThan(line.length);
+    // the catalogue is ordered along and no more: every concept the line teaches, and none that only
+    // a course beside it teaches.
+    const taught = schoolLine.flatMap((lesson) => lesson.conceptKeys);
+    const line = placementScope(graph, taught);
+    expect(taught.filter((key) => !line.includes(key))).toEqual([]);
+    const besideOnly = lessons.filter((lesson) => !schoolLine.includes(lesson))
+      .flatMap((lesson) => lesson.conceptKeys).filter((key) => !taught.includes(key));
+    expect(besideOnly.length, '줄 밖에서만 가르치는 개념이 없으면 이 테스트는 아무것도 확인하지 않는다').toBeGreaterThan(0);
+    expect(line.filter((key) => besideOnly.includes(key))).toEqual([]);
     for (const key of ['cost-price', 'discount-rate', 'concentration', 'speed']) expect(line).not.toContain(key);
   });
 

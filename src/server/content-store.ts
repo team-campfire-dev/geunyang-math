@@ -5,18 +5,19 @@ import { canonicalJson, ContentError, diagnosticDefinitionSchema, parseContentBu
 import { frozenProblem } from '@/core/published-lock';
 import type { PublishedDefinition } from '@/core/glossary';
 import { problemSetRefs, storedLessonOf, type LessonRecord, type StoredLesson, type StoredProblem, type StoredProblemSet } from '@/core/content';
+import { lessonMetadataOf } from '@/core/stored-documents';
 import { defaultCourseTrack, type ContentBlock, type CourseStage, type CourseTrack } from '@/shared/api';
 import { definitionRefId, type DefinitionRef, type ConceptScope } from '@/shared/rich-text';
 
 type Db = Prisma.TransactionClient;
 const json = (value: unknown) => JSON.parse(JSON.stringify(value)) as Prisma.InputJsonValue;
 const hash = (value: unknown) => createHash('sha256').update(canonicalJson(value)).digest('hex');
+/** What a GeneratedProblemSet id begins with, so its rows can never be taken for a version's. */
+export const generatedPrefix = 'generated:';
 /**
  * A published question as a row: what it is apart from its blocks. The blocks are rows of their own,
  * so reading a question back joins the two. Every question belongs to a problem set version.
  */
-/** What a GeneratedProblemSet id begins with, so its rows can never be taken for a version's. */
-export const generatedPrefix = 'generated:';
 const problemRows = (ownerVersionId: string, problems: StoredProblem[], ownerKind: 'problem_set' | 'generated' = 'problem_set') =>
   problems.map((problem, order) => ({ ownerKind, ownerVersionId, problemVersionId: problem.problemVersionId,
     order, conceptKeys: json(problem.conceptKeys), responseSpec: json(problem.responseSpec),
@@ -175,14 +176,14 @@ export async function lessonRecords(db: Db, versionIds: string[]): Promise<Map<s
     blockIndex(db, wanted),
   ]);
   const stored = versions.map(version => {
-    const metadata = version.metadata as { public: StoredLesson['public']; review: StoredLesson['review'] };
+    const metadata = lessonMetadataOf(version.metadata);
     return { id: version.id, record: {
       public: metadata.public,
       sections: sections.filter(section => section.lessonVersionId === version.id).map(section => ({
         sectionId: section.sectionId, role: section.role as StoredLesson['sections'][number]['role'],
         title: section.title, contentBlocks: blocksOf(version.id, 'section', section.sectionId, 'body'),
       })),
-      review: metadata.review ?? null,
+      review: metadata.review,
     } satisfies StoredLesson };
   });
   const sets = await problemSetRecords(db, stored.flatMap(({ record }) => problemSetRefs(record).map(ref => ref.problemSetVersionId)));
@@ -202,7 +203,6 @@ export async function lessonRecord(db: Db, versionId: string): Promise<LessonRec
   return (await lessonRecords(db, [versionId])).get(versionId) ?? null;
 }
 
-/** A diagnostic is its own columns and the questions the rows hold for it, in their order. */
 /** Diagnostics as a bundle carries them: the row, with the reference to the set version its questions come from. */
 export function diagnosticDefinitions(rows: DiagnosticVersion[]): DiagnosticDefinition[] {
   return rows.map(row => diagnosticDefinitionSchema.parse({ versionId: row.id, diagnosticKey: row.diagnosticKey,

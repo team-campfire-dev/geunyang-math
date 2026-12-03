@@ -1,6 +1,6 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { existingRows, removeRowsAddedSince, type Existing } from './cleanup';
+import { openTestDatabase, removeRowsAddedSince, type Existing } from './cleanup';
 import * as database from '@/server/db';
 import { hashSessionToken } from '@/server/auth';
 import { importContent } from '@/server/content-store';
@@ -26,10 +26,7 @@ describe.skipIf(!url)('chat apps connecting with a code and editing lessons over
   let lessonKey: string;
 
   beforeAll(async () => {
-    const parsed = new URL(url!);
-    if (parsed.protocol !== 'mysql:' || !parsed.pathname.endsWith('_test')) throw new Error('Use an isolated _test database.');
-    db = database.createDatabase(url!);
-    existing = await existingRows(db);
+    ({ db, existing } = await openTestDatabase(url!));
     lessonKey = `mcp-${randomUUID()}`;
     const base = JSON.parse(JSON.stringify(seedLessons[0]).replaceAll('fraction-meaning', lessonKey)) as LessonRecord;
     await importContent(db, lessonBundle([base], { key: `course-${lessonKey}`, title: '검사 코스' }));

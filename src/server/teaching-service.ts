@@ -7,9 +7,9 @@ import { LearningService } from './learning-service';
 import { assignCourse, endLink, mayAssign, newInviteCode, setByOf, unassignCourse, type Teacher } from './teaching';
 import { courseVisibilities, type CourseVisibility, type TaughtLearner, type TeachingResponse, type TeachingView } from '@/shared/teaching';
 import type { CourseStage, CourseTrack } from '@/shared/api';
+import { rowId as id } from './http';
 
 type Tx = Prisma.TransactionClient;
-const id = z.string().min(1).max(191);
 const actionSchema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('invite.renew') }).strict(),
   z.object({ action: z.literal('learner.find'), query: z.string().trim().min(2).max(80) }).strict(),

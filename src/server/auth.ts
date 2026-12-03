@@ -40,9 +40,6 @@ export function readCookie(request: Request, name: string): string | null {
   // Duplicate values are ambiguous and may indicate a cookie shadowing attempt.
   return entries.length === 1 ? entries[0].slice(name.length + 1) : null;
 }
-export function readSessionToken(request: Request) {
-  return readCookie(request, googleCookieName()) ?? (developmentLoginEnabled(request) ? readCookie(request, 'gm_session') : null);
-}
 /** The login a request came on, with its account — or null when it came on none that is still good. */
 export async function currentSession(request: Request) {
   const googleToken = googleLoginEnabled() ? readCookie(request, googleCookieName()) : null;
@@ -60,6 +57,16 @@ export async function requireUser(request: Request) {
   const user = await sessionUser(request);
   if (!user) throw new AppError(401, 'unauthenticated', '학습을 저장하려면 먼저 로그인해 주세요.');
   return user;
+}
+/**
+ * Binds a change to the account the screen was showing when somebody made it. Cookies may have
+ * switched accounts in another tab since that screen loaded, so the screen names its account in a
+ * header, and a change sent under a different one is refused rather than saved to it.
+ */
+export function assertShownAccount(request: Request, header: string, userId: string) {
+  if (request.headers.get(header) !== userId) {
+    throw new AppError(409, 'account_changed', '로그인 계정이 바뀌었어요. 화면을 새로 불러온 뒤 다시 시도해 주세요.');
+  }
 }
 export function assertSameOrigin(request: Request) {
   const expected = trustedAppOrigin() ?? (developmentLoginEnabled(request) ? new URL(request.url).origin : null);

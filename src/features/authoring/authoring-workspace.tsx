@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { AttemptView, LessonSection, ContentBlock } from '@/shared/api';
+import { questionIdsOf, type AttemptView, type LessonSection, type ContentBlock } from '@/shared/api';
 import {
   blockFormOf, copyBlock, copyProblem, copySection, dropLooseProblems, editShape,
   insertAfter, issueText, looseProblems, mayGrantRoles, mayPublish, moveBlock, nextBlockId, nextSectionId,
@@ -475,11 +475,10 @@ export function AuthoringWorkspace() {
     ? edit.problems.find((problem) => problem.problemVersionId === selected.id) : undefined;
   // A question is held by exactly one activity, and that activity is what says where it sits.
   const holderIndex = chosenProblem
-    ? section.contentBlocks.findIndex((block) => Array.isArray(block.payload.problemVersionIds)
-      && (block.payload.problemVersionIds as string[]).includes(chosenProblem.problemVersionId))
+    ? section.contentBlocks.findIndex((block) => questionIdsOf(block).includes(chosenProblem.problemVersionId))
     : -1;
   const holder = holderIndex >= 0 ? section.contentBlocks[holderIndex] : undefined;
-  const holderIds = holder && Array.isArray(holder.payload.problemVersionIds) ? holder.payload.problemVersionIds as string[] : [];
+  const holderIds = holder ? questionIdsOf(holder) : [];
   const problemAt = chosenProblem ? holderIds.indexOf(chosenProblem.problemVersionId) : -1;
   const writeHolder = (ids: string[], problems: DraftProblem[]) => setEdit({ ...edit,
     sections: writeSectionBlock(holderIndex, { ...holder!, payload: { ...holder!.payload, problemVersionIds: ids } }),
@@ -533,8 +532,7 @@ export function AuthoringWorkspace() {
     }
     const holds = (item: LessonSection) => (issue.sectionId ? item.sectionId === issue.sectionId : false)
       || (issue.blockId ? item.contentBlocks.some((block) => block.blockId === issue.blockId) : false)
-      || (issue.problemVersionId ? item.contentBlocks.some((block) => Array.isArray(block.payload.problemVersionIds)
-        && (block.payload.problemVersionIds as string[]).includes(issue.problemVersionId!)) : false);
+      || (issue.problemVersionId ? item.contentBlocks.some((block) => questionIdsOf(block).includes(issue.problemVersionId!)) : false);
     const at = edit.sections.findIndex(holds);
     const home = at >= 0 ? at : sectionIndex;
     setSectionIndex(home);
@@ -760,9 +758,8 @@ export function AuthoringWorkspace() {
                   onGenerate={generateFor}
                   onTake={(generated) => {
                     const made = takeGenerated(generated, draft.lessonKey, section.role, edit.meta.versionId, problemIds);
-                    const ids = Array.isArray(chosenBlock.payload.problemVersionIds) ? (chosenBlock.payload.problemVersionIds as string[]) : [];
                     setEdit({ ...edit, problems: [...edit.problems, made],
-                      sections: writeSectionBlock(selected.index, { ...chosenBlock, payload: { ...chosenBlock.payload, problemVersionIds: [...ids, made.problemVersionId] } }) });
+                      sections: writeSectionBlock(selected.index, { ...chosenBlock, payload: { ...chosenBlock.payload, problemVersionIds: [...questionIdsOf(chosenBlock), made.problemVersionId] } }) });
                   }} />}
               </>}
               onChange={(next) => writeBlocks(section.contentBlocks.map((item, position) => (position === selected.index ? next : item)))}

@@ -32,8 +32,7 @@ type Drag = { index: number; mode: 'move' | 'resize'; on: 'item' | 'zone'; origi
  * A drawing surface instead of a coordinate form. Shapes are dragged and resized with the pointer,
  * and the same renderer the learner sees draws the canvas, so what is arranged here is what ships.
  * Everything it produces is the declarative scene the validator already checks.
- */
-/**
+ *
  * `arrangingRefusal`, when set, is the reason this drawing may not be arranged by hand — it sits
  * somewhere arranging would be read as an answer, or as the explanation of one. The publishing
  * validator refuses those, and this refuses them here rather than at the end of the work.

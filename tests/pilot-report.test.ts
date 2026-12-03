@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { existingRows, removeRowsAddedSince, type Existing } from './cleanup';
+import { closeTestDatabase, openTestDatabase, type Existing } from './cleanup';
 import { getActivityProblemIds, type StoredProblem } from '@/core/content';
 import { lessonBundle, seedLessons, writtenAnswer } from './fixtures/content';
 import { createDatabase } from '@/server/db';
@@ -23,8 +23,7 @@ describe.skipIf(!testDatabaseUrl)('MySQL pilot report', () => {
   let from: Date;
 
   beforeAll(async () => {
-    db = createDatabase(testDatabaseUrl!);
-    existing = await existingRows(db);
+    ({ db, existing } = await openTestDatabase(testDatabaseUrl!));
     service = new LearningService(db);
     for (const seed of seedLessons) await importContent(db, lessonBundle([seed]));
     from = new Date(Date.now() + 1000);
@@ -32,8 +31,7 @@ describe.skipIf(!testDatabaseUrl)('MySQL pilot report', () => {
   }, 30_000);
 
   afterAll(async () => {
-    if (existing) await removeRowsAddedSince(db, existing);
-    await db?.$disconnect();
+    await closeTestDatabase(db, existing);
   });
 
   const report = () => pilotReport(db, { from });

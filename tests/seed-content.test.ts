@@ -3,7 +3,7 @@ import curriculum from '../prisma/seed/fractions.json';
 import dictionary from '../content/glossary-v2.json';
 import { parseContentBundle, validateReferences } from '@/core/content-bundle';
 import { definitionReferences, toPublicLesson } from '@/core/content';
-import { createDatabase } from '@/server/db';
+import { testDatabase } from './cleanup';
 import { lessonRecord, verifyContent } from '@/server/content-store';
 import { assembleLesson } from './fixtures/content';
 
@@ -48,9 +48,7 @@ describe('atomic-concept curriculum', () => {
 const url = process.env.TEST_DATABASE_URL;
 describe.skipIf(!url)('deployed curriculum on MySQL', () => {
   it('reads every seeded lesson back whole, with its concept definitions in place', async () => {
-    const parsed = new URL(url!);
-    if (parsed.protocol !== 'mysql:' || !parsed.pathname.endsWith('_test')) throw new Error('Use an isolated _test database.');
-    const db = createDatabase(url!);
+    const db = testDatabase(url!);
     try {
       for (const record of records) expect(await lessonRecord(db, record.public.versionId)).toEqual(record);
       expect(await db.conceptDefinition.count({ where: { scopeKind: 'global', conceptKey: { in: bundle.concepts.map(c => c.key) } } })).toBe(7);

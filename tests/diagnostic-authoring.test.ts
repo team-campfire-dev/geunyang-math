@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { existingRows, removeRowsAddedSince, type Existing } from './cleanup';
+import { closeTestDatabase, openTestDatabase, type Existing } from './cleanup';
 import { createDatabase } from '@/server/db';
 import { AuthoringService } from '@/server/authoring';
 import { currentDiagnostic, problemSetRecords } from '@/server/content-store';
@@ -19,15 +19,11 @@ describe.skipIf(!url)('writing a placement', () => {
   let existing: Existing;
   let service: AuthoringService;
   beforeAll(async () => {
-    const parsed = new URL(url!);
-    if (parsed.protocol !== 'mysql:' || !parsed.pathname.endsWith('_test')) throw new Error('Use an isolated _test database.');
-    db = createDatabase(url!);
-    existing = await existingRows(db);
+    ({ db, existing } = await openTestDatabase(url!));
     service = new AuthoringService(db);
   });
   afterAll(async () => {
-    if (existing) await removeRowsAddedSince(db, existing);
-    await db?.$disconnect();
+    await closeTestDatabase(db, existing);
   });
 
   const account = async (role?: 'admin' | 'author') => {

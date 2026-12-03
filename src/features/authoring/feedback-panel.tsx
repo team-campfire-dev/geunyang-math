@@ -5,8 +5,8 @@ import { feedbackReasons, reasonLabel, type FeedbackAction, type FeedbackEntry, 
 import { Icon } from '@/features/learning/icons';
 import { RichText } from '@/features/learning/content-blocks';
 import { feedbackApi } from './api-client';
+import { errorMessage } from '@/features/api-client';
 
-const messageOf = (reason: unknown) => (reason instanceof Error ? reason.message : '요청을 처리하지 못했어요. 다시 시도해 주세요.');
 type Showing = 'open' | 'resolved' | 'all';
 const showingNames: Record<Showing, string> = { open: '처리할 의견', resolved: '처리한 의견', all: '전체' };
 
@@ -28,13 +28,13 @@ export function FeedbackPanel({ userId, onEdit }: { userId: string; onEdit: (les
   const [reason, setReason] = useState<FeedbackReason | 'written' | ''>('');
 
   const load = useCallback(async () => setInbox((await feedbackApi.inbox()).inbox), []);
-  useEffect(() => { load().catch((reason) => setError(messageOf(reason))); }, [load]);
+  useEffect(() => { load().catch((reason) => setError(errorMessage(reason))); }, [load]);
 
   const act = async (action: FeedbackAction) => {
     if (busy) return;
     setBusy(true); setError('');
     try { await feedbackApi.act(action, userId); await load(); }
-    catch (reason) { setError(messageOf(reason)); }
+    catch (reason) { setError(errorMessage(reason)); }
     finally { setBusy(false); }
   };
 

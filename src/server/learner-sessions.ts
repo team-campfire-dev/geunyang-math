@@ -7,6 +7,7 @@ import { setByName } from '@/shared/teaching';
 import { authoringRole } from './authoring';
 import { AppError } from './errors';
 import { setByOf } from './teaching';
+import { splitRichText } from '@/shared/rich-text';
 
 const minute = 60_000;
 const day = 24 * 60 * minute;
@@ -21,7 +22,9 @@ const loginLifetime = 7 * day;
 /** What a question asks, short enough to name it in a line: its first text, without the marks that set mathematics. */
 export function promptLine(payload: unknown) {
   const text = typeof (payload as { text?: unknown } | null)?.text === 'string' ? (payload as { text: string }).text : '';
-  const plain = text.replace(/\$/g, '').replace(/\\[a-z]+\s*/gi, '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+  // A formula keeps its symbols and loses the TeX words and braces around them, so 「$\\overline{AB}$」 reads 「AB」.
+  const plain = splitRichText(text).map((segment) => (segment.kind === 'math'
+    ? segment.equation.replace(/\\[a-z]+\s*/gi, '').replace(/[{}]/g, '') : segment.value)).join('').replace(/\s+/g, ' ').trim();
   return plain.length > 80 ? `${plain.slice(0, 79)}…` : plain;
 }
 const statusOf = (result: unknown): 'correct' | 'incorrect' | 'invalid' => {

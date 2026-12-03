@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import Link from 'next/link';
-import { courseStageLabels, courseTrackLabels, courseTracks, defaultCourseTrack, stagesOf, type ActionResponse, type AssignmentView, type AttemptView, type CourseTrack, type DiagnosticView, type LessonDocument, type ContentBlock, type EnrollmentView, type LearningAction, type LearningState, type PublicLesson, type PublicProblem, type PublicProblemSet, type PublicConcept, type PublicCourse } from '@/shared/api';
+import { courseStageLabels, questionIdsOf, courseTrackLabels, courseTracks, defaultCourseTrack, stagesOf, type ActionResponse, type AssignmentView, type AttemptView, type CourseTrack, type DiagnosticView, type LessonDocument, type ContentBlock, type EnrollmentView, type LearningAction, type LearningState, type PublicLesson, type PublicProblem, type PublicProblemSet, type PublicConcept, type PublicCourse } from '@/shared/api';
 import { ApiError, learningApi, supportsWebAuthentication, type Session } from './api-client';
 import { placeSearch, readPlace, sameWork, type Page, type Place } from './app-url';
 import { assertLearningResponseAccount, clearAuthReturn, GOOGLE_LOGIN_PATH, isNativeBrowser, LearningResponseError, parseAuthError, readAuthReturn, saveAuthReturn, type AuthReturn } from './auth-client';
@@ -26,6 +26,7 @@ import { Icon, type IconName } from './icons';
 import { AiPracticeNote, AiPracticePanel } from './ai-practice';
 import { problemIdsIn } from '@/shared/authoring';
 import { coursesLabel, maxScopeCourses, scopeKey, type PracticeScope } from '@/shared/ai-practice';
+import { errorMessage } from '@/features/api-client';
 
 type Dispatch = (action: LearningAction) => Promise<ActionResponse>;
 const roleLabels = { explanation: '개념 이해', worked_example: '함께 풀기', practice: '직접 연습', check: '확인 퀴즈', summary: '마무리' };
@@ -75,12 +76,6 @@ const assignmentTiming = (item: Pick<AssignmentView, 'recommendedAt' | 'opensAt'
     item.dueAt ? `${formatMoment(item.dueAt)} 마감` : null,
     !item.dueAt ? `${formatDate(item.recommendedAt)} 권장 · 마감 없음` : null,
   ].filter(Boolean).join(' · ');
-const messageOf = (error: unknown) => error instanceof Error ? error.message : '문제가 생겼어요. 다시 시도해 주세요.';
-/**
- * Takes the learner to one question of a set: the card comes up to the top of the screen and its
- * box takes the cursor. It is asked for by number and done after the redraw, because the box a
- * saved answer sends the learner on to is still disabled while that save is being recorded.
- */
 /**
  * Where a course's sets stand on the shelf, and where one lesson's sets stand inside that course.
  * Both are drawn as ids so that a door elsewhere in the app can name the exact place it opens.
@@ -88,6 +83,11 @@ const messageOf = (error: unknown) => error instanceof Error ? error.message : '
 const shelfGroupId = (courseKey: string, lessonKey: string | null) =>
   lessonKey ? `shelf-${courseKey}-${lessonKey}` : `shelf-${courseKey}`;
 
+/**
+ * Takes the learner to one question of a set: the card comes up to the top of the screen and its
+ * box takes the cursor. It is asked for by number and done after the redraw, because the box a
+ * saved answer sends the learner on to is still disabled while that save is being recorded.
+ */
 function showProblem(index: number) {
   const card = window.document.getElementById(`problem-${index + 1}`);
   if (!card) return;
@@ -147,13 +147,6 @@ function Brand() {
 
 
 
-/**
- * The drawing a lesson wears, and the one the problem sets of that lesson wear with it.
- *
- * A set borrows its lesson's mark instead of drawing one of its own, because that is what says the
- * set is the work of the lesson just read — three sets under one lesson heading are siblings, not
- * three unrelated things. `small` is the same mark at the size of a list row.
- */
 /**
  * The drawings a lesson card wears, and the topic each one belongs to.
  *
@@ -266,6 +259,13 @@ const MARK_BY_STEM: Record<string, keyof typeof LESSON_MARKS> = Object.fromEntri
   ['trig', 'trig'],
 ] as const).flatMap(([mark, stems]) => stems.split(' ').map((stem) => [stem, mark])));
 
+/**
+ * The drawing a lesson wears, and the one the problem sets of that lesson wear with it.
+ *
+ * A set borrows its lesson's mark instead of drawing one of its own, because that is what says the
+ * set is the work of the lesson just read: three sets under one lesson heading are siblings, not
+ * three unrelated things. `small` is the same mark at the size of a list row.
+ */
 function LessonArt({ lessonKey = '', large = false, small = false }: { lessonKey?: string; large?: boolean; small?: boolean }) {
   const mark = MARK_BY_STEM[lessonKey.split('-')[0]] ?? 'general';
   // Only the tilt is left to chance — enough that a row of cards does not look stamped, little
@@ -498,7 +498,7 @@ export function LearningWorkspace() {
       if (generation !== loadGeneration.current) return;
       if (reason instanceof LearningResponseError && reason.kind === 'stale') return;
       if ((reason instanceof ApiError && reason.status === 401) || reason instanceof LearningResponseError) clearPersonalState();
-      setError(messageOf(reason));
+      setError(errorMessage(reason));
     } finally {
       // A load that has been overtaken says nothing about anything, least of all about where the
       // learner is: handing the address to the screen here would let it write 「내 학습」 over the
@@ -683,10 +683,10 @@ export function LearningWorkspace() {
       // A previous tab/account's late success or failure cannot overwrite the current account.
       if (requestAccount.generation !== loadGeneration.current || requestAccount.userId !== authenticatedUserId.current) throw reason;
       if ((reason instanceof ApiError && reason.code === 'account_changed') || (reason instanceof LearningResponseError && reason.kind === 'account-changed')) {
-        clearPersonalState(); void refresh(); setNotice(messageOf(reason)); throw reason;
+        clearPersonalState(); void refresh(); setNotice(errorMessage(reason)); throw reason;
       }
       if (reason instanceof ApiError && reason.status === 401) { clearPersonalState(); setModal('login'); }
-      setError(messageOf(reason)); throw reason;
+      setError(errorMessage(reason)); throw reason;
     } finally { busyRef.current = false; setBusy(false); }
   };
 
@@ -706,7 +706,7 @@ export function LearningWorkspace() {
       const firstIncomplete = nextDocument.sections.findIndex((section) => !enrollment?.completedSectionIds.includes(section.sectionId));
       if (step) { setSectionIndex(Math.min(Math.max(0, step - 1), nextDocument.sections.length - 1)); return; }
       setSectionIndex(enrollment?.status === 'completed' ? 0 : Math.max(0, firstIncomplete));
-    } catch (reason) { if (requestId === lessonRequest.current) setError(messageOf(reason)); }
+    } catch (reason) { if (requestId === lessonRequest.current) setError(errorMessage(reason)); }
     finally { if (requestId === lessonRequest.current) setLessonLoading(false); }
   }
   async function startLesson() {
@@ -806,7 +806,7 @@ export function LearningWorkspace() {
     catch (reason) {
       if (generation !== loadGeneration.current || (reason instanceof LearningResponseError && reason.kind === 'stale')) return;
       if (reason instanceof LearningResponseError || (reason instanceof ApiError && reason.status === 401)) clearPersonalState();
-      setError(messageOf(reason));
+      setError(errorMessage(reason));
     }
     finally { busyRef.current = false; setBusy(false); if (generation === loadGeneration.current) setLoading(false); }
   }
@@ -822,7 +822,7 @@ export function LearningWorkspace() {
       clearPersonalState(); setErasing(false); setAuthError(''); navigate('home');
       setNotice('계정과 학습 기록을 지웠어요. 그동안 함께해 주셔서 고마워요.');
     }
-    catch (reason) { setError(messageOf(reason)); }
+    catch (reason) { setError(errorMessage(reason)); }
     finally { busyRef.current = false; setBusy(false); setLoading(false); }
   }
   async function logout() {
@@ -832,7 +832,7 @@ export function LearningWorkspace() {
       await learningApi.logout(); clearPersonalState(); setAuthError(''); navigate('home');
       setNotice('로그아웃했어요. 다시 로그인하면 저장한 학습을 이어갈 수 있어요.');
     }
-    catch (reason) { setError(messageOf(reason)); }
+    catch (reason) { setError(errorMessage(reason)); }
     finally { busyRef.current = false; setBusy(false); setLoading(false); }
   }
   function openProfile() {
@@ -862,8 +862,8 @@ export function LearningWorkspace() {
     if (!before || !after || before.scope === after.scope) return null;
     if (!after.currentProblem) return '배우려는 과정을 반영했어요. 시작점 확인은 이미 확인한 것으로 충분해서 더 묻지 않아요.';
     return before.status === 'completed'
-      ? '배우려는 과정을 반영했어요. 새 과정에 필요해진 것만 시작점 확인에서 몇 가지 더 물어볼게요 — 지금까지 확인한 것은 그대로예요.'
-      : '배우려는 과정을 반영했어요. 시작점 확인이 새 과정에 맞춰 이어져요 — 이미 답한 문항은 다시 묻지 않아요.';
+      ? '배우려는 과정을 반영했어요. 새 과정에 필요해진 것만 시작점 확인에서 몇 가지 더 물어볼게요. 지금까지 확인한 것은 그대로예요.'
+      : '배우려는 과정을 반영했어요. 시작점 확인이 새 과정에 맞춰 이어져요. 이미 답한 문항은 다시 묻지 않아요.';
   }
   async function saveProfile(event: FormEvent) {
     event.preventDefault();
@@ -1392,8 +1392,7 @@ export function LearningWorkspace() {
     const feedbackSpot = (block: ContentBlock, _index: number, drawn: ReactNode, className: string) =>
       <FeedbackSpot key={block.blockId} blockId={block.blockId} className={className}
         mark={block.kind === 'core.rich_text' ? 'when-noted' : block.kind === 'core.problem_set' ? 'never' : 'always'}>{drawn}</FeedbackSpot>;
-    const problemBlock = (problemVersionId: string) => section.contentBlocks.find((block) => block.kind === 'core.problem_set'
-      && (block.payload.problemVersionIds as string[] | undefined)?.includes(problemVersionId))?.blockId ?? '';
+    const problemBlock = (problemVersionId: string) => section.contentBlocks.find((block) => questionIdsOf(block).includes(problemVersionId))?.blockId ?? '';
     const lessonDone = currentEnrollment?.status === 'completed';
     const answeringClosed = lessonDone || stepDone || waitingStep >= 0;
     const closedNote = lessonDone ? '학습을 마친 수업이에요. 저장한 풀이는 그대로 볼 수 있어요.'

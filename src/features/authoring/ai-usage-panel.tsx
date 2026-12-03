@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import { usageFeatureLabels, type AiUsageView, type UsageTotals } from '@/shared/ai-usage';
 import { aiUsageApi } from './api-client';
+import { errorMessage } from '@/features/api-client';
 
-const messageOf = (reason: unknown) => (reason instanceof Error ? reason.message : '불러오지 못했어요. 다시 시도해 주세요.');
 /** Dollars to the cent, or to a tenth of a cent where the sum is under a dollar and cents would read as nothing. */
 const usd = (micros: number) => {
   const value = micros / 1_000_000;
@@ -30,7 +30,7 @@ export function AiUsagePanel() {
 
   useEffect(() => {
     let live = true;
-    aiUsageApi.view().then((response) => { if (live) setView(response.usage); }, (reason) => { if (live) setError(messageOf(reason)); });
+    aiUsageApi.view().then((response) => { if (live) setView(response.usage); }, (reason) => { if (live) setError(errorMessage(reason)); });
     return () => { live = false; };
   }, []);
 

@@ -14,13 +14,17 @@ import { describe, expect, it } from 'vitest';
 const layout = readFileSync('src/app/layout.tsx', 'utf8');
 const globals = readFileSync('src/app/globals.css', 'utf8');
 const mobile = readFileSync('scripts/build-mobile.mjs', 'utf8');
+const lines = layout.split('\n');
+const html = lines.find((line) => line.includes('<html')) ?? '';
 
 describe('the app’s three faces', () => {
   it('declares each one the stylesheet asks for', () => {
     for (const [token, variable] of [['--font', '--font-sans'], ['--hand', '--font-hand'], ['--mono', '--font-mono']]) {
       expect(globals, `globals.css가 ${token}을 쓰지 않는다`).toContain(`${token}:var(${variable})`);
-      expect(layout, `layout.tsx가 ${variable}을 선언하지 않는다`).toContain(`variable: '${variable}'`);
-      expect(layout, `${variable}이 <html>에 붙지 않았다`).toMatch(new RegExp(`\\.variable\\}`));
+      const declaration = lines.find((line) => line.includes(`variable: '${variable}'`));
+      expect(declaration, `layout.tsx가 ${variable}을 선언하지 않는다`).toBeDefined();
+      const font = declaration!.split('=')[0].replace('const', '').trim();
+      expect(html, `${variable}을 선언한 ${font}이 <html>에 붙지 않았다`).toContain(`\${${font}.variable}`);
     }
   });
 

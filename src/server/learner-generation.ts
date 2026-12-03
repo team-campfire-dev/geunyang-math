@@ -1,7 +1,7 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
-import type { PrismaClient } from '@prisma/client';
-import { parseAssignmentPolicy } from '@/core/assignment';
+import type { Prisma, PrismaClient } from '@prisma/client';
+import { attemptHeld } from '@/core/assignment';
 import type { StoredProblem } from '@/core/content';
 import { gradeAnswer } from '@/core/grading';
 import { answerText } from '@/shared/answer';
@@ -27,7 +27,12 @@ import { generateProblems, type ProblemModel } from './problem-generation';
  */
 
 /** Requests a learner may cause a day. Every request costs, including one where nothing passed. */
-export const dailyGenerations = 5;
+const dailyGenerations = 5;
+/** Whether this learner has a generation left in the last day. Offering one and writing one ask the same thing. */
+export async function mayGenerateToday(db: Prisma.TransactionClient, userId: string): Promise<boolean> {
+  const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
+  return await db.generatedProblemSet.count({ where: { userId, createdAt: { gte: since } } }) < dailyGenerations;
+}
 /** How many of the learner's wrong answers the writer reads. */
 const shownMistakes = 4;
 
@@ -54,9 +59,7 @@ async function mistakesOf(db: Db, userId: string, misconception: string) {
   const attempts = await db.attempt.findMany({ where: { userId }, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
     select: { problemVersionId: true, answer: true, hintUsed: true, result: true,
       submission: { select: { status: true, recipient: { select: { assignment: { select: { policy: true } } } } } } } });
-  const wrong = attempts.filter((attempt) => (attempt.result as GradeResult).status === 'incorrect'
-    && !(attempt.submission && attempt.submission.status !== 'submitted'
-      && parseAssignmentPolicy(attempt.submission.recipient.assignment.policy).results === 'after-submission'));
+  const wrong = attempts.filter((attempt) => (attempt.result as GradeResult).status === 'incorrect' && !attemptHeld(attempt));
   const problems = await publishedProblemRecords(db, [...new Set(wrong.map((attempt) => attempt.problemVersionId))]);
   const seen = new Set<string>();
   const found: { problem: StoredProblem; answer: string }[] = [];
@@ -97,8 +100,7 @@ export const stored = (problem: DraftProblem): StoredProblem => ({
 export async function generateForLearner(db: Db, model: ProblemModel, userId: string, misconception: string, needed: number, beside: string[]): Promise<LearnerGeneration> {
   const record = misconceptionOf(misconception);
   if (!record || needed < 1) return { problemVersionIds: [] };
-  const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
-  if (await db.generatedProblemSet.count({ where: { userId, createdAt: { gte: since } } }) >= dailyGenerations) return { problemVersionIds: [], reason: 'limit' };
+  if (!await mayGenerateToday(db, userId)) return { problemVersionIds: [], reason: 'limit' };
   const mistakes = (await mistakesOf(db, userId, misconception)).slice(0, shownMistakes);
   const conceptKeys = [...new Set(mistakes.flatMap(({ problem }) => problem.conceptKeys))].slice(0, 10);
   if (!mistakes.length || !conceptKeys.length) return { problemVersionIds: [], reason: 'no-evidence' };

@@ -6,6 +6,7 @@
 // hands it to the same hardened KaTeX call. The author writes TeX, never markup.
 
 import { splitRichText } from './rich-text';
+import { movePath, pathPoints, scalePath } from './scene-path';
 
 export const sceneLimits = {
   minSize: 20, maxSize: 2000, defaultWidth: 320, defaultHeight: 200,
@@ -48,9 +49,6 @@ export const isSceneColor = (value: unknown): value is string =>
 /** Resolves to a CSS colour. An unknown name draws nothing rather than guessing a colour. */
 export const cssColor = (value: string | undefined, fallback = 'none') =>
   value === undefined ? fallback : value in scenePalette ? scenePalette[value as SceneColor] : hex.test(value) ? value : fallback;
-
-/** Only path data: commands and numbers. No markup, no references, no expressions. */
-export const pathPattern = /^[MmLlHhVvCcSsQqTtAaZz0-9,.\-+eE\s]+$/;
 
 export type ScenePoint = [number, number];
 // `id` exists so a frame or a task can name the shape it acts on; only those drawings need one.
@@ -103,8 +101,6 @@ export function createSceneItem(kind: SceneItemKind, scene: Scene): SceneItem {
   }
 }
 
-export const emptyScene = (): Scene => ({ width: sceneLimits.defaultWidth, height: sceneLimits.defaultHeight, items: [] });
-
 /** A shape only needs a name once something refers to it, so ids are handed out on first use. */
 export function nameItem(items: SceneItem[], index: number): { items: SceneItem[]; id: string } {
   const existing = items[index]?.id;
@@ -135,7 +131,6 @@ export const emptyFrames = (): SceneFrame[] => [{ changes: [] }, { changes: [] }
 export const snap = (value: number, step = 1) => Math.round(value / step) * step;
 const round = (value: number) => Math.round(value * 100) / 100;
 
-/** The box a shape occupies, used for selection outlines and for keeping a drag on the canvas. */
 /**
  * How much room a label asks for, as characters across and rows down. A formula's source says
  * nothing about its size — `\\frac{3}{4}` is eleven characters and draws about one wide and two
@@ -157,6 +152,7 @@ export function textMetrics(text: string): { characters: number; lines: number }
   return { characters: Math.max(characters, 1), lines };
 }
 
+/** The box a shape occupies, used for selection outlines and for keeping a drag on the canvas. */
 export function itemBounds(item: SceneItem): { x: number; y: number; width: number; height: number } {
   switch (item.kind) {
     case 'rect': case 'strip': return { x: item.x, y: item.y, width: item.width, height: item.height };
@@ -167,9 +163,9 @@ export function itemBounds(item: SceneItem): { x: number; y: number; width: numb
       return { x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
     }
     case 'path': {
-      const numbers = item.d.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
-      const xs = numbers.filter((_, index) => index % 2 === 0), ys = numbers.filter((_, index) => index % 2 === 1);
-      if (!xs.length || !ys.length) return { x: 0, y: 0, width: 0, height: 0 };
+      const points = pathPoints(item.d);
+      if (!points.length) return { x: 0, y: 0, width: 0, height: 0 };
+      const xs = points.map(({ x }) => x), ys = points.map(({ y }) => y);
       return { x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
     }
     case 'text': {
@@ -191,12 +187,8 @@ export function moveItem(item: SceneItem, dx: number, dy: number): SceneItem {
     case 'line': { const [x1, y1] = shift(item.x1, item.y1); const [x2, y2] = shift(item.x2, item.y2); return { ...item, x1, y1, x2, y2 }; }
     case 'polygon': return { ...item, points: item.points.map(([x, y]) => [round(x + dx), round(y + dy)] as ScenePoint) };
     case 'text': { const [x, y] = shift(item.x, item.y); return { ...item, x, y }; }
-    case 'path': {
-      let index = -1;
-      // Path numbers alternate x and y; shifting them moves the curve without reading its commands.
-      const d = item.d.replace(/-?\d+(?:\.\d+)?/g, (match) => String(round(Number(match) + (++index % 2 === 0 ? dx : dy))));
-      return { ...item, d };
-    }
+    // Data still being typed in the editor does not parse, and stays as typed until it does.
+    case 'path': return { ...item, d: movePath(item.d, dx, dy) ?? item.d };
   }
 }
 
@@ -217,12 +209,7 @@ export function resizeItem(item: SceneItem, width: number, height: number): Scen
     case 'path': {
       const scaleX = bounds.width ? next.width / bounds.width : 1;
       const scaleY = bounds.height ? next.height / bounds.height : 1;
-      let index = -1;
-      const d = item.d.replace(/-?\d+(?:\.\d+)?/g, (match) => {
-        const value = Number(match);
-        return String(++index % 2 === 0 ? round(bounds.x + (value - bounds.x) * scaleX) : round(bounds.y + (value - bounds.y) * scaleY));
-      });
-      return { ...item, d };
+      return { ...item, d: scalePath(item.d, bounds, scaleX, scaleY) ?? item.d };
     }
   }
 }

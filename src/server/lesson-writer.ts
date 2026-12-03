@@ -1,10 +1,11 @@
 import 'server-only';
 import { ZodError } from 'zod';
-import { validateLesson, type StoredLesson } from '@/core/content';
+import { blockSchemas, validateLesson, type StoredLesson } from '@/core/content';
 import { courseStageLabels, type ContentBlock, type CourseStage } from '@/shared/api';
 import { itemBounds, sceneColors, type SceneItem } from '@/shared/scene';
 import { beyondStage, notYet } from './stage-range';
 import { writingGuide } from './writing-guide';
+import { withoutMath } from '@/shared/rich-text';
 
 /**
  * Writing a lesson's prose again — the explanation, the worked example and the summary — around the
@@ -38,7 +39,7 @@ export const lessonWriterSystem = `${writingGuide}
 
 ## 이번 일: 발행된 수업의 본문을 다시 쓰기
 
-수업은 단계로 나뉘고 학습자는 한 번에 한 단계만 본다. 다시 쓰는 것은 세 단계다 — 개념 만나기(explanation), 함께 풀어 보기(worked_example), 배운 개념 돌아보기(summary). 문제를 푸는 단계와 문제는 그대로 두고, 아래에 적힌 문제들을 풀 수 있게 설명한다.
+수업은 단계로 나뉘고 학습자는 한 번에 한 단계만 본다. 다시 쓰는 것은 세 단계다. 개념 만나기(explanation), 함께 풀어 보기(worked_example), 배운 개념 돌아보기(summary). 문제를 푸는 단계와 문제는 그대로 두고, 아래에 적힌 문제들을 풀 수 있게 설명한다.
 
 ### 담백하게
 
@@ -52,26 +53,26 @@ export const lessonWriterSystem = `${writingGuide}
 말로만 하면 다시 해석해야 하는 관계는 그림으로 보인다. **개념 만나기에는 움직이는 그림을 하나 이상** 넣는다. 손으로 옮겨 보면 이해가 되는 것(대응하는 변 짝짓기, 경우를 칸에 놓기, 조각 옮기기)이 있으면 **끌어다 놓는 그림**도 하나 넣는다. 그림 하나는 움직이거나 끌어다 놓거나 둘 중 하나다.
 
 그림(scene)의 형식:
-- \`width\` 320~360, \`height\` 180~240. 좌표는 왼쪽 위가 (0, 0)이다. **모든 도형과 글자가 이 안에 있어야 한다** — 움직인 뒤의 위치까지.
+- \`width\` 320~360, \`height\` 180~240. 좌표는 왼쪽 위가 (0, 0)이다. **모든 도형과 글자가 이 안에 있어야 한다.** 움직인 뒤의 위치도 마찬가지다.
 - \`alt\`: 그림 전체를 한 문장으로(수식 기호 $ 없이). \`caption\`: 그림 아래 한 줄(수식 가능).
 - \`items\`: 도형 목록. 종류와 필드:
   - \`{"kind":"polygon","points":[[x,y],...],"closed":true}\` · \`{"kind":"line","x1","y1","x2","y2","arrow":"none|end|both"}\` · \`{"kind":"rect","x","y","width","height","radius"}\` · \`{"kind":"ellipse","cx","cy","rx","ry"}\` · \`{"kind":"text","x","y","text","size","anchor":"start|middle|end","weight":"regular|bold"}\` · \`{"kind":"strip","x","y","width","height","parts","filled"}\`(분수 막대)
   - 공통 필드: \`id\`(영문·숫자·-·_, 움직이거나 끄는 도형에 필수), \`fill\`, \`stroke\`, \`strokeWidth\`(0.25~20), \`dash\`, \`opacity\`(0~1), \`rotate\`.
-  - 색은 이름으로만: ${sceneColors.join(', ')}. 역할로 고른다 — 기본 선과 글자는 ink, 보조 글자는 muted, 지금 가리키는 것은 orange, 그대로 있는 두 번째 대상은 green, 칠하는 면은 fill-soft·sand·sky·light-green, 칠하지 않으면 none.
+  - 색은 이름으로만: ${sceneColors.join(', ')}. 역할로 고른다. 기본 선과 글자는 ink, 보조 글자는 muted, 지금 가리키는 것은 orange, 그대로 있는 두 번째 대상은 green, 칠하는 면은 fill-soft·sand·sky·light-green, 칠하지 않으면 none.
   - 글자의 \`text\`에는 짧은 수식을 $...$로 쓸 수 있다. 글자 크기는 10~16.
   - 점·변의 이름(A, B, C)은 본문과 같게 쓴다. 본문에서도 점 이름은 그냥 A, B, C로 쓴다($\\text{}$로 감싸지 않는다).
 - **그림이 캔버스를 채운다**: 주된 도형이 가로·세로의 60% 이상을 차지하게 크게 그리고, 사방 여백은 12~20으로 둔다.
 - **사각형끼리 겹치지 않는다.** 큰 판 안에 작은 칸을 담는 것은 괜찮다. 색을 바꾸려고 같은 자리에 도형을 하나 더 겹치지 말고, 프레임에서 그 도형의 \`fill\`을 바꾼다.
 - **글자는 서로 겹치지 않는다**: 글자 상자(대략 글자 수 × 크기 × 0.6 너비, 크기 높이)끼리 4 이상 띄우고, 선 바로 위가 아니라 6 이상 떨어뜨린다. 움직인 뒤의 장면에서도 마찬가지다.
-- **움직이는 그림**: \`frames\`(2~8개)와 \`frameMs\`(1200~2200). 각 프레임은 \`{"caption":"...","changes":[{"id","dx","dy","opacity","rotate","fill","hidden"}]}\`. **프레임의 변화는 앞 프레임에 쌓이지 않는다** — 매번 처음 그림에 그 프레임의 변화만 적용된다. 그래서 계속 보여야 하는 변화는 뒤 프레임마다 다시 적는다. 처음엔 숨겼다가 나타날 도형은 items에서 \`"opacity":0\`으로 두고 보일 프레임마다 \`{"id":…, "opacity":1}\`을 적는다. 첫 프레임은 보통 변화가 없는 처음 상태다. 프레임 caption이 그 장면에서 볼 것을 말한다.
+- **움직이는 그림**: \`frames\`(2~8개)와 \`frameMs\`(1200~2200). 각 프레임은 \`{"caption":"...","changes":[{"id","dx","dy","opacity","rotate","fill","hidden"}]}\`. **프레임의 변화는 앞 프레임에 쌓이지 않는다.** 매번 처음 그림에 그 프레임의 변화만 적용된다. 그래서 계속 보여야 하는 변화는 뒤 프레임마다 다시 적는다. 처음엔 숨겼다가 나타날 도형은 items에서 \`"opacity":0\`으로 두고 보일 프레임마다 \`{"id":…, "opacity":1}\`을 적는다. 첫 프레임은 보통 변화가 없는 처음 상태다. 프레임 caption이 그 장면에서 볼 것을 말한다.
 - **끌어다 놓는 그림**: 옮길 도형에 \`"draggable":true\`, \`id\`, \`label\`(그 도형의 이름, 수식 없이). \`zones\`: \`[{"id","x","y","width","height","label","accepts":[옮길 도형의 id]}]\`. \`task\`: \`{"prompt":"무엇을 어디에 놓을지","promptAlt":"수식 없는 같은 문장(prompt에 $가 있으면 필수)","successText":"다 놓았을 때 보일 한 문장(수식 없이)"}\`. 칸은 도형이 들어갈 만큼 크게, 서로 겹치지 않게 둔다. **칸 이름은 칸 바로 아래 16 높이에 그려지니 그 자리를 비워 둔다.** 옮길 도형은 칸과 칸 이름에서 떨어진 곳(예: 그림 아래쪽 한 줄)에 처음 둔다. 끌어다 놓는 그림에는 frames를 쓰지 않는다.
 
-표(table)의 형식: \`{"caption":"표 이름(수식 없이)","columns":[{"label":"..."}],"rows":[{"cells":["..."]}]}\` — 경우를 나열하거나 값을 비교할 때 쓴다.
+표(table)의 형식: \`{"caption":"표 이름(수식 없이)","columns":[{"label":"..."}],"rows":[{"cells":["..."]}]}\`. 경우를 나열하거나 값을 비교할 때 쓴다.
 
 ### 글 블록과 뜻풀이
 
 - 글 블록은 \`{"type":"text","text":"...","definitions":[{"conceptKey":"...","surface":"..."}]}\`. 문단은 빈 줄로 나눈다. 수식은 $...$, 수식 안에 한글을 넣지 않는다.
-- 처음 나오는 개념 이름에 뜻풀이를 단다 — \`surface\`는 그 블록의 글에 **그대로 있는** 낱말이고, \`conceptKey\`는 아래 「뜻풀이가 있는 개념」 목록의 키만 쓴다.
+- 처음 나오는 개념 이름에 뜻풀이를 단다. \`surface\`는 그 블록의 글에 **그대로 있는** 낱말이고, \`conceptKey\`는 아래 「뜻풀이가 있는 개념」 목록의 키만 쓴다.
 
 ### 답의 모양
 
@@ -80,7 +81,7 @@ JSON 하나: \`{"explanation":[블록...],"worked_example":[블록...],"summary"
 const textOf = (blocks: ContentBlock[]) => blocks.map((block) => {
   const payload = block.payload as Record<string, unknown>;
   if (block.kind === 'core.rich_text') return String(payload.text ?? '');
-  if (block.kind === 'core.scene') return `[그림: ${payload.alt}${payload.caption ? ` — ${payload.caption}` : ''}]`;
+  if (block.kind === 'core.scene') return `[그림: ${payload.alt}${payload.caption ? `. 캡션: ${payload.caption}` : ''}]`;
   if (block.kind === 'core.table') return `[표: ${payload.caption}]`;
   return '';
 }).filter(Boolean).join('\n\n');
@@ -98,7 +99,7 @@ export function lessonRequest(input: LessonInput): string {
     `이미 배운 것으로 치는 개념: ${lesson.public.prerequisiteConceptKeys.map((key) => `${label(key)}(${key})`).join(', ') || '없음'}`,
     ...(course.stage && notYet[course.stage] ? [`학년 범위: ${notYet[course.stage]}`] : []),
     '',
-    '## 지금의 본문 (다시 쓸 재료 — 사실과 범위를 지킨다)',
+    '## 지금의 본문 (다시 쓸 재료. 사실과 범위를 지킨다)',
     now,
     '',
     '## 이 수업의 문제 (풀 수 있게 설명한다, 그대로 풀어 주지는 않는다)',
@@ -172,16 +173,18 @@ export function lessonIssues(lesson: StoredLesson, stage: CourseStage | null): s
     } else issues.push(reason instanceof Error ? reason.message : String(reason));
   }
   const explanation = lesson.sections.find((section) => section.role === 'explanation');
-  const scenes = lesson.sections.flatMap((section) => section.contentBlocks.filter((block) => block.kind === 'core.scene').map((block) => ({ section, block })));
-  if (!explanation?.contentBlocks.some((block) => block.kind === 'core.scene' && Array.isArray((block.payload as { frames?: unknown }).frames))) {
+  // A drawing the schema refused is reported above already, and its layout has nothing to add.
+  const scenes = lesson.sections.flatMap((section) => section.contentBlocks.flatMap((block) => {
+    if (block.kind !== 'core.scene') return [];
+    const parsed = blockSchemas['core.scene@1'].safeParse(block.payload);
+    return parsed.success ? [{ section, scene: parsed.data, where: `${section.role}의 그림 ${block.blockId.split(':').at(-2)}` }] : [];
+  }));
+  if (!scenes.some(({ section, scene }) => section === explanation && scene.frames)) {
     issues.push('개념 만나기에 움직이는 그림(frames가 있는 scene)이 없어요.');
   }
-  for (const { section, block } of scenes) {
-    const scene = block.payload as { width?: number; height?: number; items?: SceneItem[]; frames?: { changes: { id: string; dx?: number; dy?: number }[] }[]; zones?: { id: string; x: number; y: number; width: number; height: number }[] };
-    if (!scene.width || !scene.height || !Array.isArray(scene.items)) continue;
-    const where = `${section.role}의 그림 ${block.blockId.split(':').at(-2)}`;
+  for (const { scene, where } of scenes) {
     const outside = (box: { x: number; y: number; width: number; height: number }) =>
-      box.x < -2 || box.y < -2 || box.x + box.width > scene.width! + 2 || box.y + box.height > scene.height! + 2;
+      box.x < -2 || box.y < -2 || box.x + box.width > scene.width + 2 || box.y + box.height > scene.height + 2;
     for (const item of scene.items) {
       if (outside(boundsIn(item))) { issues.push(`${where}: 도형${item.id ? ` ${item.id}` : ''}(${item.kind})이 그림 밖으로 나가요.`); continue; }
       for (const [index, frame] of (scene.frames ?? []).entries()) {
@@ -196,15 +199,15 @@ export function lessonIssues(lesson: StoredLesson, stage: CourseStage | null): s
       if (p.x < q.x + q.width && q.x < p.x + p.width && p.y < q.y + q.height && q.y < p.y + p.height) issues.push(`${where}: 칸 ${p.id}와 ${q.id}가 겹쳐요.`);
     }
   }
-  for (const { section, block } of scenes) issues.push(...layoutIssues(block.payload as unknown as SceneLike, `${section.role}의 그림 ${block.blockId.split(':').at(-2)}`));
+  for (const { scene, where } of scenes) issues.push(...layoutIssues(scene, where));
   const prose = lesson.sections.flatMap((section) => section.contentBlocks).filter((block) => block.kind === 'core.rich_text')
     .map((block) => String((block.payload as { text?: unknown }).text ?? ''));
-  const plain = prose.join('\n').replace(/\$[^$]*\$/g, ' ');
+  const plain = withoutMath(prose.join('\n'));
   if (/(습니다|합니다|입니다|됩니다)(?=[.\s]|$)/.test(plain)) issues.push('「~습니다」가 섞였어요. 「~예요/~해요」로 써요.');
   const beyond = beyondStage(stage, prose.join('\n'));
   if (beyond) issues.push(beyond);
-  for (const text of prose) if (text.length > 320) { issues.push(`글 블록 하나가 길어요(${text.length}자): 「${text.slice(0, 30)}…」 — 나누거나 줄여요.`); break; }
-  const long = prose.flatMap((text) => text.replace(/\$[^$]*\$/g, '식').split(/(?<=[.?!요])\s+/)).filter((sentence) => sentence.trim().length > 60);
+  for (const text of prose) if (text.length > 320) { issues.push(`글 블록 하나가 길어요(${text.length}자): 「${text.slice(0, 30)}…」. 나누거나 줄여요.`); break; }
+  const long = prose.flatMap((text) => withoutMath(text, '식').split(/(?<=[.?!요])\s+/)).filter((sentence) => sentence.trim().length > 60);
   if (long.length > 1) issues.push(`문장이 길어요(40자 안쪽으로 나눠요): ${long.slice(0, 3).map((sentence) => `「${sentence.trim().slice(0, 40)}…」`).join(' ')}`);
   return issues;
 }
@@ -268,7 +271,7 @@ function layoutIssues(scene: SceneLike, where: string): string[] {
   const boxes = states.flatMap((frame) => scene.items.map((item) => boundsIn(item, item.id ? frame?.changes.find((entry) => entry.id === item.id) : undefined)));
   const left = Math.min(...boxes.map((box) => box.x)), right = Math.max(...boxes.map((box) => box.x + box.width));
   const top = Math.min(...boxes.map((box) => box.y)), bottom = Math.max(...boxes.map((box) => box.y + box.height));
-  if ((right - left) < scene.width * 0.55 && (bottom - top) < scene.height * 0.55) issues.push(`${where}: 그림이 작아요 — 도형이 캔버스의 절반 남짓만 차지해요. 크게 그려 캔버스를 채우세요.`);
+  if ((right - left) < scene.width * 0.55 && (bottom - top) < scene.height * 0.55) issues.push(`${where}: 그림이 작아요. 도형이 캔버스의 절반 남짓만 차지해요. 크게 그려 캔버스를 채우세요.`);
   return issues;
 }
 

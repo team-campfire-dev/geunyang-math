@@ -2,7 +2,7 @@ import 'server-only';
 import { createHash } from 'node:crypto';
 import { lessonRecord, lessonRecords, currentDiagnostic, currentDefinitions, generatedPrefix, publishedProblemRecords } from './content-store';
 import { recommend, recommendTargetedPractice, reviewSelection, conceptReadiness, type Evidence } from '@/core/personalization';
-import { assignmentWindow, parseAssignmentPolicy, parseAssignmentSchedule, practicePolicy, recipientDates, reviewPolicy } from '@/core/assignment';
+import { assignmentWindow, parseAssignmentPolicy, resultsHeld, parseAssignmentSchedule, practicePolicy, recipientDates, reviewPolicy } from '@/core/assignment';
 import { glossaryEntries } from '@/core/glossary';
 import { conceptGraph, placementScope } from '@/core/concept-graph';
 import { placement, placementProgress, type PlacementState, type PlacementStretch } from '@/core/placement';
@@ -10,15 +10,16 @@ import { canExploreDefinitions, leafGlossary } from '@/shared/definition-explora
 import { definitionRefId, mayReferenceDefinition } from '@/shared/rich-text';
 import { Prisma, type PrismaClient, type Attempt } from '@prisma/client';
 import { z } from 'zod';
-import { blockDefinitionRefs, getActivityProblemIds, definitionReferences, toPublicLesson, type LessonMetadata, type LessonRecord, type StoredProblem } from '@/core/content';
+import { blockDefinitionRefs, getActivityProblemIds, definitionReferences, toPublicLesson, type LessonRecord, type StoredProblem } from '@/core/content';
 import { gradeAnswer } from '@/core/grading';
+import { diagnosticAnswersOf, lessonMetadataOf, problemBankOf, recommendationSnapshotOf } from '@/core/stored-documents';
 import { summarizeConfusion, type ConfusionObservation } from '@/core/confusion';
 import { misconceptionOf } from '@/shared/misconception';
-import { defaultCourseTrack, isSchoolTrack, type ActionResponse, type AssignmentView, type AttemptView, type CourseStage, type CourseTrack, type GradeResult, type LearningState, type PublicCatalog, type PublicLesson, type PublicProblem, type PublicProblemSet, type DiagnosticAnswer, type Recommendation, type StandingMisconception } from '@/shared/api';
+import { defaultCourseTrack, isSchoolTrack, type ActionResponse, type AssignmentView, type AttemptView, type CourseStage, type CourseTrack, type GradeResult, type LearningState, type PublicCatalog, type PublicLesson, type PublicProblem, type PublicProblemSet, type DiagnosticAnswer, type StandingMisconception } from '@/shared/api';
 import { AppError } from './errors';
 import { loadConceptHelp } from './concept-help';
 import { gatheredPracticePools, gatheredQuestions } from './gathered-practice';
-import { dailyGenerations, generateForLearner, type LearnerGeneration } from './learner-generation';
+import { generateForLearner, mayGenerateToday, type LearnerGeneration } from './learner-generation';
 import { buildProfile, newSetId, openPracticeSet, planSchema, plannerRequest, settlePlan, storedGuesses, writeForPlan, type LearnerRecord, type Profile } from './ai-practice';
 import { plannerSystem } from './problem-prompts';
 import { budgetRefusal, usageRecorder } from './ai-budget';
@@ -28,6 +29,7 @@ import type { ProblemModel } from './problem-generation';
 import { claudeProblemModel, problemWriterAvailable } from './problem-writer';
 import { assignedCourseKeys, endLink, hiddenCourses, joinByInvite, learnerTeaching } from './teaching';
 import { authoringRole } from './authoring';
+import { rowId as id } from './http';
 
 /**
  * A placement as a run keeps it: what it has to settle, what it has settled, and **the shape of the
@@ -47,7 +49,6 @@ type StoredPlacement = PlacementState & {
 /** How a stored run says what it was asked under, however long ago it was started. */
 const stretchesOf = (held: StoredPlacement): PlacementStretch[] => held.stretches ?? [{ from: 0, scope: held.scope }];
 
-const id = z.string().min(1).max(191);
 const definitionRef = z.object({
   conceptKey: id.max(100), scopeKind: z.enum(['global', 'lesson', 'course', 'organization']).optional(),
   scopeKey: z.string().max(100).optional(),
@@ -335,11 +336,11 @@ export class LearningService {
     const scope = placementScope(graph, await this.placementTargets(tx, published, await this.targetCourses(tx, userId, learner.targetCourseKey)));
     const stretches = stretchesOf(held);
     if (stretches[stretches.length - 1].scope.join('\u0000') === scope.join('\u0000')) return;
-    const answers = run.answers as unknown as DiagnosticAnswer[];
+    const answers = diagnosticAnswersOf(run.answers);
     // A stretch that never had an answer put under it is replaced rather than kept: somebody who
     // changes their mind twice before answering once chose twice, not three times.
     const next: PlacementStretch[] = [...stretches.filter((stretch) => stretch.from < answers.length), { from: answers.length, scope }];
-    const after = placement(graph, next, run.document as unknown as StoredProblem[], answers);
+    const after = placement(graph, next, problemBankOf(run.document), answers);
     const completed = !after.next;
     await tx.diagnosticRun.update({ where: { id: run.id }, data: {
       placement: asJson({ ...held, scope: after.state.scope, stretches: next, placed: after.state.placed, source: after.state.source } satisfies StoredPlacement),
@@ -361,7 +362,7 @@ export class LearningService {
       .sort((a, b) => a.lesson.course.order - b.lesson.course.order
         || a.lesson.course.createdAt.getTime() - b.lesson.course.createdAt.getTime()
         || a.lesson.course.key.localeCompare(b.lesson.course.key) || a.lesson.order - b.lesson.order || a.lessonKey.localeCompare(b.lessonKey))
-      .map(row => ({ ...(row.metadata as { public: LessonMetadata }).public, courseKey: row.lesson.course.key }));
+      .map(row => ({ ...lessonMetadataOf(row.metadata).public, courseKey: row.lesson.course.key }));
   }
 
   // Signed-out screens name the concepts the published catalogue teaches. A concept without a
@@ -421,8 +422,8 @@ export class LearningService {
       if (typeof setId === 'string') put(setId, block.ownerVersionId, sectionAt.get(`${block.ownerVersionId}:${block.ownerId}`) ?? 0, block.order);
     }
     for (const version of versions) {
-      const review = (version.metadata as { review?: { problemSetId?: unknown } }).review;
-      if (review && typeof review.problemSetId === 'string') put(review.problemSetId, version.id, Number.MAX_SAFE_INTEGER, 0);
+      const { review } = lessonMetadataOf(version.metadata);
+      if (review) put(review.problemSetId, version.id, Number.MAX_SAFE_INTEGER, 0);
     }
     const asked = new Set(diagnostics.map(row => row.problemSetId));
     const listed = sets.filter(set => set.versions.length && !asked.has(set.id));
@@ -586,7 +587,7 @@ export class LearningService {
         const real = [...matching].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || (a.id < b.id ? -1 : 1))
           .filter(a => (a.result as GradeResult).status !== 'invalid');
         // An exam marks as it goes and says nothing until it is handed in.
-        const hold = policy.results === 'after-submission' && submission.status !== 'submitted';
+        const hold = resultsHeld(policy, submission.status);
         const firstResult = real.length ? real[0].result as GradeResult : null;
         if (!hold && firstResult && (firstResult.status === 'correct' || firstResult.status === 'incorrect')) {
           firsts.set(item.problemVersionId, { answer: real[0].answer, status: firstResult.status, spec: p.gradingSpec });
@@ -630,8 +631,8 @@ export class LearningService {
       .filter(([, problems]) => problems >= standingMisconception)
       .flatMap(([key, problems]) => { const record = misconceptionOf(key); return record ? [{ ...record, problems }] : []; })
       .sort((a, b) => b.problems - a.problems || a.label.localeCompare(b.label));
-    const diagnosticBank = diagnostic?.document as unknown as StoredProblem[] | undefined;
-    const diagnosticAnswers = (diagnostic?.answers ?? []) as unknown as DiagnosticAnswer[];
+    const diagnosticBank = diagnostic ? problemBankOf(diagnostic.document) : undefined;
+    const diagnosticAnswers = diagnostic ? diagnosticAnswersOf(diagnostic.answers) : [];
     const completedDiagnostic = diagnostic?.status === 'completed';
     const stored = (diagnostic?.placement ?? null) as StoredPlacement | null;
     const asking = stored && diagnosticBank ? placement(conceptGraph(stored.lessons), stretchesOf(stored), diagnosticBank, diagnosticAnswers) : null;
@@ -642,7 +643,7 @@ export class LearningService {
     // Whether a model may write for this learner now: none at all, or past what the service pays for.
     const refused = this.writer() ? await budgetRefusal(db, userId) : null;
     const mayWrite = repeatedKeys.length > 0 && this.writer() !== null && !refused
-      && await db.generatedProblemSet.count({ where: { userId, createdAt: { gte: new Date(Date.now() - 24 * 60 * 60 * 1000) } } }) < dailyGenerations;
+      && await mayGenerateToday(db, userId);
     const targetedPractice = recommendTargetedPractice(confusion, repeatedKeys.map(key => {
       const gathered = recipients.filter(recipient => recipient.assignment.issuerType === 'self' && !recipient.assignment.problemSetVersionId
         && (recipient.assignment.policySnapshot as { misconception?: string }).misconception === key);
@@ -670,8 +671,7 @@ export class LearningService {
         currentProblem: !completedDiagnostic && asking?.next ? publicProblem(diagnosticBank.find(p => p.problemVersionId === asking.next!.problemVersionId)!) : null,
         results: completedDiagnostic ? diagnosticAnswers : [] } : null,
       recommendationHistory: history.map(h => ({ id: h.id, createdAt: h.createdAt.toISOString(), trigger: h.trigger,
-        recommendations: (h.snapshot as unknown as { recommendations: Recommendation[] }).recommendations,
-        targetedPractice: (h.snapshot as unknown as { plan?: LearningState['plan'] }).plan?.targetedPractice ?? null })),
+        ...recommendationSnapshotOf(h.snapshot) })),
       enrollments: enrollments.map(e => ({ id: e.id, lessonKey: e.lessonVersion.lessonKey, lessonVersionId: e.lessonVersionId,
         completedSectionIds: e.completedSectionIds as string[], status: e.status as 'active' | 'completed', attempts: e.attempts.map(attemptView) })),
     };
@@ -789,8 +789,8 @@ export class LearningService {
             case 'diagnostic.answer': {
               const run = await tx.diagnosticRun.findFirst({ where: { id: action.diagnosticId, userId } });
               if (!run) throw notFound();
-              const bank = run.document as unknown as StoredProblem[];
-              const answers = run.answers as unknown as DiagnosticAnswer[];
+              const bank = problemBankOf(run.document);
+              const answers = diagnosticAnswersOf(run.answers);
               const previous = answers.find(a => a.problemVersionId === action.problemVersionId);
               if (previous) {
                 if (previous.answer !== action.answer) throw conflict('이미 저장한 진단 답안은 바꿀 수 없어요. 이후 수업에서 새 풀이를 반영해요.');

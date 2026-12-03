@@ -91,7 +91,9 @@ describe('the placement bank', () => {
   it('leaves every earlier bank published exactly as it was', () => {
     const earlier = bundles.flatMap((bundle) => bundle.problemSets).find((item) => item.versionId === 'placement:v1')!;
     expect(earlier.problems).toHaveLength(39);
-    expect(versions.map((item) => item.versionId)).toEqual(['placement-v4', 'placement-v5', 'placement-v6', 'placement-v7', 'placement-v8', 'placement-v9', 'placement-v10', 'placement-v11', 'placement-v12', 'placement-v13', 'placement-v14', 'placement-v15', 'placement-v16', 'placement-v17', 'placement-v18', 'placement-v19', 'placement-v20', 'placement-v21', 'placement-v22', 'placement-v23']);
+    // A new version is added beside the old ones, never in place of one: the numbers run unbroken from v4.
+    const numbers = versions.map((item) => Number(item.versionId.slice('placement-v'.length)));
+    expect(numbers).toEqual(numbers.map((_, index) => 4 + index));
   });
 
   it('leaves the fraction-only bank published exactly as it was', () => {

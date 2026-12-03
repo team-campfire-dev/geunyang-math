@@ -51,11 +51,10 @@ export function splitRichText(text: string): RichTextSegment[] {
   return segments;
 }
 
-/**
- * Resolves definition annotations to character ranges. Occurrences are counted over prose only, so a
- * surface that also appears inside a formula never shifts the numbering an author sees.
- * Published content carries no issues; renderers draw the spans and ignore the rest.
- */
+/** The prose of a text with each formula replaced by `stand`, for measuring or quoting what is read rather than drawn. */
+export const withoutMath = (text: string, stand = ' ') =>
+  splitRichText(text).map((segment) => (segment.kind === 'math' ? stand : segment.value)).join('');
+
 /**
  * Which mention of `surface` a position falls on, counted the way `locateTerms` resolves one: over
  * prose only, so a word inside a formula never shifts the numbering, and stepping one character at
@@ -73,6 +72,11 @@ export function occurrenceAt(text: string, surface: string, position: number): n
   return count + 1;
 }
 
+/**
+ * Resolves definition annotations to character ranges. Occurrences are counted over prose only, so a
+ * surface that also appears inside a formula never shifts the numbering an author sees.
+ * Published content carries no issues; renderers draw the spans and ignore the rest.
+ */
 export function locateTerms(text: string, definitions: DefinitionLink[]): { spans: TermPlacement[]; issues: string[] } {
   const prose = splitRichText(text).filter((segment) => segment.kind === 'text');
   const spans: TermPlacement[] = [];

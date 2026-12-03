@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { existingRows, removeRowsAddedSince, type Existing } from './cleanup';
+import { closeTestDatabase, openTestDatabase, type Existing } from './cleanup';
 import { createDatabase } from '@/server/db';
 import { LearningService } from '@/server/learning-service';
 import { TeachingService } from '@/server/teaching-service';
@@ -17,17 +17,13 @@ describe.skipIf(!url)('teaching on MySQL', () => {
   let teaching: TeachingService;
   let kept: string | null = null;
   beforeAll(async () => {
-    const parsed = new URL(url!);
-    if (parsed.protocol !== 'mysql:' || !parsed.pathname.endsWith('_test')) throw new Error('Use an isolated _test database.');
-    db = createDatabase(url!); learning = new LearningService(db); teaching = new TeachingService(db);
-    existing = await existingRows(db);
+    ({ db, existing } = await openTestDatabase(url!)); learning = new LearningService(db); teaching = new TeachingService(db);
     if (!(await db.lessonVersion.findFirst({ where: { lesson: { course: { key: 'probability' } } } }))) throw new Error('Seed the test database first.');
   });
   afterAll(async () => {
     // A seeded course is not this suite's to keep back; it goes back to how every other suite expects it.
     if (kept) await db.course.update({ where: { key: kept }, data: { visibility: 'public' } });
-    if (existing) await removeRowsAddedSince(db, existing);
-    await db?.$disconnect();
+    await closeTestDatabase(db, existing);
   });
   const person = async (name: string, role?: 'admin' | 'author') => db.user.create({ data: {
     displayName: `${name} ${randomUUID().slice(0, 8)}`, learningScopes: { create: { kind: 'personal' } },

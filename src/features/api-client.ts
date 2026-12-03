@@ -9,6 +9,9 @@ export class ApiError extends Error {
   }
 }
 
+/** What to tell somebody when a request failed. Every failure apiRequest raises carries its own sentence. */
+export const errorMessage = (reason: unknown) => (reason instanceof Error ? reason.message : '문제가 생겼어요. 다시 시도해 주세요.');
+
 export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {

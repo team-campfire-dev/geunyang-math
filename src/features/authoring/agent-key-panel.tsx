@@ -3,10 +3,9 @@
 import { useEffect, useState } from 'react';
 import { agentInstructions, agentKeyDays, connectorUrl, type AgentKeyAction, type AgentKeyDays, type AgentKeyView, type AgentKeysView } from '@/shared/agent';
 import { Icon } from '@/features/learning/icons';
-import { apiOrigin } from '@/features/api-client';
+import { apiOrigin, errorMessage } from '@/features/api-client';
 import { agentKeysApi } from './api-client';
 
-const messageOf = (reason: unknown) => (reason instanceof Error ? reason.message : '요청을 처리하지 못했어요. 다시 시도해 주세요.');
 const day = (iso: string) => new Date(iso).toLocaleDateString('ko-KR');
 const used = (key: AgentKeyView) => (key.lastUsedAt
   ? `${new Intl.DateTimeFormat('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(key.lastUsedAt))}에 마지막으로 씀`
@@ -30,7 +29,7 @@ export function AgentKeyPanel({ userId }: { userId: string }) {
 
   useEffect(() => {
     let live = true;
-    agentKeysApi.view().then((response) => { if (live) setView(response.view); }, (reason) => { if (live) setError(messageOf(reason)); });
+    agentKeysApi.view().then((response) => { if (live) setView(response.view); }, (reason) => { if (live) setError(errorMessage(reason)); });
     return () => { live = false; };
   }, []);
 
@@ -43,7 +42,7 @@ export function AgentKeyPanel({ userId }: { userId: string }) {
       if (response.issued) { setIssued(response.issued); setCopied(''); setName(''); setPublish(false); }
       // A code just revoked is no use to paste anywhere, so it is not left on screen.
       if (action.action === 'key.revoke' && issued?.key.id === action.keyId) setIssued(null);
-    } catch (reason) { setError(messageOf(reason)); }
+    } catch (reason) { setError(errorMessage(reason)); }
     finally { setBusy(false); }
   };
 

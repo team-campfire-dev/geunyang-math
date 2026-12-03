@@ -8,8 +8,8 @@ import { ContentBlocks, RichText, unsupportedRequiredBlocks, type GlossaryContex
 import { Icon } from './icons';
 import { MathAnswerField } from './math-answer-field';
 import { ConceptHelp } from './concept-help';
+import { errorMessage } from '@/features/api-client';
 
-const messageOf = (error: unknown) => (error instanceof Error ? error.message : '문제가 생겼어요. 다시 시도해 주세요.');
 
 /**
  * What answering a question does. A lesson sends it to the learning API and keeps a record; the
@@ -74,7 +74,7 @@ export function ProblemCard({ problem, attempt, actions, busy, disabled, ready =
       await actions.submit(value, requestRef.current.id);
       requestRef.current = null;
       onDraftChange?.(problem.problemVersionId, false);
-    } catch (error) { setLocalError(messageOf(error)); }
+    } catch (error) { setLocalError(errorMessage(error)); }
   }
   function submit(event: FormEvent) { event.preventDefault(); void send(); }
   /**
@@ -87,12 +87,12 @@ export function ProblemCard({ problem, attempt, actions, busy, disabled, ready =
   async function openSolution() {
     if (solution) { setShowSolution((open) => !open); return; }
     try { setSolution(await actions.openSolution!()); setShowSolution(true); setLocalError(''); }
-    catch (error) { setLocalError(messageOf(error)); }
+    catch (error) { setLocalError(errorMessage(error)); }
   }
   async function openHint() {
     if (!ready) { onReady?.(); return; }
     try { setHint(await actions.openHint()); setLocalError(''); }
-    catch (error) { setLocalError(messageOf(error)); }
+    catch (error) { setLocalError(errorMessage(error)); }
   }
   return <article className="problem-card">
     <div className="problem-kicker"><Icon name="pencil" size={15} />{label}{attempt?.hintUsed && <span>힌트와 함께 푼 문제</span>}</div>

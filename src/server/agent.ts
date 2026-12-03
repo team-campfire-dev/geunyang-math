@@ -9,6 +9,7 @@ import { AppError } from './errors';
 import { keyOfAccessToken } from './agent-oauth';
 import { writingGuide } from './writing-guide';
 import { blockForms, mayPublish, type AuthoringAction, type AuthoringResponse, type AuthoringWorkspace } from '@/shared/authoring';
+import { rowId } from './http';
 import {
   agentCodePattern, agentCodePrefix, agentKeyDays, agentKeyLimits,
   type AgentKeyResponse, type AgentKeysView, type AgentKeyView,
@@ -17,7 +18,7 @@ import {
 const keyActionSchema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('key.issue'), name: z.string().trim().min(1).max(agentKeyLimits.maxName),
     days: z.literal([...agentKeyDays]), mayPublish: z.boolean() }).strict(),
-  z.object({ action: z.literal('key.revoke'), keyId: z.string().min(1).max(191) }).strict(),
+  z.object({ action: z.literal('key.revoke'), keyId: rowId }).strict(),
 ]);
 
 type KeyRow = AgentKey & { grants?: { lastUsedAt: Date | null; client: { name: string } }[] };

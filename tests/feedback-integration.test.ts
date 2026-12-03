@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { existingRows, removeRowsAddedSince, type Existing } from './cleanup';
+import { closeTestDatabase, openTestDatabase, type Existing } from './cleanup';
 import { createDatabase } from '@/server/db';
 import { FeedbackService } from '@/server/feedback-service';
 import { feedbackLimits } from '@/shared/feedback';
@@ -16,10 +16,7 @@ describe.skipIf(!url)('lesson feedback on MySQL', () => {
     set: string; setStep: string; problem: string };
   let closed: string | null = null;
   beforeAll(async () => {
-    const parsed = new URL(url!);
-    if (parsed.protocol !== 'mysql:' || !parsed.pathname.endsWith('_test')) throw new Error('Use an isolated _test database.');
-    db = createDatabase(url!); feedback = new FeedbackService(db);
-    existing = await existingRows(db);
+    ({ db, existing } = await openTestDatabase(url!)); feedback = new FeedbackService(db);
     const blocks = await db.contentBlock.findMany({ where: { ownerKind: 'section' }, select: { ownerVersionId: true, ownerId: true, blockId: true, kind: true, payload: true } });
     const versions = new Map<string, typeof blocks>();
     for (const block of blocks) versions.set(block.ownerVersionId, [...(versions.get(block.ownerVersionId) ?? []), block]);
@@ -40,8 +37,7 @@ describe.skipIf(!url)('lesson feedback on MySQL', () => {
   afterAll(async () => {
     // A seeded lesson is not this suite's to keep closed; it goes back to how every other suite expects it.
     if (closed) await db.lesson.update({ where: { key: closed }, data: { feedbackOpen: true } });
-    if (existing) await removeRowsAddedSince(db, existing);
-    await db?.$disconnect();
+    await closeTestDatabase(db, existing);
   });
   const person = async (name: string, role?: 'admin' | 'author') => db.user.create({ data: {
     displayName: `${name} ${randomUUID().slice(0, 8)}`, learningScopes: { create: { kind: 'personal' } },

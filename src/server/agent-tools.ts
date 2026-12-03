@@ -9,7 +9,8 @@ import {
   blockForms, nextBlockId, nextProblemBlockId, nextProblemVersionId, nextSectionId, problemGist, sectionRoles,
   type DraftDetail, type DraftEdit, type DraftProblem,
 } from '@/shared/authoring';
-import type { ContentBlock, LessonSection } from '@/shared/api';
+import { questionIdsOf, type ContentBlock, type LessonSection } from '@/shared/api';
+import { rowId as id } from './http';
 
 /**
  * Lesson editing as tools a chat model calls. A model in a chat window writes a lesson a piece at a
@@ -30,7 +31,6 @@ type Tool = {
   run: (context: ToolContext, args: Json) => Promise<unknown>;
 };
 
-const id = z.string().min(1).max(191);
 const draftId = id.describe('초안 id (list_lessons, open_lesson_draft, read_draft가 알려 준 draftId)');
 const payload = z.record(z.string(), z.unknown()).describe('블록의 payload. 종류마다 형식이 다르니 get_guide의 blocks[].payloadSchema와 example을 따르세요.');
 const gradingSpec = (authoringActionSchema.options.find((option) => option.shape.action.value === 'draft.save')!
@@ -54,7 +54,7 @@ function outline(detail: DraftDetail) {
       sectionId: section.sectionId, role: section.role, title: section.title,
       blocks: section.contentBlocks.map((block) => ({
         blockId: block.blockId, kind: `${block.kind}@${block.typeVersion}`, gist: gist(block),
-        ...(block.kind === 'core.problem_set' ? { problems: ((block.payload.problemVersionIds as string[]) ?? []).map((problemVersionId) => ({
+        ...(block.kind === 'core.problem_set' ? { problems: questionIdsOf(block).map((problemVersionId) => ({
           problemVersionId, gist: problems.get(problemVersionId) ? problemGist(problems.get(problemVersionId)!, 60) : '(없는 문항)' })) } : {}),
       })),
     })),
@@ -90,13 +90,12 @@ function holderOf(edit: DraftEdit, blockId: string): { list: ContentBlock[]; sec
 }
 function activityOf(edit: DraftEdit, problemVersionId: string): ContentBlock | undefined {
   return edit.sections.flatMap((section) => section.contentBlocks).find((block) =>
-    block.kind === 'core.problem_set' && ((block.payload.problemVersionIds as string[]) ?? []).includes(problemVersionId));
+    questionIdsOf(block).includes(problemVersionId));
 }
 /** A question no activity and no review pool names any more is not part of the lesson. */
 function dropUnheld(edit: DraftEdit) {
   const held = new Set([
-    ...edit.sections.flatMap((section) => section.contentBlocks).filter((block) => block.kind === 'core.problem_set')
-      .flatMap((block) => (block.payload.problemVersionIds as string[]) ?? []),
+    ...edit.sections.flatMap((section) => section.contentBlocks).flatMap(questionIdsOf),
     ...(edit.reviewProblemIds ?? []),
   ]);
   edit.problems = edit.problems.filter((problem) => held.has(problem.problemVersionId));
@@ -318,7 +317,7 @@ const tools: Tool[] = [
       const problemVersionId = nextProblemVersionId(detail.lessonKey, section.role, edit.meta.versionId, edit.problems.map((problem) => problem.problemVersionId));
       const taken = allBlockIds(edit);
       const named = (part: 'prompt' | 'hint' | 'solution', text: string) => { const block = textBlock(nextProblemBlockId(problemVersionId, part, taken), text); taken.push(block.blockId); return block; };
-      const ids = (activity.payload.problemVersionIds as string[]) ?? [];
+      const ids = questionIdsOf(activity);
       const problem: DraftProblem = {
         problemVersionId,
         conceptKeys: (args.conceptKeys as string[] | undefined) ?? edit.problems.find((item) => ids.includes(item.problemVersionId))?.conceptKeys ?? edit.meta.conceptKeys.slice(0, 1),
@@ -337,7 +336,7 @@ const tools: Tool[] = [
   },
   {
     name: 'update_problem', title: '문항의 정답·개념 고치기',
-    description: '문항의 정답(gradingSpec), 개념(conceptKeys), 예상 오답(misreadings) 중 준 것만 바꿔요. 지문·힌트·해설의 글은 그 블록의 blockId로 update_block을 쓰세요. 발행된 문항을 고치면 저장할 때 새 problemVersionId가 붙어요 — 돌아온 개요의 이름을 쓰세요.',
+    description: '문항의 정답(gradingSpec), 개념(conceptKeys), 예상 오답(misreadings) 중 준 것만 바꿔요. 지문·힌트·해설의 글은 그 블록의 blockId로 update_block을 쓰세요. 발행된 문항을 고치면 저장할 때 새 problemVersionId가 붙어요. 돌아온 개요의 이름을 쓰세요.',
     input: z.object({ draftId, problemVersionId: id, gradingSpec: problemShape.gradingSpec.optional(),
       conceptKeys: z.array(id.max(100)).max(50).optional(), misreadings: problemShape.misreadings }),
     run: (context, args) => change(context, String(args.draftId), (edit) => {
@@ -355,7 +354,7 @@ const tools: Tool[] = [
     run: (context, args) => change(context, String(args.draftId), (edit) => {
       const activity = activityOf(edit, String(args.problemVersionId));
       if (!activity) throw missing(`문항 ${args.problemVersionId}`);
-      const ids = ((activity.payload.problemVersionIds as string[]) ?? []).filter((item) => item !== args.problemVersionId);
+      const ids = questionIdsOf(activity).filter((item) => item !== args.problemVersionId);
       place(ids, String(args.problemVersionId), Number(args.index));
       activity.payload = { ...activity.payload, problemVersionIds: ids };
     }),
@@ -367,7 +366,7 @@ const tools: Tool[] = [
     run: (context, args) => change(context, String(args.draftId), (edit) => {
       const activity = activityOf(edit, String(args.problemVersionId));
       if (!activity && !edit.reviewProblemIds?.includes(String(args.problemVersionId))) throw missing(`문항 ${args.problemVersionId}`);
-      if (activity) activity.payload = { ...activity.payload, problemVersionIds: ((activity.payload.problemVersionIds as string[]) ?? []).filter((item) => item !== args.problemVersionId) };
+      if (activity) activity.payload = { ...activity.payload, problemVersionIds: questionIdsOf(activity).filter((item) => item !== args.problemVersionId) };
       if (edit.reviewProblemIds) edit.reviewProblemIds = edit.reviewProblemIds.filter((item) => item !== args.problemVersionId);
       dropUnheld(edit);
     }),

@@ -1,7 +1,7 @@
 import 'server-only';
 import { Prisma } from '@prisma/client';
 import type { GradeResult } from '@/shared/api';
-import { parseAssignmentPolicy } from '@/core/assignment';
+import { attemptHeld } from '@/core/assignment';
 
 export const gatheredQuestions = 6;
 
@@ -32,8 +32,7 @@ export async function gatheredPracticePools(db: Prisma.TransactionClient, userId
   const answered = new Map<string, { result: GradeResult; hintUsed: boolean }>();
   for (const attempt of attempts) {
     // Withheld grades must not change the preview count or the questions returned by gathering.
-    if (attempt.submission && attempt.submission.status !== 'submitted'
-      && parseAssignmentPolicy(attempt.submission.recipient.assignment.policy).results === 'after-submission') continue;
+    if (attemptHeld(attempt)) continue;
     const result = attempt.result as GradeResult;
     if ((result.status === 'correct' || result.status === 'incorrect') && !answered.has(attempt.problemVersionId)) {
       answered.set(attempt.problemVersionId, { result, hintUsed: attempt.hintUsed });

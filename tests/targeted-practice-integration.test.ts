@@ -8,7 +8,7 @@ import type { ProblemModel, WrittenProblem } from '@/server/problem-generation';
 import { gatheredPracticePools } from '@/server/gathered-practice';
 import { AiUsageService } from '@/server/ai-usage-service';
 import type { UsageSink } from '@/server/model-usage';
-import { existingRows, removeRowsAddedSince, type Existing } from './cleanup';
+import { closeTestDatabase, openTestDatabase, type Existing } from './cleanup';
 import { lessonBundle, seedLessons, writtenAnswer } from './fixtures/content';
 
 const url = process.env.TEST_DATABASE_URL;
@@ -19,11 +19,10 @@ describe.skipIf(!url)('targeted practice lifecycle on MySQL', () => {
   const record = JSON.parse(JSON.stringify(seedLessons[0]).replaceAll('fraction-meaning', key)) as typeof seedLessons[number];
   record.problems.forEach(problem => { problem.misreadings = [{ answer: '99999', misconception }]; });
   beforeAll(async () => {
-    if (!new URL(url!).pathname.endsWith('_test')) throw new Error('Use an isolated _test database.');
-    db = createDatabase(url!); service = new LearningService(db); existing = await existingRows(db);
+    ({ db, existing } = await openTestDatabase(url!)); service = new LearningService(db);
     await importContent(db, lessonBundle([record], { key, title: '맞춤 연습 검사' }));
   });
-  afterAll(async () => { if (existing) await removeRowsAddedSince(db, existing); await db?.$disconnect(); });
+  afterAll(async () => { await closeTestDatabase(db, existing); });
   async function learner(count = 2) {
     const user = await db.user.create({ data: { displayName: 'targeted test', learningScopes: { create: { kind: 'personal' } } }, include: { learningScopes: true } });
     const scopeId = user.learningScopes[0].id;
@@ -162,9 +161,9 @@ describe.skipIf(!url)('targeted practice lifecycle on MySQL', () => {
       expect(read[0]).toContain(`[${concept}]`);
       // What the learner did, question by question, numbered for a guess to point at — and no why.
       expect(read[0]).toContain('#1 [');
-      expect(read[0]).toContain('첫 답: 99999 — 틀림, 힌트 없이');
+      expect(read[0]).toContain('첫 답: 99999, 틀림, 힌트 없이');
       // The writer was told the guess and the name to give its wrong answer.
-      expect(wrote[0]).toContain('hypothesis:1: 농도의 기준을 소금의 양으로 잡기 — 소금물 전체가 아니라 소금의 양으로 나눈다.');
+      expect(wrote[0]).toContain('hypothesis:1: 농도의 기준을 소금의 양으로 잡기: 소금물 전체가 아니라 소금의 양으로 나눈다.');
       const state = await ai.state(who.userId);
       expect(state.aiPractice).toMatchObject({ remaining: 2, runs: [] });
       const made = state.assignments.find(item => item.ai?.scope === 'all')!;
