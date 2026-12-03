@@ -30,6 +30,3 @@ export type ConfusionSummary = {
   version: 1; latestAt: string | null;
   concepts: ConfusionConcept[]; repeated: RepeatedConfusion[]; evidence: ConfusionEvidence[];
 };
-export const confusionStateLabels: Record<ConfusionConcept['state'], string> = {
-  unknown: '확인 전', missed: '놓침', independent: '스스로 해결', retained: '꾸준히 기억',
-};

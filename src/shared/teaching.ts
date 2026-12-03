@@ -12,7 +12,6 @@ import type { CourseStage, CourseTrack } from './api';
 export type CourseVisibility = 'public' | 'assigned';
 export const courseVisibilities: readonly CourseVisibility[] = ['public', 'assigned'];
 export const visibilityNames: Record<CourseVisibility, string> = { public: '모두에게 공개', assigned: '배정한 학습자에게만' };
-export const isCourseVisibility = (value: unknown): value is CourseVisibility => courseVisibilities.includes(value as CourseVisibility);
 
 /** Who is on the teaching side of a link. Only a person has an account; a model is a kind, not a user. */
 export type TeacherKind = 'person' | 'ai';

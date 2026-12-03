@@ -1,10 +1,11 @@
 import 'server-only';
 import { ZodError } from 'zod';
-import { validateLesson, type StoredLesson } from '@/core/content';
+import { blockSchemas, validateLesson, type StoredLesson } from '@/core/content';
 import { courseStageLabels, type ContentBlock, type CourseStage } from '@/shared/api';
 import { itemBounds, sceneColors, type SceneItem } from '@/shared/scene';
 import { beyondStage, notYet } from './stage-range';
 import { writingGuide } from './writing-guide';
+import { withoutMath } from '@/shared/rich-text';
 
 /**
  * Writing a lesson's prose again — the explanation, the worked example and the summary — around the
@@ -172,16 +173,18 @@ export function lessonIssues(lesson: StoredLesson, stage: CourseStage | null): s
     } else issues.push(reason instanceof Error ? reason.message : String(reason));
   }
   const explanation = lesson.sections.find((section) => section.role === 'explanation');
-  const scenes = lesson.sections.flatMap((section) => section.contentBlocks.filter((block) => block.kind === 'core.scene').map((block) => ({ section, block })));
-  if (!explanation?.contentBlocks.some((block) => block.kind === 'core.scene' && Array.isArray((block.payload as { frames?: unknown }).frames))) {
+  // A drawing the schema refused is reported above already, and its layout has nothing to add.
+  const scenes = lesson.sections.flatMap((section) => section.contentBlocks.flatMap((block) => {
+    if (block.kind !== 'core.scene') return [];
+    const parsed = blockSchemas['core.scene@1'].safeParse(block.payload);
+    return parsed.success ? [{ section, scene: parsed.data, where: `${section.role}의 그림 ${block.blockId.split(':').at(-2)}` }] : [];
+  }));
+  if (!scenes.some(({ section, scene }) => section === explanation && scene.frames)) {
     issues.push('개념 만나기에 움직이는 그림(frames가 있는 scene)이 없어요.');
   }
-  for (const { section, block } of scenes) {
-    const scene = block.payload as { width?: number; height?: number; items?: SceneItem[]; frames?: { changes: { id: string; dx?: number; dy?: number }[] }[]; zones?: { id: string; x: number; y: number; width: number; height: number }[] };
-    if (!scene.width || !scene.height || !Array.isArray(scene.items)) continue;
-    const where = `${section.role}의 그림 ${block.blockId.split(':').at(-2)}`;
+  for (const { scene, where } of scenes) {
     const outside = (box: { x: number; y: number; width: number; height: number }) =>
-      box.x < -2 || box.y < -2 || box.x + box.width > scene.width! + 2 || box.y + box.height > scene.height! + 2;
+      box.x < -2 || box.y < -2 || box.x + box.width > scene.width + 2 || box.y + box.height > scene.height + 2;
     for (const item of scene.items) {
       if (outside(boundsIn(item))) { issues.push(`${where}: 도형${item.id ? ` ${item.id}` : ''}(${item.kind})이 그림 밖으로 나가요.`); continue; }
       for (const [index, frame] of (scene.frames ?? []).entries()) {
@@ -196,15 +199,15 @@ export function lessonIssues(lesson: StoredLesson, stage: CourseStage | null): s
       if (p.x < q.x + q.width && q.x < p.x + p.width && p.y < q.y + q.height && q.y < p.y + p.height) issues.push(`${where}: 칸 ${p.id}와 ${q.id}가 겹쳐요.`);
     }
   }
-  for (const { section, block } of scenes) issues.push(...layoutIssues(block.payload as unknown as SceneLike, `${section.role}의 그림 ${block.blockId.split(':').at(-2)}`));
+  for (const { scene, where } of scenes) issues.push(...layoutIssues(scene, where));
   const prose = lesson.sections.flatMap((section) => section.contentBlocks).filter((block) => block.kind === 'core.rich_text')
     .map((block) => String((block.payload as { text?: unknown }).text ?? ''));
-  const plain = prose.join('\n').replace(/\$[^$]*\$/g, ' ');
+  const plain = withoutMath(prose.join('\n'));
   if (/(습니다|합니다|입니다|됩니다)(?=[.\s]|$)/.test(plain)) issues.push('「~습니다」가 섞였어요. 「~예요/~해요」로 써요.');
   const beyond = beyondStage(stage, prose.join('\n'));
   if (beyond) issues.push(beyond);
   for (const text of prose) if (text.length > 320) { issues.push(`글 블록 하나가 길어요(${text.length}자): 「${text.slice(0, 30)}…」. 나누거나 줄여요.`); break; }
-  const long = prose.flatMap((text) => text.replace(/\$[^$]*\$/g, '식').split(/(?<=[.?!요])\s+/)).filter((sentence) => sentence.trim().length > 60);
+  const long = prose.flatMap((text) => withoutMath(text, '식').split(/(?<=[.?!요])\s+/)).filter((sentence) => sentence.trim().length > 60);
   if (long.length > 1) issues.push(`문장이 길어요(40자 안쪽으로 나눠요): ${long.slice(0, 3).map((sentence) => `「${sentence.trim().slice(0, 40)}…」`).join(' ')}`);
   return issues;
 }

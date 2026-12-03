@@ -1,8 +1,7 @@
 import { AuthoringService, openAuthoring, openAuthoringAccount } from '@/server/authoring';
 import { getDatabase } from '@/server/db';
-import { assertSameOrigin, requireUser, sessionUser } from '@/server/auth';
+import { assertSameOrigin, assertShownAccount, requireUser, sessionUser } from '@/server/auth';
 import { handle, json, readJson } from '@/server/http';
-import { AppError } from '@/server/errors';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -30,11 +29,8 @@ export function POST(request: Request) {
   return handle(async () => {
     assertSameOrigin(request);
     const { user, signedIn } = await author(request);
-    // Same binding as the learning route: the screen states the account it was showing. With no
-    // sign-in there is no account to confuse, so there is nothing to bind.
-    if (signedIn && request.headers.get('X-Authoring-User-Id') !== user.id) {
-      throw new AppError(409, 'account_changed', '로그인 계정이 바뀌었어요. 화면을 새로 불러온 뒤 다시 시도해 주세요.');
-    }
+    // With no sign-in there is no account to confuse, so there is nothing to bind.
+    if (signedIn) assertShownAccount(request, 'X-Authoring-User-Id', user.id);
     return json(await new AuthoringService(getDatabase()).act(user.id, await readJson(request, bodyLimit)));
   });
 }

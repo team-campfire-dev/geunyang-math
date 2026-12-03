@@ -6,8 +6,8 @@ import { formatInvite, setByName, visibilityNames, courseVisibilities,
   type CourseVisibility, type TaughtLearner, type TeachingAction, type TeachingCourse, type TeachingView } from '@/shared/teaching';
 import { Icon } from '@/features/learning/icons';
 import { teachingApi } from './api-client';
+import { errorMessage } from '@/features/api-client';
 
-const messageOf = (reason: unknown) => (reason instanceof Error ? reason.message : '요청을 처리하지 못했어요. 다시 시도해 주세요.');
 /** Where a course sits, said the way a teacher would: 「중2」, or the line it is on when it has no year. */
 const placeOf = (course: Pick<TeachingCourse, 'track' | 'stage'>) =>
   course.stage ? courseStageLabels[course.stage as CourseStage] : courseTrackLabels[course.track as CourseTrack];
@@ -28,7 +28,7 @@ export function TeachingPanel({ userId }: { userId: string }) {
 
   useEffect(() => {
     let live = true;
-    teachingApi.view().then((response) => { if (live) setView(response.teaching); }, (reason) => { if (live) setError(messageOf(reason)); });
+    teachingApi.view().then((response) => { if (live) setView(response.teaching); }, (reason) => { if (live) setError(errorMessage(reason)); });
     return () => { live = false; };
   }, []);
 
@@ -41,7 +41,7 @@ export function TeachingPanel({ userId }: { userId: string }) {
       if (response.matches) setMatches(response.matches);
       // A learner just changed in the list is changed in what was found, too.
       else if (matches) setMatches(matches.map((learner) => response.teaching.learners.find((item) => item.userId === learner.userId) ?? learner));
-    } catch (reason) { setError(messageOf(reason)); }
+    } catch (reason) { setError(errorMessage(reason)); }
     finally { setBusy(false); }
   };
 

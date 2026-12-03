@@ -32,6 +32,17 @@ export const practicePolicy: AssignmentPolicy = { kind: 'practice', hints: true,
 export function parseAssignmentPolicy(value: unknown): AssignmentPolicy {
   return assignmentPolicySchema.parse(value);
 }
+/**
+ * Whether a grade is still held back: the work shows results only once it is handed in, and it has
+ * not been. Everything that could reveal a grade asks this one question, so an exam cannot leak
+ * its verdict through a count, a help page or a set of questions built from the mistakes.
+ */
+export const resultsHeld = (policy: AssignmentPolicy, submissionStatus: string) =>
+  policy.results === 'after-submission' && submissionStatus !== 'submitted';
+/** The same question for an attempt read with its sitting. An answer given outside any sitting is never held. */
+export const attemptHeld = (attempt: { submission: { status: string; recipient: { assignment: { policy: unknown } } } | null }) =>
+  !!attempt.submission && resultsHeld(parseAssignmentPolicy(attempt.submission.recipient.assignment.policy), attempt.submission.status);
+
 export function parseAssignmentSchedule(value: unknown): AssignmentSchedule {
   return assignmentScheduleSchema.parse(value);
 }

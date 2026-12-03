@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { plannerRequest, settlePlan, warmingFirstWrite, type Profile, type RawPlan } from '@/server/ai-practice';
 import type { ProblemModel } from '@/server/problem-generation';
-import { checkHypothesis, coursesLabel, scopeEvidence, scopeKey, parseScopeKey, type PracticeScope } from '@/shared/ai-practice';
+import { checkHypothesis, coursesLabel, scopeEvidence, scopeKey, type PracticeScope } from '@/shared/ai-practice';
 import type { ConfusionEvidence, ConfusionSummary } from '@/shared/confusion';
 
 const evidence = (id: string, conceptKeys: string[], status: 'correct' | 'incorrect', lessonKey: string | null, signal: ConfusionEvidence['first']['signal'] = null): ConfusionEvidence => ({
@@ -30,9 +30,6 @@ describe('what falls inside a range', () => {
     expect(scopeEvidence(summary, { kind: 'all' }, lessons)).toHaveLength(5);
     expect(scopeEvidence(summary, { kind: 'course', key: 'fractions' }, lessons).map((e) => e.problemVersionId)).toEqual(['p1', 'p2', 'p3', 'p4']);
     expect(scopeEvidence(summary, { kind: 'lesson', key: 'add' }, lessons).map((e) => e.problemVersionId)).toEqual(['p1', 'p2', 'p4']);
-    for (const scope of [{ kind: 'all' } as const, { kind: 'course', key: 'fractions' } as const, { kind: 'lesson', key: 'add' } as const]) {
-      expect(parseScopeKey(scopeKey(scope))).toEqual(scope);
-    }
   });
 
   it('reads several courses as one range, the same range however they were listed', () => {
@@ -41,7 +38,6 @@ describe('what falls inside a range', () => {
     expect(scopeEvidence(summary, { kind: 'courses', keys: ['factors'] }, lessons).map((e) => e.problemVersionId)).toEqual(['p5']);
     expect(scopeKey(exam)).toBe('courses:factors,fractions');
     expect(scopeKey({ kind: 'courses', keys: ['fractions', 'factors', 'fractions'] })).toBe('courses:factors,fractions');
-    expect(parseScopeKey('courses:factors,fractions')).toEqual(exam);
     expect(coursesLabel(['도형의 닮음', '피타고라스 정리', '확률'])).toBe('도형의 닮음 · 피타고라스 정리 · 확률');
     expect(coursesLabel(['가', '나', '다', '라'])).toBe('가 외 3개 과정');
   });

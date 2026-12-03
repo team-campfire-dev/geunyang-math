@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { existingRows, removeRowsAddedSince, type Existing } from './cleanup';
+import { closeTestDatabase, openTestDatabase, type Existing } from './cleanup';
 import { getActivityProblemIds, type LessonRecord, type StoredProblem } from '@/core/content';
 import { lessonBundle, seedLessons, writtenAnswer } from './fixtures/content';
 import { developmentLoginEnabled, sessionUser } from '@/server/auth';
@@ -30,12 +30,7 @@ describe.skipIf(!testDatabaseUrl)('MySQL learning lifecycle and isolation', () =
   }
 
   beforeAll(async () => {
-    const parsed = new URL(testDatabaseUrl!);
-    if (parsed.protocol !== 'mysql:' || !decodeURIComponent(parsed.pathname.slice(1)).endsWith('_test')) {
-      throw new Error('TEST_DATABASE_URL must use MySQL and a database name ending in _test.');
-    }
-    db = createDatabase(testDatabaseUrl!);
-    existing = await existingRows(db);
+    ({ db, existing } = await openTestDatabase(testDatabaseUrl!));
     service = new LearningService(db);
     // Migrations are performed by the caller/CI. Never truncate, drop, or reset an existing DB.
     for (const seed of seedLessons) await publishImmutable(seed);
@@ -43,8 +38,7 @@ describe.skipIf(!testDatabaseUrl)('MySQL learning lifecycle and isolation', () =
 
   afterAll(async () => {
     // A shared database keeps whatever a run leaves behind, so this run leaves nothing.
-    if (existing) await removeRowsAddedSince(db, existing);
-    await db?.$disconnect();
+    await closeTestDatabase(db, existing);
   });
 
   async function newLearner() {

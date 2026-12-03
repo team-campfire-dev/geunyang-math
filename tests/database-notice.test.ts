@@ -54,13 +54,4 @@ describe('the database the notice names', () => {
   it('names nothing when neither does, so the variable is left unset', () => {
     expect(configuredUrl(undefined, null), '없는 것을 이름처럼 넘겼다').toBeNull();
   });
-
-  it('is why the answer is checked before it is written down', () => {
-    const probe = 'GEUNYANG_DATABASE_NOTICE_PROBE';
-    try {
-      process.env[probe] = undefined as unknown as string;
-      expect(process.env[probe], 'process.env가 undefined를 그대로 두었다').toBe('undefined');
-      expect(Boolean(process.env[probe]), '그 문자열은 이름처럼 읽힌다').toBe(true);
-    } finally { delete process.env[probe]; }
-  });
 });

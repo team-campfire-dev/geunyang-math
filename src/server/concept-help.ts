@@ -3,7 +3,7 @@ import type { PrismaClient } from '@prisma/client';
 import type { ConceptHelp, GradeResult, PublicLesson } from '@/shared/api';
 import { leafGlossary, withoutDefinitionLinks } from '@/shared/definition-exploration';
 import { definitionRefId, type DefinitionRef } from '@/shared/rich-text';
-import { parseAssignmentPolicy } from '@/core/assignment';
+import { parseAssignmentPolicy, resultsHeld } from '@/core/assignment';
 import { blockDefinitionRefs } from '@/core/content';
 import { glossaryEntries } from '@/core/glossary';
 import { currentDefinitions, lessonRecord, publishedProblemRecords } from './content-store';
@@ -30,7 +30,7 @@ export async function loadConceptHelp(db: PrismaClient, userId: string, attemptI
       || attempt.assignmentItem.problemVersionId !== attempt.problemVersionId) throw unavailable();
     // Check the policy before inspecting the private grade: a withheld exam must reveal neither
     // its verdict nor the existence of help, even through a direct request with a known attempt id.
-    if (parseAssignmentPolicy(recipient.assignment.policy).results === 'after-submission' && attempt.submission.status !== 'submitted') throw unavailable();
+    if (resultsHeld(parseAssignmentPolicy(recipient.assignment.policy), attempt.submission.status)) throw unavailable();
     preferredLesson = recipient.sourceEnrollment?.lessonVersion.lessonKey;
     heldVersion = recipient.sourceEnrollment?.lessonVersionId;
     if (recipient.assignment.problemSetVersionId) {

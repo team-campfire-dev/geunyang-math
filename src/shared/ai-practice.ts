@@ -32,13 +32,6 @@ export const maxScopeCourses = 4;
 /** A range's name. Several courses are named in order, so the same courses are the same range however they were listed. */
 export const scopeKey = (scope: PracticeScope) => (scope.kind === 'all' ? 'all'
   : scope.kind === 'courses' ? `courses:${[...new Set(scope.keys)].sort().join(',')}` : `${scope.kind}:${scope.key}`);
-export function parseScopeKey(key: string): PracticeScope | null {
-  if (key === 'all') return { kind: 'all' };
-  const several = /^courses:(.+)$/.exec(key);
-  if (several) return { kind: 'courses', keys: several[1].split(',') };
-  const match = /^(course|lesson):(.+)$/.exec(key);
-  return match ? { kind: match[1] as 'course' | 'lesson', key: match[2] } : null;
-}
 
 /** Several courses said in a few words: all of them up to three, then the first and how many more. */
 export const coursesLabel = (titles: string[]) => (titles.length <= 3 ? titles.join(' · ') : `${titles[0]} 외 ${titles.length - 1}개 과정`);

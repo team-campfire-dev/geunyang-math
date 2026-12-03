@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import type { ContentBlock } from '@/shared/api';
+import { questionIdsOf, type ContentBlock } from '@/shared/api';
 import { displayedAnswer, type AnswerInput } from '@/shared/authoring-checks';
 import { readMathExpression, rationalMathValue } from '@/shared/math-expression';
 import { answerSpec, answerText, normalizeAnswer, choiceIssue, choiceLimits, matchMisreading, misreadingsIssue, type AnswerOption, type AnswerSpec, type ExpectedMisreading } from '@/shared/answer';
@@ -290,11 +290,6 @@ export function ProblemPanel({ problem, number, total, concepts, taken, definiti
 }
 
 /**
- * The questions one activity holds. A question belongs to exactly one activity, so this is where a
- * question is written, changed and removed; removing one here drops it from the version being
- * written, while every published version keeps the question it was published with.
- */
-/**
  * The questions a list names, and what may be done to the list. An activity holds one; so does a
  * lesson's own review pool, which no activity names and no section shows.
  */
@@ -346,14 +341,18 @@ export function ProblemList({ ids, problems, lessonKey, role, versionId, concept
   </div>;
 }
 
-/** An activity's own list, which is its block's `problemVersionIds`. */
+/**
+ * The questions one activity holds, which is its block's `problemVersionIds`. A question belongs to
+ * exactly one activity, so this is where a question is written, changed and removed; removing one
+ * here drops it from the version being written, while every published version keeps the question
+ * it was published with.
+ */
 export function ProblemSetEditor({ block, onChange, ...rest }: {
   block: ContentBlock; problems: DraftProblem[]; lessonKey: string; role: string; versionId: string;
   concepts: ConceptChoice[]; onPick: (problemVersionId: string) => void;
   onChange: (block: ContentBlock, problems: DraftProblem[]) => void;
 }) {
-  const ids = Array.isArray(block.payload.problemVersionIds) ? (block.payload.problemVersionIds as string[]) : [];
-  return <ProblemList {...rest} ids={ids} note="문항은 수업 화면에서 눌러 고칩니다. 여기에서는 순서를 바꾸고, 더하고, 복제하고, 뺍니다."
+  return <ProblemList {...rest} ids={questionIdsOf(block)} note="문항은 수업 화면에서 눌러 고칩니다. 여기에서는 순서를 바꾸고, 더하고, 복제하고, 뺍니다."
     onChange={(nextIds, problems) => onChange({ ...block, payload: { ...block.payload, problemVersionIds: nextIds } }, problems)} />;
 }
 
@@ -380,7 +379,7 @@ export function ProblemSetPanel({ block, sets, courseKey, lessonTitle, mayName, 
   const [takingUp, setTakingUp] = useState(false);
   // Sharing is what the lessons say, not what the name says: a set with a name nobody else took up
   // is this lesson's own, and one without a name that two lessons hold is shared all the same.
-  const others = (mine?.lessonKeys ?? []).filter((lessonKey) => lessonKey !== undefined);
+  const others = mine?.lessonKeys ?? [];
   const shared = others.length > 1;
   const reusable = sets.filter((set) => set.problemSetId !== problemSetId && set.name && set.latestVersionId && set.courseKey === courseKey);
   return <div className="editor-problem-set">

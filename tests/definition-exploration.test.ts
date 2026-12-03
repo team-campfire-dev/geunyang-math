@@ -9,7 +9,7 @@ import * as database from '@/server/db';
 import { LearningService } from '@/server/learning-service';
 import { importContent, indexDefinitionBlocks } from '@/server/content-store';
 import { POST } from '@/app/api/v1/definitions/route';
-import { existingRows, removeRowsAddedSince, type Existing } from './cleanup';
+import { closeTestDatabase, openTestDatabase, type Existing } from './cleanup';
 import { lessonBundle, seedLessons } from './fixtures/content';
 import dictionary from '../content/glossary-v3.json';
 import previousDictionary from '../content/glossary-v2.json';
@@ -89,16 +89,14 @@ describe.skipIf(!url)('definition exploration API on MySQL', () => {
   const request = (path: DefinitionRef[]) => ({ lessonKey, lessonVersionId: record.public.versionId, path });
   const revisions = () => db.$transaction([db.attempt.count(), db.hintUse.count(), db.enrollment.count(), db.recommendationHistory.count()]);
   beforeAll(async () => {
-    const parsed = new URL(url!);
-    if (parsed.protocol !== 'mysql:' || !parsed.pathname.endsWith('_test')) throw new Error('Use an isolated _test database.');
-    db = database.createDatabase(url!); service = new LearningService(db); existing = await existingRows(db);
+    ({ db, existing } = await openTestDatabase(url!)); service = new LearningService(db);
     await importContent(db, bundle);
   });
   afterEach(async () => {
     vi.restoreAllMocks(); vi.unstubAllEnvs();
     await importContent(db, { schemaVersion: 1, concepts: [], lessons: [], diagnostics: [], definitions: defs });
   });
-  afterAll(async () => { if (existing) await removeRowsAddedSince(db, existing); await db?.$disconnect(); });
+  afterAll(async () => { await closeTestDatabase(db, existing); });
 
   it('loads one selected explanation, honors scoped meanings, and makes no learning records', async () => {
     const before = await revisions();

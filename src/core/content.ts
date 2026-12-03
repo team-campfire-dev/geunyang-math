@@ -2,8 +2,10 @@ import { readMathExpression } from '@/shared/math-expression';
 import 'server-only';
 
 import { z } from 'zod';
-import type { LessonDocument, LessonSection, ContentBlock, GlossaryEntry, ProblemSetRef, PublicLesson, PublicProblem } from '@/shared/api';
-import { frameLimits, isSceneColor, itemIdPattern, pathPattern, sceneLimits, stripLimits } from '@/shared/scene';
+import { questionIdsOf, type LessonDocument, type LessonSection, type ContentBlock, type GlossaryEntry, type ProblemSetRef, type PublicLesson, type PublicProblem } from '@/shared/api';
+import { frameLimits, isSceneColor, itemIdPattern, sceneLimits, stripLimits } from '@/shared/scene';
+import { parsePath } from '@/shared/scene-path';
+import { activityRefOf } from './stored-documents';
 import { tableIssue, tableLimits, type Table } from '@/shared/table';
 import { chartBuildIssue, chartBuildLimits, type ChartBuild } from '@/shared/chart-build';
 import { choiceIssue, choiceLimits, misreadingLimits, misreadingsIssue, type AnswerOption, type AnswerSpec, type ExpectedMisreading } from '@/shared/answer';
@@ -93,8 +95,10 @@ const sceneItem = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('line'), x1: coordinate, y1: coordinate, x2: coordinate, y2: coordinate,
     arrow: z.enum(['none', 'end', 'both']).optional(), ...painted }).strict(),
   z.object({ kind: z.literal('polygon'), points: z.array(point).min(2).max(sceneLimits.maxPoints), closed: z.boolean().optional(), ...painted }).strict(),
-  // Path data is commands and numbers only; the pattern is what keeps it from being anything else.
-  z.object({ kind: z.literal('path'), d: z.string().trim().min(1).max(sceneLimits.maxPath).regex(pathPattern, 'Path data may only contain commands and numbers'), ...painted }).strict(),
+  // Path data must read as commands and numbers from the first character to the last, which is
+  // what keeps it from being anything else.
+  z.object({ kind: z.literal('path'), d: z.string().trim().min(1).max(sceneLimits.maxPath)
+    .refine((d) => parsePath(d) !== null, 'Path data may only contain commands and numbers'), ...painted }).strict(),
   z.object({ kind: z.literal('strip'), x: coordinate, y: coordinate, width: span, height: span,
     parts: z.number().int().min(stripLimits.minParts).max(stripLimits.maxParts),
     filled: z.number().int().min(0).max(stripLimits.maxParts), ...painted }).strict()
@@ -427,7 +431,7 @@ function requireUnique(values: string[], label: string): void {
 export function problemSetRefs(record: StoredLesson): (ProblemSetRef & { blockId: string | null })[] {
   const refs = record.sections.flatMap((section) => section.contentBlocks
     .filter((block) => block.kind === 'core.problem_set' && block.typeVersion === 2)
-    .map((block) => ({ ...(block.payload as unknown as ProblemSetRef), blockId: block.blockId })));
+    .map((block) => ({ ...activityRefOf(block.payload), blockId: block.blockId })));
   return record.review ? [...refs, { ...record.review, blockId: null }] : refs;
 }
 
@@ -453,7 +457,7 @@ export function validateLesson(record: unknown): asserts record is StoredLesson 
   const referenceOwners = new Map<string, string>();
   for (const block of sectionBlocks) {
     if (block.kind !== 'core.problem_set' || block.typeVersion !== 2) continue;
-    const ids = (block.payload as unknown as ProblemSetRef).problemVersionIds;
+    const ids = activityRefOf(block.payload).problemVersionIds;
     requireUnique(ids, `problem references in ${block.blockId}`);
     for (const problemId of ids) {
       const existingOwner = referenceOwners.get(problemId);
@@ -528,8 +532,6 @@ export function getActivityProblemIds(record: StoredLesson, sectionId: string): 
   const section = record.sections.find((item) => item.sectionId === sectionId);
   if (!section) throw new Error(`Unknown section: ${sectionId}`);
   return [...new Set(section.contentBlocks.flatMap((block) =>
-    block.kind === 'core.problem_set' && block.typeVersion === 2
-      ? (block.payload.problemVersionIds as string[])
-      : [],
+    block.typeVersion === 2 ? questionIdsOf(block) : [],
   ))];
 }

@@ -5,7 +5,7 @@ import * as database from '@/server/db';
 import * as auth from '@/server/auth';
 import { importContent } from '@/server/content-store';
 import { POST } from '@/app/api/v1/concept-help/route';
-import { existingRows, removeRowsAddedSince, type Existing } from './cleanup';
+import { closeTestDatabase, openTestDatabase, type Existing } from './cleanup';
 import { lessonBundle, seedLessons } from './fixtures/content';
 import type { ContentBlock } from '@/shared/api';
 
@@ -30,8 +30,7 @@ describe.skipIf(!url)('concept help access and content on MySQL', () => {
   ];
   const revisionCounts = () => db.$transaction([db.attempt.count(), db.hintUse.count(), db.enrollment.count(), db.recommendationHistory.count()]);
   beforeAll(async () => {
-    if (!new URL(url!).pathname.endsWith('_test')) throw new Error('Use an isolated _test database.');
-    db = database.createDatabase(url!); service = new LearningService(db); existing = await existingRows(db);
+    ({ db, existing } = await openTestDatabase(url!)); service = new LearningService(db);
     await importContent(db, bundle);
     const user = await db.user.create({ data: { displayName: 'concept help test', learningScopes: { create: { kind: 'personal' } } }, include: { learningScopes: true } });
     userId = user.id; scopeId = user.learningScopes[0].id;
@@ -41,7 +40,7 @@ describe.skipIf(!url)('concept help access and content on MySQL', () => {
       answer: '999', result: { status: 'incorrect', message: '다시 생각해 보세요.', assisted: false }, requestId: randomUUID() } })).id;
   });
   afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
-  afterAll(async () => { if (existing) await removeRowsAddedSince(db, existing); await db?.$disconnect(); });
+  afterAll(async () => { await closeTestDatabase(db, existing); });
 
   it('reads a named or unnamed wrong answer, prefers a published scoped meaning, and falls back to the teaching step', async () => {
     const before = await revisionCounts();

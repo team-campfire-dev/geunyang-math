@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { existingRows, removeRowsAddedSince, type Existing } from './cleanup';
+import { closeTestDatabase, openTestDatabase, type Existing } from './cleanup';
 import { createDatabase } from '@/server/db';
 import { LearningService } from '@/server/learning-service';
 import { diagnosticProblems } from './fixtures/content';
@@ -21,17 +21,13 @@ describe.skipIf(!url)('personalized learning on MySQL', () => {
   let existing: Existing;
   let service: LearningService;
   beforeAll(async () => {
-    const parsed = new URL(url!);
-    if (parsed.protocol !== 'mysql:' || !parsed.pathname.endsWith('_test')) throw new Error('Use an isolated _test database.');
-    db = createDatabase(url!); service = new LearningService(db);
-    existing = await existingRows(db);
+    ({ db, existing } = await openTestDatabase(url!)); service = new LearningService(db);
     // This policy scenario deliberately uses the historical three-topic diagnostic.
     await importContent(db, historical);
   });
   afterAll(async () => {
     // A shared database keeps whatever a run leaves behind, so this run leaves nothing.
-    if (existing) await removeRowsAddedSince(db, existing);
-    await db?.$disconnect();
+    await closeTestDatabase(db, existing);
   });
   async function learner(minutes = 10) {
     return db.user.create({ data: { displayName: `placement ${randomUUID().slice(0, 8)}`, dailyMinutes: minutes, learningScopes: { create: { kind: 'personal' } } } });

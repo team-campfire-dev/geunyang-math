@@ -1,4 +1,28 @@
 import type { PrismaClient } from '@prisma/client';
+import { createDatabase } from '@/server/db';
+
+/**
+ * Opens the database a suite writes to. These suites create and delete rows, so a URL that is not a
+ * MySQL database whose name ends in _test is refused before anything connects: a wrong line in
+ * .env must not point them at real work.
+ */
+export function testDatabase(url: string) {
+  const parsed = new URL(url);
+  if (parsed.protocol !== 'mysql:' || !decodeURIComponent(parsed.pathname.slice(1)).endsWith('_test')) {
+    throw new Error('TEST_DATABASE_URL must use MySQL and a database name ending in _test.');
+  }
+  return createDatabase(url);
+}
+/** Opens the test database and notes what is already in it, so the suite can leave it that way. */
+export async function openTestDatabase(url: string) {
+  const db = testDatabase(url);
+  return { db, existing: await existingRows(db) };
+}
+/** Removes what the suite added and lets the connection go. */
+export async function closeTestDatabase(db: PrismaClient | undefined, existing: Existing | undefined) {
+  if (db && existing) await removeRowsAddedSince(db, existing);
+  await db?.$disconnect();
+}
 
 /**
  * Integration suites share one database and publish into it, and nothing published is ever removed

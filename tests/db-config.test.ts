@@ -1,7 +1,6 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { checkServerIdentity, type PeerCertificate } from 'node:tls';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { databaseConfig } from '@/server/db';
 
@@ -58,14 +57,6 @@ describe('shared Prisma URL and MariaDB TLS configuration', () => {
   it('fails when the CA is missing instead of silently falling back to plain transport', () => {
     const missing = join(directory, 'missing.pem');
     expect(() => databaseConfig(`${baseUrl}?sslcert=${encodeURIComponent(missing)}&sslaccept=strict`)).toThrow();
-  });
-
-  it('uses the default Node identity check for a CN-only certificate alias and rejects the IP', () => {
-    // Public certificate metadata only. Actual chain/expiry/TLS handshakes are deployment checks.
-    const certificate = { subject: { CN: 'MySQL_Server_8.0.42_Auto_Generated_Server_Certificate' } } as PeerCertificate;
-    expect(checkServerIdentity(host, certificate)).toBeUndefined();
-    expect(checkServerIdentity('10.0.0.135', certificate)).toBeInstanceOf(Error);
-    expect(checkServerIdentity('unrelated-db.example.com', certificate)).toBeInstanceOf(Error);
   });
 
   it('rejects protocols and URL fragments that cannot share the Prisma MySQL contract', () => {

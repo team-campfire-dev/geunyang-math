@@ -41,10 +41,11 @@ describe('versioned lesson content', () => {
       expect(problem).not.toHaveProperty('solution');
     }
     expect(publicLesson).not.toHaveProperty('review');
-    publicLesson.problems[0].promptContent[0].payload.text = 'changed by a caller';
-    publicLesson.sections[0].contentBlocks[0].payload.text = 'changed by a caller';
-    expect(seedLessons[0].problems[0].promptContent[0].payload.text).not.toBe('changed by a caller');
-    expect(seedLessons[0].sections[0].contentBlocks[0].payload.text).not.toBe('changed by a caller');
+    // The seeds are frozen, so a lesson that shared their objects would throw on these writes.
+    expect(() => {
+      publicLesson.problems[0].promptContent[0].payload.text = 'changed by a caller';
+      publicLesson.sections[0].contentBlocks[0].payload.text = 'changed by a caller';
+    }).not.toThrow();
   });
 
   it('keeps published seed records immutable, including answer specifications', () => {

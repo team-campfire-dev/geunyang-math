@@ -8,7 +8,7 @@ import type { ProblemModel, WrittenProblem } from '@/server/problem-generation';
 import { gatheredPracticePools } from '@/server/gathered-practice';
 import { AiUsageService } from '@/server/ai-usage-service';
 import type { UsageSink } from '@/server/model-usage';
-import { existingRows, removeRowsAddedSince, type Existing } from './cleanup';
+import { closeTestDatabase, openTestDatabase, type Existing } from './cleanup';
 import { lessonBundle, seedLessons, writtenAnswer } from './fixtures/content';
 
 const url = process.env.TEST_DATABASE_URL;
@@ -19,11 +19,10 @@ describe.skipIf(!url)('targeted practice lifecycle on MySQL', () => {
   const record = JSON.parse(JSON.stringify(seedLessons[0]).replaceAll('fraction-meaning', key)) as typeof seedLessons[number];
   record.problems.forEach(problem => { problem.misreadings = [{ answer: '99999', misconception }]; });
   beforeAll(async () => {
-    if (!new URL(url!).pathname.endsWith('_test')) throw new Error('Use an isolated _test database.');
-    db = createDatabase(url!); service = new LearningService(db); existing = await existingRows(db);
+    ({ db, existing } = await openTestDatabase(url!)); service = new LearningService(db);
     await importContent(db, lessonBundle([record], { key, title: '맞춤 연습 검사' }));
   });
-  afterAll(async () => { if (existing) await removeRowsAddedSince(db, existing); await db?.$disconnect(); });
+  afterAll(async () => { await closeTestDatabase(db, existing); });
   async function learner(count = 2) {
     const user = await db.user.create({ data: { displayName: 'targeted test', learningScopes: { create: { kind: 'personal' } } }, include: { learningScopes: true } });
     const scopeId = user.learningScopes[0].id;

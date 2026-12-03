@@ -6,6 +6,7 @@ import type { PrismaClient } from '@prisma/client';
 import { canonicalJson, ContentError } from '@/core/content-bundle';
 import { maxProblemsPerSet, problemSetRefs, storedLessonOf, validateLesson, validateProblemSet, type StoredLesson, type StoredProblem, type StoredProblemSet } from '@/core/content';
 import { gradeAnswer } from '@/core/grading';
+import { diagnosticDraftOf, lessonDocumentOf, lessonMetadataOf, problemSetDocumentOf, activityRefOf, type DiagnosticDraftDocument } from '@/core/stored-documents';
 import { frozenProblemSet, lessonRecord, importContent, problemSetRecords, lessonRecords, publishedProblemRecords, definitionRecords, currentDefinitions } from './content-store';
 import { AppError } from './errors';
 import { generateProblems, type ProblemModel } from './problem-generation';
@@ -15,7 +16,8 @@ import type { UsageSink } from './model-usage';
 import { generationLimits, type GenerationRequest } from '@/shared/generation';
 import { misconceptionOf } from '@/shared/misconception';
 import { choiceLimits, misreadingLimits, normalizeAnswer, type AnswerSpec } from '@/shared/answer';
-import type { ContentBlock, CourseStage, GradeResult, LessonSection, ProblemSetRef } from '@/shared/api';
+import { questionIdsOf, type ContentBlock, type CourseStage, type GradeResult, type LessonSection, type ProblemSetRef } from '@/shared/api';
+import { rowId as id } from './http';
 import {
   lessonKeyPattern, mayEditEveryDraft, mayGrantRoles, mayPublish, newProblem, nextBlockId, nextProblemVersionId,
   nextSectionId, problemSetIdPattern, pruneBlock, pruneProblems, pruneSections, suggestDiagnosticVersionId,
@@ -25,7 +27,6 @@ import {
   type DiagnosticDraft, type DiagnosticEdit, type WrongAnswer,
 } from '@/shared/authoring';
 
-const id = z.string().min(1).max(191);
 const blockList = z.array(z.object({
   blockId: id,
   kind: z.string().min(1).max(100),
@@ -261,11 +262,6 @@ function renameEditedProblems(problems: StoredProblem[], versionId: string, publ
   return { problems: next, renames };
 }
 
-/** A diagnostic draft as it is stored: the definition it will publish, and the questions with it. */
-type DiagnosticDraftDocument = {
-  versionId: string; diagnosticKey: string; title: string; description: string; estimatedMinutes: number;
-  problemSetId: string; problemVersionIds: string[]; problems: StoredProblem[];
-};
 
 /**
  * What stops a placement from publishing. Few rules, and all of them about what a placement is: it
@@ -328,7 +324,7 @@ export class AuthoringService {
       problemSetRecords(this.db, wanted),
       this.db.contentDraft.findMany({ where: { ownerKind: 'problem_set', versionId: { in: wanted }, status: { not: 'published' } }, include: withAuthor }),
     ]);
-    const drafted = new Map((rows as DraftRow[]).map((row) => [row.versionId, { row, document: row.document as unknown as StoredProblemSet }]));
+    const drafted = new Map((rows as DraftRow[]).map((row) => [row.versionId, { row, document: problemSetDocumentOf(row.document) }]));
     return { published, drafted };
   }
   private setOf(sets: ResolvedSets, versionId: string): StoredProblemSet | undefined {
@@ -357,7 +353,7 @@ export class AuthoringService {
    * learning API still sends a learner only the public half.
    */
   private async detail(row: DraftRow, userId: string, issues: DraftIssue[], sets?: ResolvedSets): Promise<DraftDetail> {
-    const document = row.document as unknown as StoredLesson;
+    const document = lessonDocumentOf(row.document);
     const resolved = sets ?? await this.resolveSets(document);
     const edit: DraftEdit = {
       meta: { versionId: document.public.versionId, title: document.public.title, summary: document.public.summary,
@@ -426,9 +422,10 @@ export class AuthoringService {
     for (const version of versions) {
       const entry = byKey.get(version.lessonKey) ?? { title: version.title, courseKey: version.lesson.course.key, versions: [], conceptKeys: [] };
       entry.title = version.title;
-      entry.conceptKeys = (version.metadata as unknown as { public: { conceptKeys: string[] } }).public.conceptKeys;
+      const metadata = lessonMetadataOf(version.metadata);
+      entry.conceptKeys = metadata.public.conceptKeys;
       entry.versions.push(version.id);
-      entry.review = (version.metadata as unknown as { review?: ProblemSetRef | null }).review ?? null;
+      entry.review = metadata.review;
       byKey.set(version.lessonKey, entry);
     }
     // Who holds each set now. Only the latest published version of a lesson counts: an older one is
@@ -484,7 +481,7 @@ export class AuthoringService {
         if (!entry && !draft) return [];
         return [{ lessonKey: identity.key, courseKey: identity.course.key, title: entry?.title || draft?.title || '제목 없는 수업',
           conceptKeys: [...new Set([...(entry?.conceptKeys ?? []), ...drafts.filter(d => d.ownerKey === identity.key && d.status !== 'published')
-            .flatMap(d => (d.document as unknown as StoredLesson).public.conceptKeys)])],
+            .flatMap(d => lessonDocumentOf(d.document).public.conceptKeys)])],
           latestVersionId: entry?.versions.at(-1) ?? null,
           suggestedVersionId: suggestVersionId(identity.key, entry?.versions ?? []), hasDraft: openDrafts.has(identity.key) }];
       }),
@@ -667,8 +664,9 @@ export class AuthoringService {
     const stem = `${edit.scopeKind}:${edit.scopeKey || 'global'}:${edit.conceptKey}`;
     const blocks = edit.blocks.map(pruneBlock).map((block, index) => ({ ...block, blockId: `${stem}:b${index + 1}` }));
     const definition = { conceptKey: edit.conceptKey, scopeKind: edit.scopeKind, scopeKey: edit.scopeKey,
-      ...(edit.label.trim() ? { label: edit.label.trim() } : {}), ...(edit.summary.trim() ? { summary: edit.summary.trim() } : {}),
-      ...(edit.usageNote?.trim() ? { usageNote: edit.usageNote.trim() } : {}), blocks };
+      // The schema trimmed these already; an empty one is simply left out.
+      ...(edit.label ? { label: edit.label } : {}), ...(edit.summary ? { summary: edit.summary } : {}),
+      ...(edit.usageNote ? { usageNote: edit.usageNote } : {}), blocks };
     const concepts = !known && edit.newConcept ? [{ key: edit.conceptKey, label: edit.newConcept.label, assessable: true }] : [];
     try {
       await importContent(this.db, { schemaVersion: 1, concepts, lessons: [], diagnostics: [], definitions: [definition] });
@@ -692,7 +690,7 @@ export class AuthoringService {
   private async draftProblem(userId: string, draftId: string, problemVersionId: string): Promise<StoredProblem> {
     const role = await this.require(userId);
     const row = await this.load(draftId, userId, role);
-    const document = row.document as unknown as StoredLesson;
+    const document = lessonDocumentOf(row.document);
     const problem = this.problemsOf(document, await this.resolveSets(document)).find((item) => item.problemVersionId === problemVersionId);
     if (!problem) throw new AppError(404, 'problem_missing', '이 초안에 없는 문항이에요. 저장한 뒤 다시 해 보세요.');
     return problem;
@@ -760,7 +758,7 @@ export class AuthoringService {
     if (!this.writer()) throw new AppError(503, 'generation_unavailable', '이 서비스에는 문제 생성이 켜져 있지 않아요.');
     const unknown = request.misconceptions.find((key) => !misconceptionOf(key));
     if (unknown) throw new AppError(422, 'misconception_unknown', `「${unknown}」는 알려진 오개념 이름이 아니에요.`);
-    const stored = row.document as unknown as StoredLesson;
+    const stored = lessonDocumentOf(row.document);
     const [lesson, concepts] = await Promise.all([
       this.db.lesson.findUnique({ where: { key: stored.public.lessonKey }, select: { course: { select: { title: true, stage: true } } } }),
       this.db.concept.findMany({ where: { key: { in: request.conceptKeys } }, select: { key: true, label: true } }),
@@ -823,7 +821,7 @@ export class AuthoringService {
 
   /** A draft as the screen receives it, with what is wrong in it found first. */
   private async opened(row: DraftRow, userId: string): Promise<AuthoringResponse> {
-    const document = row.document as unknown as StoredLesson;
+    const document = lessonDocumentOf(row.document);
     const sets = await this.resolveSets(document);
     return { workspace: await this.workspace(userId), draft: await this.detail(row, userId, this.issues(document, sets), sets) };
   }
@@ -900,7 +898,7 @@ export class AuthoringService {
     const role = await this.require(userId);
     const row = await this.load(draftId, userId, role);
     if (row.status === 'published') throw new AppError(409, 'draft_published', '이미 발행한 초안이에요. 새 초안을 만들어 주세요.');
-    const stored = row.document as unknown as StoredLesson;
+    const stored = lessonDocumentOf(row.document);
     const lesson = await this.db.lesson.findUnique({ where: { key: stored.public.lessonKey }, include: { course: { select: { id: true, key: true } } } });
     if (!lesson) throw new AppError(404, 'lesson_missing', '이 초안의 수업이 없어요.');
     const setIds = [...new Set([...edit.sections.flatMap((section) => section.contentBlocks)
@@ -977,7 +975,7 @@ export class AuthoringService {
       if (block.kind !== 'core.problem_set') continue;
       const problemSetId = String(block.payload.problemSetId ?? '');
       const held = holdings.get(problemSetId) ?? [];
-      for (const problemId of (block.payload.problemVersionIds as string[] | undefined) ?? []) {
+      for (const problemId of questionIdsOf(block)) {
         const problem = byId.get(problemId);
         if (problem && !held.some((item) => item.problemVersionId === problemId)) held.push(problem);
       }
@@ -1009,7 +1007,7 @@ export class AuthoringService {
     const referenced = sections.map((section) => ({ ...section, contentBlocks: section.contentBlocks.map((block) => (block.kind === 'core.problem_set'
       ? { ...block, typeVersion: 2, payload: { problemSetId: String(block.payload.problemSetId ?? ''),
           problemSetVersionId: versionOf.get(String(block.payload.problemSetId ?? '')) ?? '',
-          problemVersionIds: (block.payload.problemVersionIds as string[] | undefined) ?? [] } }
+          problemVersionIds: questionIdsOf(block) } }
       : block)) }));
     let review = stored.review;
     if (ownReview) {
@@ -1055,7 +1053,7 @@ export class AuthoringService {
   async validateDraft(userId: string, draftId: string): Promise<AuthoringResponse> {
     const role = await this.require(userId);
     const row = await this.load(draftId, userId, role);
-    const document = row.document as unknown as StoredLesson;
+    const document = lessonDocumentOf(row.document);
     const sets = await this.resolveSets(document);
     const issues = this.issues(document, sets);
     // A lesson validates on its own but may still collide with published records, so the same dry run
@@ -1133,7 +1131,7 @@ export class AuthoringService {
             problemVersionIds: ref.problemVersionIds.map((problemId) => naming.get(problemId) ?? problemId) }
         : ref);
       next.sections = next.sections.map((section) => ({ ...section, contentBlocks: section.contentBlocks.map((block) => (block.kind === 'core.problem_set'
-        ? { ...block, payload: repoint(block.payload as unknown as ProblemSetRef) as unknown as ContentBlock['payload'] } : block)) })) as StoredLesson['sections'];
+        ? { ...block, payload: repoint(activityRefOf(block.payload)) } : block)) }));
       if (next.review) next.review = repoint(next.review);
       carried.push(next);
     }
@@ -1148,7 +1146,7 @@ export class AuthoringService {
    * draft is the next version of one, with the questions it asks written the way a lesson's are.
    */
   private async diagnosticDetail(row: DraftRow, userId: string): Promise<DiagnosticDraft> {
-    const document = row.document as unknown as DiagnosticDraftDocument;
+    const document = diagnosticDraftOf(row.document);
     return {
       id: row.id, diagnosticKey: row.ownerKey, versionId: row.versionId, baseVersionId: row.baseVersionId,
       status: row.status === 'published' ? 'published' : row.status === 'review' ? 'review' : 'draft',
@@ -1194,7 +1192,7 @@ export class AuthoringService {
     const role = await this.require(userId);
     const row = await this.loadDiagnostic(draftId, userId, role);
     if (row.status === 'published') throw new AppError(409, 'draft_published', '이미 발행한 초안이에요.');
-    const stored = row.document as unknown as DiagnosticDraftDocument;
+    const stored = diagnosticDraftOf(row.document);
     const published = await publishedProblems(this.db, edit.problems.map((problem) => problem.problemVersionId));
     const { problems, renames } = renameEditedProblems(pruneProblems(edit.problems).map(storedProblem), edit.versionId, published);
     const byId = new Map(problems.map((problem) => [problem.problemVersionId, problem]));
@@ -1213,7 +1211,7 @@ export class AuthoringService {
     const role = await this.require(userId);
     if (!mayPublish(role)) throw new AppError(403, 'not_a_publisher', '발행은 관리자만 할 수 있어요. 검토를 요청해 주세요.');
     const row = await this.loadDiagnostic(draftId, userId, role);
-    const document = row.document as unknown as DiagnosticDraftDocument;
+    const document = diagnosticDraftOf(row.document);
     if (diagnosticIssues(document).length) throw new AppError(422, 'draft_invalid', '아직 고칠 곳이 있어 발행할 수 없어요.');
     const owner = await this.db.problemSet.findUnique({ where: { id: document.problemSetId }, include: { course: { select: { key: true } } } });
     if (!owner) throw new AppError(404, 'problem_set_missing', '이 시작점 확인의 문제집을 찾지 못했어요.');
@@ -1250,7 +1248,7 @@ export class AuthoringService {
     if (!mayPublish(role)) throw new AppError(403, 'not_a_publisher', '문제집 이름은 관리자가 정해요.');
     const set = await this.db.problemSet.findUnique({ where: { id: problemSetId } });
     if (!set) throw new AppError(404, 'problem_set_missing', '아직 저장되지 않은 문제집이에요. 저장한 뒤에 이름을 지어 주세요.');
-    const named = name.trim() || null;
+    const named = name || null;
     await this.db.problemSet.update({ where: { id: problemSetId }, data: { name: named } });
     for (const open of await this.db.contentDraft.findMany({ where: { ownerKind: 'problem_set', ownerKey: problemSetId, status: { not: 'published' } } })) {
       await this.db.contentDraft.update({ where: { id: open.id },
@@ -1271,7 +1269,7 @@ export class AuthoringService {
     const role = await this.require(userId);
     if (!mayPublish(role)) throw new AppError(403, 'not_a_publisher', '발행은 관리자만 할 수 있어요. 검토를 요청해 주세요.');
     const row = await this.load(draftId, userId, role);
-    const document = row.document as unknown as StoredLesson;
+    const document = lessonDocumentOf(row.document);
     const sets = await this.resolveSets(document);
     const issues = this.issues(document, sets);
     if (issues.length) throw new AppError(422, 'draft_invalid', '아직 고칠 곳이 있어 발행할 수 없어요.');
@@ -1295,7 +1293,7 @@ export class AuthoringService {
   async deleteDraft(userId: string, draftId: string): Promise<AuthoringResponse> {
     const role = await this.require(userId);
     const row = await this.load(draftId, userId, role);
-    const document = row.document as unknown as StoredLesson;
+    const document = lessonDocumentOf(row.document);
     const sets = await this.resolveSets(document);
     // The set drafts this lesson was going to publish with go with it.
     await this.db.contentDraft.deleteMany({ where: { id: { in: [...sets.drafted.values()].map((entry) => entry.row.id) } } });
@@ -1320,7 +1318,7 @@ export class AuthoringService {
   async draft(userId: string, draftId: string): Promise<DraftDetail> {
     const role = await this.require(userId);
     const row = await this.load(draftId, userId, role);
-    const document = row.document as unknown as StoredLesson;
+    const document = lessonDocumentOf(row.document);
     const sets = await this.resolveSets(document);
     return this.detail(row, userId, this.issues(document, sets), sets);
   }

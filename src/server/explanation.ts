@@ -6,6 +6,7 @@ import { misconceptionOf } from '@/shared/misconception';
 import { courseStageLabels, type CourseStage } from '@/shared/api';
 import { beyondStage, notYet } from './stage-range';
 import { writingGuide } from './writing-guide';
+import { splitRichText, withoutMath } from '@/shared/rich-text';
 
 /**
  * Writing the 해설 of a question that is already published: what a model is told, what it hands
@@ -87,8 +88,7 @@ export function solutionRequest(problem: ProblemForExplanation): string {
 
 export type SolutionIssue = { code: string; message: string };
 
-const stripMath = (text: string) => text.replace(/\$[^$]*\$/g, ' ');
-const mathOf = (text: string) => [...text.matchAll(/\$([^$]+)\$/g)].map((match) => match[1]);
+const mathOf = (text: string) => splitRichText(text).flatMap((segment) => (segment.kind === 'math' ? [segment.equation] : []));
 /** The answer as it would appear in a sentence: the number, the fraction either way, or the option's words. */
 function answerAppears(text: string, spec: AnswerSpec): boolean {
   const flat = text.replace(/\s+/g, '');
@@ -119,7 +119,7 @@ export function checkSolution(text: string, problem: ProblemForExplanation): Sol
     try { katex.renderToString(math, { throwOnError: true }); }
     catch { issues.push({ code: 'math-error', message: `그려지지 않는 수식이 있어요: ${math}` }); break; }
   }
-  const prose = stripMath(text);
+  const prose = withoutMath(text);
   // 「보기 가」「보기 나가」「보기 2」 — one letter standing as a label after 보기, perhaps with a
   // particle, never a word that only starts like one (「보기는」, 「보기 가운데」).
   if (/[①②③④⑤]|보기\s*[a-dA-D1-5](?![a-zA-Z0-9])|보기\s+[가나다라](?:[가이는을를의와과도]|(?![가-힣]))|\([a-d]\)/.test(prose)) issues.push({ code: 'option-label', message: '보기를 번호나 기호로 가리켰어요.' });

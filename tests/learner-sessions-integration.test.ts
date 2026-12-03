@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { existingRows, removeRowsAddedSince, type Existing } from './cleanup';
+import { closeTestDatabase, openTestDatabase, type Existing } from './cleanup';
 import { deleteAccount } from '@/server/account-service';
 import { createDatabase } from '@/server/db';
 import { LearnerSessionsService } from '@/server/learner-sessions';
@@ -16,15 +16,11 @@ describe.skipIf(!url)('learners’ sittings on MySQL', () => {
   let learning: LearningService;
   let sessions: LearnerSessionsService;
   beforeAll(async () => {
-    const parsed = new URL(url!);
-    if (parsed.protocol !== 'mysql:' || !parsed.pathname.endsWith('_test')) throw new Error('Use an isolated _test database.');
-    db = createDatabase(url!); learning = new LearningService(db); sessions = new LearnerSessionsService(db);
-    existing = await existingRows(db);
+    ({ db, existing } = await openTestDatabase(url!)); learning = new LearningService(db); sessions = new LearnerSessionsService(db);
     if (!(await db.lessonVersion.findFirst({ where: { lessonKey: 'similar-triangles' } }))) throw new Error('Seed the test database first.');
   });
   afterAll(async () => {
-    if (existing) await removeRowsAddedSince(db, existing);
-    await db?.$disconnect();
+    await closeTestDatabase(db, existing);
   });
   const person = async (name: string, role?: 'admin' | 'author') => db.user.create({ data: {
     displayName: `${name} ${randomUUID().slice(0, 8)}`, learningScopes: { create: { kind: 'personal' } },

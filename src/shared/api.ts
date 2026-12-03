@@ -8,8 +8,7 @@ import type { LearnerTeaching } from './teaching';
  * What the marker decided, and — when it could read one — what kind of slip the answer looks like.
  * `misreading` is the part a report can add up: the message is written for the one moment after an
  * answer, while the name behind it is the same name in every course and every set.
- */
-/**
+ *
  * `withheld` is an answer that was marked and not told about: the work it belongs to shows results
  * only after it is handed in. The marking happened and is recorded — it is the **saying** that
  * waits. `invalid` is never withheld, because「숫자로 써 주세요」is about the writing rather than
@@ -31,6 +30,11 @@ export type ContentBlock = {
   payload: Record<string, unknown>;
   fallback?: string;
 };
+/** The questions an activity block names, in its order. Any other block names none. */
+export const questionIdsOf = (block: ContentBlock): string[] =>
+  block.kind === 'core.problem_set' && Array.isArray(block.payload.problemVersionIds)
+    ? block.payload.problemVersionIds.filter((id): id is string => typeof id === 'string')
+    : [];
 export type PublicProblem = {
   problemVersionId: string;
   conceptKeys: string[];

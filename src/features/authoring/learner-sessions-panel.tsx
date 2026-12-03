@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import { reasonLabel, type FeedbackReason } from '@/shared/feedback';
 import { clientLabel, type LearnerListing, type LearnerSessionsDetail, type Sitting, type SittingEvent } from '@/shared/learner-sessions';
 import { learnerSessionsApi } from './api-client';
+import { errorMessage } from '@/features/api-client';
 
-const messageOf = (reason: unknown) => (reason instanceof Error ? reason.message : '불러오지 못했어요. 다시 시도해 주세요.');
 const zone = { timeZone: 'Asia/Seoul' } as const;
 const dayOf = (iso: string) => new Intl.DateTimeFormat('ko-KR', { ...zone, month: 'long', day: 'numeric', weekday: 'short' }).format(new Date(iso));
 const clock = (iso: string) => new Intl.DateTimeFormat('ko-KR', { ...zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(iso));
@@ -79,14 +79,14 @@ export function LearnerSessionsPanel() {
 
   useEffect(() => {
     let live = true;
-    learnerSessionsApi.list().then((response) => { if (live) setLearners(response.list.learners); }, (reason) => { if (live) setError(messageOf(reason)); });
+    learnerSessionsApi.list().then((response) => { if (live) setLearners(response.list.learners); }, (reason) => { if (live) setError(errorMessage(reason)); });
     return () => { live = false; };
   }, []);
   useEffect(() => {
     if (!selected) return;
     let live = true;
     setDetail(null); setError('');
-    learnerSessionsApi.detail(selected).then((response) => { if (live) setDetail(response.detail); }, (reason) => { if (live) setError(messageOf(reason)); });
+    learnerSessionsApi.detail(selected).then((response) => { if (live) setDetail(response.detail); }, (reason) => { if (live) setError(errorMessage(reason)); });
     return () => { live = false; };
   }, [selected]);
 

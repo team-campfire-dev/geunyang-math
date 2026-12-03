@@ -3,9 +3,9 @@ import { definitionBlockSchema, storedLessonOf, validateLesson, validateProblemS
 /** Publishing validates the frozen half of a lesson: its steps, not the questions its sets hold. */
 const checkLesson = (record: unknown) => validateLesson(storedLessonOf(record as LessonRecord));
 import {
-  changeFor, createSceneItem, cssColor, emptyScene, isSceneColor, itemBounds, moveItem, nameItem, pathPattern,
+  changeFor, createSceneItem, cssColor, isSceneColor, itemBounds, moveItem, nameItem,
   placeInZone, placementOffset, removeFromZone, reorderItem, resizeItem, sceneItemKinds, setChange, taskComplete,
-  sceneColorLabels, sceneColors, zoneAt, type SceneItem, type SceneZone,
+  sceneColorLabels, sceneColors, zoneAt, sceneLimits, type Scene, type SceneItem, type SceneZone,
 } from '@/shared/scene';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -24,7 +24,7 @@ const withScene = (items: unknown[], extra?: Record<string, unknown>) => {
 
 describe('a drawing given as data', () => {
   it('accepts every shape the editor can place', () => {
-    const scene = emptyScene();
+    const scene: Scene = { width: sceneLimits.defaultWidth, height: sceneLimits.defaultHeight, items: [] };
     const items = sceneItemKinds.map((kind) => createSceneItem(kind, scene));
     expect(items.map((item) => item.kind)).toEqual(sceneItemKinds);
     expect(() => checkLesson(withScene(items))).not.toThrow();
@@ -37,8 +37,8 @@ describe('a drawing given as data', () => {
   });
 
   it('refuses anything in path data that is not a command or a number', () => {
-    expect(pathPattern.test('M 0 0 L 10 10 Z')).toBe(true);
-    expect(pathPattern.test('M0 0 url(#x)')).toBe(false);
+    expect(() => checkLesson(withScene([{ kind: 'path', d: 'M0 0 url(#x)' }]))).toThrow(/Invalid payload/);
+    expect(() => checkLesson(withScene([{ kind: 'path', d: '0 0 L10 10' }]))).toThrow(/Invalid payload/);
     expect(() => checkLesson(withScene([{ kind: 'path', d: 'M0 0 L10 10' }]))).not.toThrow();
     expect(() => checkLesson(withScene([{ kind: 'path', d: 'M0 0 <script>' }]))).toThrow(/Invalid payload/);
   });
@@ -85,6 +85,22 @@ describe('arranging shapes on the canvas', () => {
     expect(itemBounds(triangle)).toMatchObject({ width: 20, height: 20 });
     // A drag never collapses a shape into nothing.
     expect(resizeItem(rect, -50, -50)).toMatchObject({ width: 1, height: 1 });
+  });
+
+  it('reads a path by its commands, so one-number and relative commands keep their shape', () => {
+    const corner: SceneItem = { kind: 'path', d: 'M 10 20 H 50 V 60 h -40 z' };
+    expect(itemBounds(corner)).toEqual({ x: 10, y: 20, width: 40, height: 40 });
+    expect(moveItem(corner, 5, 7)).toMatchObject({ d: 'M 15 27 H 55 V 67 h -40 z' });
+    expect(itemBounds(resizeItem(corner, 80, 20))).toEqual({ x: 10, y: 20, width: 80, height: 20 });
+
+    // An arc's radii and flags are not points; only its end point moves.
+    const arc: SceneItem = { kind: 'path', d: 'M0 0 A10 10 0 0 1 20 0' };
+    expect(moveItem(arc, 3, 4)).toMatchObject({ d: 'M 3 4 A 10 10 0 0 1 23 4' });
+    expect(itemBounds(arc)).toEqual({ x: 0, y: 0, width: 20, height: 0 });
+    expect(resizeItem(arc, 40, 1)).toMatchObject({ d: 'M 0 0 A 20 10 0 0 1 40 0' });
+
+    // A path that opens with a relative moveto still has to move.
+    expect(moveItem({ kind: 'path', d: 'm 1 1 l 4 4' }, 2, 2)).toMatchObject({ d: 'm 3 3 l 4 4' });
   });
 
   it('orders shapes back to front and refuses to move past either end', () => {

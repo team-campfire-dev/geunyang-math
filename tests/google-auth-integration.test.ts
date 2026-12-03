@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { existingRows, removeRowsAddedSince, type Existing } from './cleanup';
+import { closeTestDatabase, openTestDatabase, type Existing } from './cleanup';
 import * as database from '@/server/db';
 import { googleCookieName, hashSessionToken, sessionUser } from '@/server/auth';
 import { GoogleLoginService, googleFailure } from '@/server/google-auth';
@@ -15,10 +15,7 @@ describe.skipIf(!testDatabaseUrl)('MySQL Google login identity, one-use state, a
   let db: ReturnType<typeof database.createDatabase>;
   let existing: Existing;
   beforeAll(async () => {
-    const parsed = new URL(testDatabaseUrl!);
-    if (parsed.protocol !== 'mysql:' || !decodeURIComponent(parsed.pathname.slice(1)).endsWith('_test')) throw new Error('OAuth integration requires a MySQL database ending in _test.');
-    db = database.createDatabase(testDatabaseUrl!);
-    existing = await existingRows(db);
+    ({ db, existing } = await openTestDatabase(testDatabaseUrl!));
   });
   beforeEach(() => {
     vi.stubEnv('NODE_ENV', 'production');
@@ -31,8 +28,7 @@ describe.skipIf(!testDatabaseUrl)('MySQL Google login identity, one-use state, a
   afterEach(() => { vi.unstubAllEnvs(); vi.restoreAllMocks(); });
   afterAll(async () => {
     // A shared database keeps whatever a run leaves behind, so this run leaves nothing.
-    if (existing) await removeRowsAddedSince(db, existing);
-    await db?.$disconnect();
+    await closeTestDatabase(db, existing);
   });
 
   function service(subject = `test-${randomUUID()}`, displayName = `oauth ${randomUUID()}`) {

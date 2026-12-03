@@ -5,8 +5,8 @@ import { AppError } from './errors';
 import { authoringRole, openAuthoring } from './authoring';
 import { LearningService } from './learning-service';
 import { cleanQuote, feedbackLimits, feedbackReasons, type FeedbackEntry, type FeedbackInbox, type FeedbackItem, type FeedbackReason, type FeedbackStatus, type LessonFeedbackView } from '@/shared/feedback';
+import { rowId as id } from './http';
 
-const id = z.string().min(1).max(191);
 const actionSchema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('feedback.add'), lessonKey: id.max(100), lessonVersionId: id, sectionId: id,
     blockId: id.nullable(), problemVersionId: id.nullable(), quote: z.string().max(feedbackLimits.quote * 4).nullable(),

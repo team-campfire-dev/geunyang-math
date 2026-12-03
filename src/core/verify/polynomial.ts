@@ -1,7 +1,7 @@
 import { evaluate, type Meter, type Scope } from './evaluate';
 import { mentions, type Node } from './expr';
 import {
-  add, approx, asInteger, compare, div, exact, fail, isReal, isZero, mul, nearRational, neg, ONE, q, sqrt, sub, ZERO,
+  add, approx, asInteger, div, exact, fail, isReal, isZero, mul, nearRational, neg, ONE, q, sqrt, sub, ZERO,
   type Num,
 } from './numbers';
 
@@ -356,4 +356,3 @@ export function solveLinear(rows: LinearForm[], size: number): { kind: 'unique';
   return { kind: 'unique', values };
 }
 
-export const sortReal = (values: Num[]) => [...values].sort(compare);

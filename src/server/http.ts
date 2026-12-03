@@ -1,5 +1,8 @@
-import { ZodError } from 'zod';
+import { z, ZodError } from 'zod';
 import { AppError } from './errors';
+
+/** How a request names a row. Keys are VARCHAR(191), the longest an index takes in utf8mb4. */
+export const rowId = z.string().min(1).max(191);
 
 export function json(body: unknown, status = 200, headers?: HeadersInit) {
   return Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } });

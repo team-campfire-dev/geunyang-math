@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
-import type { AttemptView, ContentBlock, LessonSection } from '@/shared/api';
+import { questionIdsOf, type AttemptView, type ContentBlock, type LessonSection } from '@/shared/api';
 import {
   blockFormOf, sectionRoleLabels, toPublicProblem,
   type DraftIssue, type DraftMeta, type DraftProblem, type DefinitionChoice,
@@ -118,8 +118,7 @@ export function LessonSheet({ meta, section, index, problems, definitions, gloss
   /** Where a question sits in the activity that holds it, which is what it is called on the page. */
   const numberOf = (problemVersionId: string) => {
     for (const block of section.contentBlocks) {
-      const ids = Array.isArray(block.payload.problemVersionIds) ? (block.payload.problemVersionIds as string[]) : [];
-      const at = ids.indexOf(problemVersionId);
+      const at = questionIdsOf(block).indexOf(problemVersionId);
       if (at >= 0) return at + 1;
     }
     return 0;

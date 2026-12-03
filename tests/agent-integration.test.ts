@@ -1,6 +1,6 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { existingRows, removeRowsAddedSince, type Existing } from './cleanup';
+import { closeTestDatabase, openTestDatabase, type Existing } from './cleanup';
 import * as database from '@/server/db';
 import { hashSessionToken } from '@/server/auth';
 import { importContent } from '@/server/content-store';
@@ -20,10 +20,7 @@ describe.skipIf(!url)('lesson editing for an AI holding a code', () => {
   let lessonKey: string;
 
   beforeAll(async () => {
-    const parsed = new URL(url!);
-    if (parsed.protocol !== 'mysql:' || !parsed.pathname.endsWith('_test')) throw new Error('Use an isolated _test database.');
-    db = database.createDatabase(url!);
-    existing = await existingRows(db);
+    ({ db, existing } = await openTestDatabase(url!));
     // A lesson of this suite's own, so what it publishes disturbs nobody else's counting.
     lessonKey = `agent-${randomUUID()}`;
     const base = JSON.parse(JSON.stringify(seedLessons[0]).replaceAll('fraction-meaning', lessonKey)) as LessonRecord;
@@ -40,8 +37,7 @@ describe.skipIf(!url)('lesson editing for an AI holding a code', () => {
   });
   afterEach(() => { vi.unstubAllEnvs(); vi.restoreAllMocks(); });
   afterAll(async () => {
-    if (existing) await removeRowsAddedSince(db, existing);
-    await db?.$disconnect();
+    await closeTestDatabase(db, existing);
   });
 
   async function account(role?: 'admin' | 'author') {

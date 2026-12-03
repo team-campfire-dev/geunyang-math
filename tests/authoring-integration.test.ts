@@ -1,7 +1,7 @@
 import { LearningService } from '@/server/learning-service';
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { existingRows, removeRowsAddedSince, type Existing } from './cleanup';
+import { closeTestDatabase, openTestDatabase, type Existing } from './cleanup';
 import { createDatabase } from '@/server/db';
 import { AuthoringService, authoringRole, authoringRoleDetail, openAuthoring, openAuthoringAccount } from '@/server/authoring';
 import { lessonRecord, importContent, definitionRecords, problemSetRecords } from '@/server/content-store';
@@ -18,10 +18,7 @@ describe.skipIf(!url)('content authoring on MySQL', () => {
   let lessonKey: string;
 
   beforeAll(async () => {
-    const parsed = new URL(url!);
-    if (parsed.protocol !== 'mysql:' || !parsed.pathname.endsWith('_test')) throw new Error('Use an isolated _test database.');
-    db = createDatabase(url!);
-    existing = await existingRows(db);
+    ({ db, existing } = await openTestDatabase(url!));
     service = new AuthoringService(db);
     // A lesson of this suite's own, so drafts here never publish a version of a shared fixture.
     lessonKey = `authoring-${randomUUID()}`;
@@ -31,8 +28,7 @@ describe.skipIf(!url)('content authoring on MySQL', () => {
   });
   afterAll(async () => {
     // A shared database keeps whatever a run leaves behind, so this run leaves nothing.
-    if (existing) await removeRowsAddedSince(db, existing);
-    await db?.$disconnect();
+    await closeTestDatabase(db, existing);
   });
 
   const account = async (role?: 'admin' | 'author') => {

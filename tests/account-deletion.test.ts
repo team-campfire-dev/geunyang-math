@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { existingRows, removeRowsAddedSince, type Existing } from './cleanup';
+import { closeTestDatabase, openTestDatabase, type Existing } from './cleanup';
 import { getActivityProblemIds, type StoredProblem } from '@/core/content';
 import { lessonBundle, seedLessons, writtenAnswer } from './fixtures/content';
 import { createDatabase } from '@/server/db';
@@ -21,19 +21,13 @@ describe.skipIf(!testDatabaseUrl)('MySQL account deletion', () => {
   let service: LearningService;
 
   beforeAll(async () => {
-    const parsed = new URL(testDatabaseUrl!);
-    if (parsed.protocol !== 'mysql:' || !decodeURIComponent(parsed.pathname.slice(1)).endsWith('_test')) {
-      throw new Error('TEST_DATABASE_URL must use MySQL and a database name ending in _test.');
-    }
-    db = createDatabase(testDatabaseUrl!);
-    existing = await existingRows(db);
+    ({ db, existing } = await openTestDatabase(testDatabaseUrl!));
     service = new LearningService(db);
     for (const seed of seedLessons) await importContent(db, lessonBundle([seed]));
   }, 30_000);
 
   afterAll(async () => {
-    if (existing) await removeRowsAddedSince(db, existing);
-    await db?.$disconnect();
+    await closeTestDatabase(db, existing);
   });
 
   async function newLearner() {

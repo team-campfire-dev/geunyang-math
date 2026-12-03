@@ -6,13 +6,13 @@ import { feedbackApi } from './api-client';
 import { quoteOf, rangeOf } from './feedback-quote';
 import { Icon, type IconName } from './icons';
 import { RichText } from './content-blocks';
+import { errorMessage } from '@/features/api-client';
 
 /** Where in a step somebody is pointing: a block, a question in it, and the words they dragged over. */
 export type FeedbackTarget = { blockId: string; problemVersionId: string | null; quote: string | null };
 type Place = { lessonKey: string; lessonVersionId: string; sectionId: string };
 
 const reasonIcons: Record<FeedbackReason, IconName> = { confusing: 'question', hard: 'steep', wrong: 'alert', broken: 'screen', good: 'smile' };
-const messageOf = (reason: unknown) => (reason instanceof Error ? reason.message : '의견을 보내지 못했어요. 다시 시도해 주세요.');
 const sameSpot = (a: Pick<FeedbackTarget, 'blockId' | 'problemVersionId'>, b: Pick<FeedbackTarget, 'blockId' | 'problemVersionId'>) =>
   a.blockId === b.blockId && (a.problemVersionId ?? null) === (b.problemVersionId ?? null);
 
@@ -215,7 +215,7 @@ function FeedbackThread({ style }: { style: CSSProperties }) {
     if (busy) return;
     setBusy(true); setError('');
     try { await act(action); then?.(); }
-    catch (reason) { setError(messageOf(reason)); }
+    catch (reason) { setError(errorMessage(reason)); }
     finally { setBusy(false); }
   };
   /** A quick answer goes at once, and takes along whatever was written beside it. */

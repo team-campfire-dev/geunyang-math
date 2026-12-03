@@ -1,7 +1,7 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { existingRows, removeRowsAddedSince, type Existing } from './cleanup';
+import { closeTestDatabase, openTestDatabase, type Existing } from './cleanup';
 import * as database from '@/server/db';
 import { hashSessionToken } from '@/server/auth';
 import { lessonBundle, seedLessons } from './fixtures/content';
@@ -16,10 +16,7 @@ describe.skipIf(!testDatabaseUrl)('learning HTTP account binding', () => {
   let db: ReturnType<typeof database.createDatabase>;
   let existing: Existing;
   beforeAll(async () => {
-    const parsed = new URL(testDatabaseUrl!);
-    if (parsed.protocol !== 'mysql:' || !decodeURIComponent(parsed.pathname.slice(1)).endsWith('_test')) throw new Error('Learning route integration requires a MySQL database ending in _test.');
-    db = database.createDatabase(testDatabaseUrl!);
-    existing = await existingRows(db);
+    ({ db, existing } = await openTestDatabase(testDatabaseUrl!));
     // The seeded lessons are installed by db:seed; publishing them again is a no-op that proves they read back whole.
     await importContent(db, lessonBundle([...seedLessons]));
     expect(await lessonRecord(db, seedLessons[0].public.versionId)).toEqual(seedLessons[0]);
@@ -35,8 +32,7 @@ describe.skipIf(!testDatabaseUrl)('learning HTTP account binding', () => {
   afterEach(() => { vi.unstubAllEnvs(); vi.restoreAllMocks(); });
   afterAll(async () => {
     // A shared database keeps whatever a run leaves behind, so this run leaves nothing.
-    if (existing) await removeRowsAddedSince(db, existing);
-    await db?.$disconnect();
+    await closeTestDatabase(db, existing);
   });
 
   async function learner() {

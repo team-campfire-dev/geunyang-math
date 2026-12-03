@@ -93,12 +93,6 @@ export function RichText({ text, definitions = [], glossary = noGlossary, asCapt
   </Wrapper>;
 }
 
-/**
- * Draws a scene. Every value is placed in an attribute of an element created here — no authored
- * markup ever reaches the document — so an arbitrary drawing stays as safe as a fixed one. The
- * figure carries the accessible name and the shapes themselves are hidden from a reader.
- */
-
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!);
 
@@ -117,6 +111,11 @@ function labelHtml(text: string): string {
   }).join('');
 }
 
+/**
+ * Draws a scene. Every value is placed in an attribute of an element created here, and no authored
+ * markup ever reaches the document, so an arbitrary drawing stays as safe as a fixed one. The
+ * figure carries the accessible name and the shapes themselves are hidden from a reader.
+ */
 export function SceneFigure({ width, height, items, alt, caption, frames, frameMs = frameLimits.defaultMs, loop = false, autoplay = false }:
 { width: number; height: number; items: SceneItem[]; alt: string; caption?: string; frames?: SceneFrame[]; frameMs?: number; loop?: boolean; autoplay?: boolean }) {
   const [index, setIndex] = useState(0);
@@ -389,7 +388,12 @@ export function FractionStrip({ parts, filled, label, accessibleLabel }: { parts
 }
 
 type BlockContext = { problems: PublicProblem[]; renderProblem: (problem: PublicProblem) => ReactNode; glossary: GlossaryContext };
-type Renderer = { validate: (payload: Record<string, unknown>, context: BlockContext) => boolean; render: (block: ContentBlock, context: BlockContext) => ReactNode };
+/**
+ * How one kind of block is drawn. `read` checks a payload and hands back what `render` draws, or
+ * null when the renderer cannot draw it, so the check and the drawing agree on one typed value.
+ */
+type Renderer<T> = { read: (payload: Record<string, unknown>, context: BlockContext) => T | null; render: (value: T, context: BlockContext) => ReactNode };
+const renderer = <T,>(entry: Renderer<T>) => entry as Renderer<unknown>;
 const validFraction = (payload: Record<string, unknown>) => Number.isInteger(payload.parts) && Number(payload.parts) >= 1 && Number(payload.parts) <= 100 && Number.isInteger(payload.filled) && Number(payload.filled) >= 0 && Number(payload.filled) <= Number(payload.parts);
 // The shape of a scene, checked the way the other blocks are: enough to know the renderer can draw
 // it. The publishing schema is the authority on what a scene may contain.
@@ -521,83 +525,99 @@ export function ChartBuildFigure({ chart }: { chart: ChartBuild }) {
 }
 
 const validLinks = (payload: Record<string, unknown>) => Array.isArray(payload.definitions) && payload.definitions.every((definition) => !!definition && typeof definition === 'object' && typeof (definition as DefinitionLink).conceptKey === 'string' && typeof (definition as DefinitionLink).surface === 'string');
-const registry: Record<string, Renderer> = {
-  'core.rich_text@1': {
-    validate: (payload) => typeof payload.text === 'string',
-    render: (block) => <RichText text={block.payload.text as string} />,
-  },
-  'core.rich_text@3': {
-    validate: (payload) => typeof payload.text === 'string' && validLinks(payload),
-    render: (block, context) => <RichText text={block.payload.text as string} definitions={block.payload.definitions as DefinitionLink[]} glossary={context.glossary} />,
-  },
-  'math.fraction_strip@1': {
-    validate: (payload) => validFraction(payload) && (!String(payload.label ?? '').includes('$') || typeof payload.labelAlt === 'string'),
-    render: (block) => <FractionStrip parts={Number(block.payload.parts)} filled={Number(block.payload.filled)}
-      label={typeof block.payload.label === 'string' ? block.payload.label : undefined}
-      accessibleLabel={typeof block.payload.labelAlt === 'string' ? block.payload.labelAlt : undefined} />,
-  },
-  'core.figure@1': {
-    validate: (payload) => typeof payload.alt === 'string' && !!payload.primitive && typeof payload.primitive === 'object' && (payload.primitive as Record<string, unknown>).kind === 'fraction_strip' && validFraction(payload.primitive as Record<string, unknown>),
-    render: (block) => {
-      const primitive = block.payload.primitive as Record<string, unknown>;
-      const caption = typeof block.payload.caption === 'string' ? block.payload.caption : typeof primitive.label === 'string' ? primitive.label : undefined;
-      // role="img" hides descendants, so alt alone names the figure and the caption may carry math.
-      return <div role="img" aria-label={block.payload.alt as string}><FractionStrip parts={Number(primitive.parts)} filled={Number(primitive.filled)} label={caption} accessibleLabel={block.payload.alt as string} /></div>;
+type Fraction = { parts: number; filled: number; label?: string; labelAlt?: string };
+const fractionOf = (payload: Record<string, unknown>): Fraction | null => (validFraction(payload) ? {
+  parts: Number(payload.parts), filled: Number(payload.filled),
+  label: typeof payload.label === 'string' ? payload.label : undefined,
+  labelAlt: typeof payload.labelAlt === 'string' ? payload.labelAlt : undefined,
+} : null);
+type SceneBlock = { width: number; height: number; items: SceneItem[]; alt: string; caption?: string; frames?: SceneFrame[];
+  frameMs?: number; loop: boolean; autoplay: boolean; zones?: SceneZone[]; task?: SceneTask };
+const sceneOf = (payload: Record<string, unknown>): SceneBlock | null => (validScene(payload) ? {
+  width: Number(payload.width), height: Number(payload.height), items: payload.items as SceneItem[], alt: payload.alt as string,
+  caption: typeof payload.caption === 'string' ? payload.caption : undefined,
+  frames: Array.isArray(payload.frames) ? payload.frames as SceneFrame[] : undefined,
+  frameMs: typeof payload.frameMs === 'number' ? payload.frameMs : undefined,
+  loop: payload.loop === true, autoplay: payload.autoplay === true,
+  zones: Array.isArray(payload.zones) ? payload.zones as SceneZone[] : undefined, task: payload.task as SceneTask | undefined,
+} : null);
+// A table whose rows do not line up with its columns is drawn as nothing rather than as a table
+// with holes in it: a hole in a table of numbers reads as a value, and there is no value there.
+const tableOf = (payload: Record<string, unknown>): Table | null => {
+  const { columns, rows } = payload;
+  const lined = typeof payload.caption === 'string' && !!payload.caption
+    && Array.isArray(columns) && columns.length > 0
+    && columns.every((column) => !!column && typeof column === 'object' && typeof (column as TableColumn).label === 'string')
+    && Array.isArray(rows) && rows.length > 0
+    && rows.every((row) => !!row && typeof row === 'object' && Array.isArray((row as TableRow).cells)
+      && (row as TableRow).cells.length === columns.length
+      && (row as TableRow).cells.every((cell) => typeof cell === 'string'));
+  return lined ? readTable(payload) : null;
+};
+// A chart whose values do not land on ticks is drawn as nothing rather than as a task the learner
+// can work at forever: the bars move a tick at a time, so a value between two of them is one no
+// amount of trying reaches.
+const chartOf = (payload: Record<string, unknown>): ChartBuild | null => {
+  const { axisMax, axisStep, bars } = payload;
+  if (typeof payload.caption !== 'string' || !payload.caption || typeof payload.prompt !== 'string' || !payload.prompt) return null;
+  if (typeof axisMax !== 'number' || typeof axisStep !== 'number' || axisMax <= 0 || axisStep <= 0 || axisMax % axisStep !== 0) return null;
+  if (!Array.isArray(bars) || bars.length < 2) return null;
+  const onTicks = bars.every((bar: Partial<ChartBuild['bars'][number]> | null) => !!bar && typeof bar === 'object'
+    && typeof bar.label === 'string' && !!bar.label && typeof bar.value === 'number'
+    && bar.value >= 0 && bar.value <= axisMax && bar.value % axisStep === 0);
+  return onTicks ? payload as ChartBuild : null;
+};
+const textOf = (payload: Record<string, unknown>) => (typeof payload.text === 'string' ? payload.text : null);
+
+const registry: Record<string, Renderer<unknown>> = {
+  'core.rich_text@1': renderer({ read: textOf, render: (text) => <RichText text={text} /> }),
+  'core.rich_text@3': renderer({
+    read: (payload) => {
+      const text = textOf(payload);
+      return text !== null && validLinks(payload) ? { text, definitions: payload.definitions as DefinitionLink[] } : null;
     },
-  },
-  'core.scene@1': {
-    validate: validScene,
-    render: (block) => Array.isArray(block.payload.zones) && block.payload.zones.length
-      ? <SceneTaskFigure width={Number(block.payload.width)} height={Number(block.payload.height)}
-          items={block.payload.items as SceneItem[]} zones={block.payload.zones as SceneZone[]}
-          task={block.payload.task as SceneTask} alt={block.payload.alt as string}
-          caption={typeof block.payload.caption === 'string' ? block.payload.caption : undefined} />
-      : <SceneFigure width={Number(block.payload.width)} height={Number(block.payload.height)}
-      items={block.payload.items as SceneItem[]} alt={block.payload.alt as string}
-      caption={typeof block.payload.caption === 'string' ? block.payload.caption : undefined}
-      frames={Array.isArray(block.payload.frames) ? block.payload.frames as SceneFrame[] : undefined}
-      frameMs={typeof block.payload.frameMs === 'number' ? block.payload.frameMs : undefined}
-      loop={block.payload.loop === true} autoplay={block.payload.autoplay === true} />,
-  },
-  'core.table@1': {
-    // A table whose rows do not line up with its columns is drawn as nothing rather than as a table
-    // with holes in it: a hole in a table of numbers reads as a value, and there is no value there.
-    validate: (payload) => typeof payload.caption === 'string' && !!payload.caption
-      && Array.isArray(payload.columns) && payload.columns.length > 0
-      && payload.columns.every((column) => !!column && typeof column === 'object' && typeof (column as TableColumn).label === 'string')
-      && Array.isArray(payload.rows) && payload.rows.length > 0
-      && payload.rows.every((row) => !!row && typeof row === 'object' && Array.isArray((row as TableRow).cells)
-        && (row as TableRow).cells.length === (payload.columns as unknown[]).length
-        && (row as TableRow).cells.every((cell) => typeof cell === 'string')),
-    render: (block) => <TableFigure {...readTable(block.payload)} />,
-  },
-  'core.chart_build@1': {
-    // A chart whose values do not land on ticks is drawn as nothing rather than as a task the
-    // learner can work at forever: the bars move a tick at a time, so a value between two of them
-    // is one no amount of trying reaches.
-    validate: (payload) => typeof payload.caption === 'string' && !!payload.caption
-      && typeof payload.prompt === 'string' && !!payload.prompt
-      && typeof payload.axisMax === 'number' && payload.axisMax > 0
-      && typeof payload.axisStep === 'number' && payload.axisStep > 0
-      && payload.axisMax % payload.axisStep === 0
-      && Array.isArray(payload.bars) && payload.bars.length > 1
-      && payload.bars.every((bar) => !!bar && typeof bar === 'object'
-        && typeof (bar as ChartBuild['bars'][number]).label === 'string' && !!(bar as ChartBuild['bars'][number]).label
-        && typeof (bar as ChartBuild['bars'][number]).value === 'number'
-        && (bar as ChartBuild['bars'][number]).value >= 0
-        && (bar as ChartBuild['bars'][number]).value <= (payload.axisMax as number)
-        && (bar as ChartBuild['bars'][number]).value % (payload.axisStep as number) === 0),
-    render: (block) => <ChartBuildFigure chart={block.payload as unknown as ChartBuild} />,
-  },
-  'core.problem_set@2': {
-    validate: (payload, context) => Array.isArray(payload.problemVersionIds) && payload.problemVersionIds.length > 0 && payload.problemVersionIds.every((id) => typeof id === 'string' && context.problems.some((problem) => problem.problemVersionId === id)),
-    render: (block, context) => <div className="problem-set">{(block.payload.problemVersionIds as string[]).map((id) => <div key={id}>{context.renderProblem(context.problems.find((problem) => problem.problemVersionId === id)!)}</div>)}</div>,
-  },
+    render: ({ text, definitions }, context) => <RichText text={text} definitions={definitions} glossary={context.glossary} />,
+  }),
+  'math.fraction_strip@1': renderer({
+    read: (payload) => { const fraction = fractionOf(payload); return fraction && (!fraction.label?.includes('$') || fraction.labelAlt !== undefined) ? fraction : null; },
+    render: ({ parts, filled, label, labelAlt }) => <FractionStrip parts={parts} filled={filled} label={label} accessibleLabel={labelAlt} />,
+  }),
+  'core.figure@1': renderer({
+    read: (payload) => {
+      const primitive = payload.primitive && typeof payload.primitive === 'object' ? payload.primitive as Record<string, unknown> : null;
+      const fraction = primitive?.kind === 'fraction_strip' ? fractionOf(primitive) : null;
+      if (typeof payload.alt !== 'string' || !fraction) return null;
+      return { alt: payload.alt, fraction, caption: typeof payload.caption === 'string' ? payload.caption : fraction.label };
+    },
+    // role="img" hides descendants, so alt alone names the figure and the caption may carry math.
+    render: ({ alt, fraction, caption }) => <div role="img" aria-label={alt}>
+      <FractionStrip parts={fraction.parts} filled={fraction.filled} label={caption} accessibleLabel={alt} /></div>,
+  }),
+  'core.scene@1': renderer({
+    read: sceneOf,
+    render: (scene) => scene.zones?.length
+      ? <SceneTaskFigure width={scene.width} height={scene.height} items={scene.items} zones={scene.zones}
+          task={scene.task!} alt={scene.alt} caption={scene.caption} />
+      : <SceneFigure width={scene.width} height={scene.height} items={scene.items} alt={scene.alt} caption={scene.caption}
+          frames={scene.frames} frameMs={scene.frameMs} loop={scene.loop} autoplay={scene.autoplay} />,
+  }),
+  'core.table@1': renderer({ read: tableOf, render: (table) => <TableFigure {...table} /> }),
+  'core.chart_build@1': renderer({ read: chartOf, render: (chart) => <ChartBuildFigure chart={chart} /> }),
+  'core.problem_set@2': renderer({
+    read: (payload, context) => {
+      const ids = payload.problemVersionIds;
+      if (!Array.isArray(ids) || !ids.length) return null;
+      const problems = ids.map((id) => context.problems.find((problem) => problem.problemVersionId === id));
+      return problems.every((problem) => problem !== undefined) ? problems : null;
+    },
+    render: (problems, context) => <div className="problem-set">{problems.map((problem) =>
+      <div key={problem.problemVersionId}>{context.renderProblem(problem)}</div>)}</div>,
+  }),
 };
 
 export function unsupportedRequiredBlocks(blocks: ContentBlock[], problems: PublicProblem[] = []): boolean {
   const context: BlockContext = { problems, renderProblem: () => null, glossary: noGlossary };
-  return blocks.some((block) => block.required && !registry[`${block.kind}@${block.typeVersion}`]?.validate(block.payload, context));
+  return blocks.some((block) => block.required && (registry[`${block.kind}@${block.typeVersion}`]?.read(block.payload, context) ?? null) === null);
 }
 
 export function ContentBlocks({ blocks, problems = [], renderProblem = () => null, glossary = noGlossary, wrap }: {
@@ -611,12 +631,13 @@ export function ContentBlocks({ blocks, problems = [], renderProblem = () => nul
 }) {
   const context: BlockContext = { problems, renderProblem, glossary };
   return <div className="content-blocks">{blocks.map((block, index) => {
-    const renderer = registry[`${block.kind}@${block.typeVersion}`];
-    const supported = !!renderer?.validate(block.payload, context);
+    const entry = registry[`${block.kind}@${block.typeVersion}`];
+    const value = entry?.read(block.payload, context) ?? null;
+    const supported = value !== null;
     const className = supported
       ? `content-block block-${block.kind.replaceAll('.', '-')}`
       : block.required ? 'unsupported-block' : 'optional-block';
-    const drawn = supported ? renderer.render(block, context) : <>
+    const drawn = supported ? entry.render(value, context) : <>
       <strong>{block.required ? '이 학습 내용은 현재 버전에서 열 수 없어요.' : '추가 콘텐츠'}</strong>
       <p>{block.fallback ?? '지원하지 않는 콘텐츠 형식이에요.'}</p>
       {block.required && <p>필수 내용이므로 이 단계를 완료할 수 없어요. 최신 버전에서 다시 열어 주세요.</p>}

@@ -2,8 +2,9 @@
 // offer a form for every published block kind without importing the server's validation schemas,
 // and so the server can prune the same optional fields before it validates what the editor sent.
 import type { AnswerSpec, ExpectedMisreading } from './answer';
-import type { LessonSection, ContentBlock, GradeResult, GlossaryEntry, ProblemSetRef, PublicProblem } from './api';
+import { questionIdsOf, type LessonSection, type ContentBlock, type GradeResult, type GlossaryEntry, type ProblemSetRef, type PublicProblem } from './api';
 import type { GenerationRequest, GenerationResult } from './generation';
+import { withoutMath } from './rich-text';
 
 /** A role on an account, not a property of one operator: a teacher system grants the same roles. */
 export type AuthoringRole = 'admin' | 'author';
@@ -69,7 +70,6 @@ export type DraftEdit = { meta: DraftMeta; sections: LessonSection[]; problems: 
    */
   reviewProblemIds?: string[];
 };
-/** `definitions` are the definitions this lesson may link: the shared dictionary and its own. */
 /**
  * Something that stops a draft from publishing, and where in the draft it is. The rules speak in
  * English because they are the same rules the import command enforces, but where they apply is the
@@ -87,7 +87,8 @@ export type DraftIssue = {
 };
 /**
  * `review` describes the saved pool. `edit.reviewProblemIds` writes the lesson's own pool; `edit.reviewBlockId` points
- * the review at an activity instead, or clears it.
+ * the review at an activity instead, or clears it. `definitions` are the definitions this lesson may
+ * link: the shared dictionary and its own.
  */
 export type DraftDetail = DraftSummary & {
   edit: DraftEdit; definitions: DefinitionChoice[]; glossary: GlossaryEntry[]; issues: DraftIssue[]; review: ProblemSetRef | null;
@@ -100,8 +101,8 @@ export type DraftDetail = DraftSummary & {
  * breaking a step wherever something was added, removed, moved or renamed.
  */
 export function editShape(edit: DraftEdit): string {
-  const named = (blocks: ContentBlock[]) => blocks.map((block) => (block.kind === 'core.problem_set' && Array.isArray(block.payload.problemVersionIds)
-    ? `${block.blockId}(${(block.payload.problemVersionIds as string[]).join(',')})`
+  const named = (blocks: ContentBlock[]) => blocks.map((block) => (block.kind === 'core.problem_set'
+    ? `${block.blockId}(${questionIdsOf(block).join(',')})`
     : block.blockId)).join(',');
   const sections = edit.sections.map((section) => `${section.sectionId}:${section.role}>${named(section.contentBlocks)}`).join('|');
   const problems = edit.problems.map((problem) =>
@@ -301,7 +302,7 @@ export const versionLabel = (versionId: string) => {
 export function problemGist(problem: DraftProblem, limit = 42): string {
   const first = problem.promptContent.find((block) => typeof block.payload.text === 'string');
   const text = typeof first?.payload.text === 'string'
-    ? first.payload.text.replace(/\$[^$]*\$/g, '[식]').replace(/\s+/g, ' ').trim()
+    ? withoutMath(first.payload.text, '[식]').replace(/\s+/g, ' ').trim()
     : '';
   return text.length > limit ? `${text.slice(0, limit)}…` : text;
 }
@@ -342,11 +343,6 @@ export function nextSectionId(lessonKey: string, role: string, versionId: string
   }
 }
 
-/**
- * Questions are named after the activity they belong to, the way the published records are. A
- * question keeps its name as it moves between versions, so a name already in use is in use whatever
- * version it ends in: a new question takes the next name rather than the same one in a new version.
- */
 /** A definition starts as one paragraph, which is what most of them stay. */
 export function newDefinition(scopeKind: EditableConceptScope, scopeKey: string): DefinitionEdit {
   return { conceptKey: '', scopeKind, scopeKey, label: '', summary: '',
@@ -354,6 +350,11 @@ export function newDefinition(scopeKind: EditableConceptScope, scopeKey: string)
       payload: { text: '여기에 뜻을 풀어 씁니다.', definitions: [] } }] };
 }
 
+/**
+ * Questions are named after the activity they belong to, the way the published records are. A
+ * question keeps its name as it moves between versions, so a name already in use is in use whatever
+ * version it ends in: a new question takes the next name rather than the same one in a new version.
+ */
 export function nextProblemVersionId(lessonKey: string, role: string, versionId: string, taken: string[]): string {
   const suffix = suffixOf(versionId);
   const names = new Set(taken.map((id) => (versionSuffix.test(id) ? id.slice(0, id.lastIndexOf(':')) : id)));
@@ -397,18 +398,14 @@ export function renameProblemReferences(sections: LessonSection[], renames: Map<
   if (!renames.size) return sections;
   return sections.map((section) => ({
     ...section,
-    contentBlocks: section.contentBlocks.map((block) => (block.kind === 'core.problem_set' && Array.isArray(block.payload.problemVersionIds)
-      ? { ...block, payload: { ...block.payload,
-          problemVersionIds: (block.payload.problemVersionIds as string[]).map((id) => renames.get(id) ?? id) } }
+    contentBlocks: section.contentBlocks.map((block) => (block.kind === 'core.problem_set'
+      ? { ...block, payload: { ...block.payload, problemVersionIds: questionIdsOf(block).map((id) => renames.get(id) ?? id) } }
       : block)),
   }));
 }
 
 /** Every question the activities in these blocks name, in the order they name them. */
-export const problemIdsIn = (blocks: ContentBlock[]): string[] =>
-  blocks.flatMap((block) => (block.kind === 'core.problem_set' && Array.isArray(block.payload.problemVersionIds)
-    ? (block.payload.problemVersionIds as string[])
-    : []));
+export const problemIdsIn = (blocks: ContentBlock[]): string[] => blocks.flatMap(questionIdsOf);
 
 /**
  * The questions nothing in the lesson holds any more. A question belongs to exactly one activity, so
@@ -448,7 +445,7 @@ export const newProblemSetId = () => `ps-${Date.now().toString(36)}${Math.random
 export function splitProblemSet(block: ContentBlock, problems: DraftProblem[], lessonKey: string, role: string, versionId: string): {
   block: ContentBlock; problems: DraftProblem[];
 } {
-  const ids = Array.isArray(block.payload.problemVersionIds) ? (block.payload.problemVersionIds as string[]) : [];
+  const ids = questionIdsOf(block);
   const problemSetId = newProblemSetId();
   const taken = problems.map((problem) => problem.problemVersionId);
   const copies = new Map<string, DraftProblem>();
@@ -470,8 +467,7 @@ export function splitProblemSet(block: ContentBlock, problems: DraftProblem[], l
 
 /** The questions one activity holds, in the order that activity names them. */
 export function problemsOfBlock(block: ContentBlock, problems: DraftProblem[]): DraftProblem[] {
-  const ids = Array.isArray(block.payload.problemVersionIds) ? (block.payload.problemVersionIds as string[]) : [];
-  return ids.map((id) => problems.find((problem) => problem.problemVersionId === id)).filter((problem) => problem !== undefined);
+  return questionIdsOf(block).map((id) => problems.find((problem) => problem.problemVersionId === id)).filter((problem) => problem !== undefined);
 }
 
 /** A question a learner has to answer, so a new one starts with a prompt and a numeric answer that the author replaces. */

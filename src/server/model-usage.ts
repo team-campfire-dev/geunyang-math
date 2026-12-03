@@ -32,7 +32,3 @@ export function costMicros(call: Omit<ModelCall, 'step'>): number {
   // Per million tokens and in millionths of a dollar: the two millions cancel.
   return Math.ceil(call.input * price.input + call.output * price.output + call.cacheRead * price.cacheRead + call.cacheWrite * price.cacheWrite);
 }
-export const priced = (model: string) => model in prices;
-
-/** Dollars from millionths, for people. */
-export const dollars = (micros: number) => micros / 1_000_000;
