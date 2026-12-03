@@ -103,10 +103,10 @@ describe('settling what the planner asked for', () => {
     expect(text).toContain('#1 [분수의 덧셈] 수업 「수업」');
     // What the learner has not learned is said before anything is diagnosed.
     expect(text).toContain('학년 범위(중2): 제곱근 기호(√)와 무리수는 중3에서 배운다.');
-    expect(text).toContain('첫 답: 5/13 — 틀림, 힌트 없이');
+    expect(text).toContain('첫 답: 5/13, 틀림, 힌트 없이');
     expect(text).toContain('앱이 답에서 읽은 단서: 분모끼리 더하기 [add-denominators]');
     expect(text).toContain('분모끼리 더하기 [add-denominators]: 2문제, 아직 되풀이됨');
-    expect(text).toContain('「분자끼리만 더하기」 (10. 14., 확신 낮음): 확인 문제 3개 중 2개를 풂 — 예측한 오답 0번, 맞힘 2번, 다른 오답 0번');
+    expect(text).toContain('「분자끼리만 더하기」 (10. 14., 확신 낮음): 확인 문제 3개 중 2개를 풂. 예측한 오답 0번, 맞힘 2번, 다른 오답 0번');
   });
 });
 

@@ -192,7 +192,7 @@ function after(from: string, to: string): string {
 /** One answer as words: what was written, whether it was right, and whether a hint came first. */
 function answerLine(attempt: ConfusionAttempt, problem: StoredProblem | undefined): string {
   const wrote = problem ? said(problem, attempt.answer) : attempt.answer;
-  return `${wrote} — ${attempt.status === 'correct' ? '맞음' : '틀림'}, ${attempt.hintUsed ? '힌트를 보고' : '힌트 없이'}`;
+  return `${wrote}, ${attempt.status === 'correct' ? '맞음' : '틀림'}, ${attempt.hintUsed ? '힌트를 보고' : '힌트 없이'}`;
 }
 
 /** One question the learner met, set out as what happened. Nothing here says why. */
@@ -219,7 +219,7 @@ function itemText(item: ProfileItem, labels: Map<string, string>): string[] {
 /** What the questions written for an earlier guess found, in words. */
 function checkText(check: HypothesisCheck): string {
   if (!check.answered) return `확인 문제 ${check.asked}개를 아직 풀지 않음`;
-  return `확인 문제 ${check.asked}개 중 ${check.answered}개를 풂 — 예측한 오답 ${check.predicted}번, 맞힘 ${check.correct}번, 다른 오답 ${check.other}번`;
+  return `확인 문제 ${check.asked}개 중 ${check.answered}개를 풂. 예측한 오답 ${check.predicted}번, 맞힘 ${check.correct}번, 다른 오답 ${check.other}번`;
 }
 
 /** The profile as the planner reads it. Keys are shown in brackets because the plan must name them. */
@@ -353,7 +353,7 @@ export async function writeForPlan(writer: ProblemModel, plan: PracticePlan, pro
     const aims = guess ? [guess.misconception, guess.key].filter(Boolean) : [];
     const result = await generateProblems(model, {
       conceptKeys: [target.conceptKey], misconceptions: guess?.misconception ? [guess.misconception] : [], count: target.count, form: 'mixed',
-      ...(guess ? { hypotheses: [{ key: guess.key, mistake: guess.how ? `${guess.name} — ${guess.how}` : guess.name }] } : {}),
+      ...(guess ? { hypotheses: [{ key: guess.key, mistake: guess.how ? `${guess.name}: ${guess.how}` : guess.name }] } : {}),
       note: `${focusWords[target.focus]} 이 문제를 내는 이유: ${target.reason}`, existing, mistakes,
     }, { courseTitle: course?.title ?? null, stage: course?.stage ?? null,
       lessonTitle: lesson?.title ?? concept.label, concepts: [{ key: concept.key, label: concept.label }] }).catch((reason: unknown) => {

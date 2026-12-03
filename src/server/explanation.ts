@@ -35,14 +35,14 @@ export const solutionSystem = `${writingGuide}
 
 ## 이번 일: 이미 발행된 문제의 해설 쓰기
 
-지문·보기·정답·힌트는 이미 정해져 있고 바꿀 수 없다. 해설만 쓴다. 해설은 학습자가 답을 낸 뒤에 읽는다 — 맞혔든 틀렸든.
+지문·보기·정답·힌트는 이미 정해져 있고 바꿀 수 없다. 해설만 쓴다. 해설은 학습자가 답을 낸 뒤에 읽는다. 맞혔든 틀렸든 읽는다.
 
 - 해설을 따라 읽으면 정답에 도달해야 한다. **마지막 문장에서 정답을 분명히 말한다.**
 - 예상 오답이 주어지면, 그 값이 **어떤 잘못된 계산에서 나오는지** 계산으로 보여 주고 무엇이 틀렸는지 말한다. 이름표를 그대로 옮겨 적지 말고 학습자가 한 계산으로 말한다.
 - 수업이 쓰는 말과 같은 말을 쓴다(아래 「수업의 정리」). 수업에 없는 새 공식이나 요령을 들이지 않는다.
 - 보기는 번호나 기호로 가리키지 않는다. 화면이 보기 순서를 섞는다. 보기는 내용으로 가리킨다.
 - 「~예요」「~해요」로 쓴다. 「~습니다」를 섞지 않는다.
-- 수식은 $...$로 감싼다. 수식 안에 한글을 넣지 않는다 — 단위와 조사는 수식 밖에 둔다.
+- 수식은 $...$로 감싼다. 수식 안에 한글을 넣지 않는다. 단위와 조사는 수식 밖에 둔다.
 - 그림이 없는 문제다. 지문에 없는 그림·점·이름을 지어내지 않는다.
 - 한 문단, 3~5문장. 같은 답을 다른 방법으로 다시 풀지 않는다.`;
 
@@ -78,7 +78,7 @@ export function solutionRequest(problem: ProblemForExplanation): string {
     lines.push('예상 오답:');
     for (const item of problem.misreadings) {
       const record = item.misconception ? misconceptionOf(item.misconception) : undefined;
-      lines.push(`- ${item.answer}${record ? ` — ${record.label}` : ''}`);
+      lines.push(`- ${item.answer}${record ? ` (${record.label})` : ''}`);
     }
   }
   if (problem.lesson?.summary) lines.push('', `수업의 정리: ${problem.lesson.summary}`);

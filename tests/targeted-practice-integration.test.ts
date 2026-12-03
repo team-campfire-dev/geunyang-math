@@ -162,9 +162,9 @@ describe.skipIf(!url)('targeted practice lifecycle on MySQL', () => {
       expect(read[0]).toContain(`[${concept}]`);
       // What the learner did, question by question, numbered for a guess to point at — and no why.
       expect(read[0]).toContain('#1 [');
-      expect(read[0]).toContain('첫 답: 99999 — 틀림, 힌트 없이');
+      expect(read[0]).toContain('첫 답: 99999, 틀림, 힌트 없이');
       // The writer was told the guess and the name to give its wrong answer.
-      expect(wrote[0]).toContain('hypothesis:1: 농도의 기준을 소금의 양으로 잡기 — 소금물 전체가 아니라 소금의 양으로 나눈다.');
+      expect(wrote[0]).toContain('hypothesis:1: 농도의 기준을 소금의 양으로 잡기: 소금물 전체가 아니라 소금의 양으로 나눈다.');
       const state = await ai.state(who.userId);
       expect(state.aiPractice).toMatchObject({ remaining: 2, runs: [] });
       const made = state.assignments.find(item => item.ai?.scope === 'all')!;

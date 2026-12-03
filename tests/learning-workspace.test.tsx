@@ -1277,7 +1277,7 @@ describe('what saving the profile says about the placement', () => {
     const before = learningState({ diagnostic: run() });
     await openProfile(before);
     await save(learningState({ diagnostic: run({ scope: 26, currentProblem: { problemVersionId: 'q9' } as never }) }));
-    expect(screen.getByText(/시작점 확인이 새 과정에 맞춰 이어져요 — 이미 답한 문항은 다시 묻지 않아요/)).toBeDefined();
+    expect(screen.getByText(/시작점 확인이 새 과정에 맞춰 이어져요. 이미 답한 문항은 다시 묻지 않아요/)).toBeDefined();
   });
 
   it('says a finished placement has a few more to put, rather than reopening it silently', async () => {

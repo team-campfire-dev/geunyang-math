@@ -862,8 +862,8 @@ export function LearningWorkspace() {
     if (!before || !after || before.scope === after.scope) return null;
     if (!after.currentProblem) return '배우려는 과정을 반영했어요. 시작점 확인은 이미 확인한 것으로 충분해서 더 묻지 않아요.';
     return before.status === 'completed'
-      ? '배우려는 과정을 반영했어요. 새 과정에 필요해진 것만 시작점 확인에서 몇 가지 더 물어볼게요 — 지금까지 확인한 것은 그대로예요.'
-      : '배우려는 과정을 반영했어요. 시작점 확인이 새 과정에 맞춰 이어져요 — 이미 답한 문항은 다시 묻지 않아요.';
+      ? '배우려는 과정을 반영했어요. 새 과정에 필요해진 것만 시작점 확인에서 몇 가지 더 물어볼게요. 지금까지 확인한 것은 그대로예요.'
+      : '배우려는 과정을 반영했어요. 시작점 확인이 새 과정에 맞춰 이어져요. 이미 답한 문항은 다시 묻지 않아요.';
   }
   async function saveProfile(event: FormEvent) {
     event.preventDefault();

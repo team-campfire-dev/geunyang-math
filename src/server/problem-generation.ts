@@ -76,11 +76,11 @@ export function writerRequest(request: GenerationRequest, context: GenerationCon
     lines.push(`겨냥할 실수(오답 보기와 예상 오답을 이 실수에서 만든다): ${request.misconceptions.map((key) => `${key}(${misconceptionLabel(key)})`).join(', ')}`);
   }
   if (request.hypotheses?.length) {
-    lines.push('', '추측한 실수(이 학습자의 기록에서 짐작한 것). 문제마다 예상 오답 하나 이상을 이 실수에서 만든다. 그 오답의 misconception에는 위의 「겨냥할 실수」에 목록 key가 있으면 **그 목록 key를 쓴다** — 다른 학습자의 기록과 합산되기 때문이다. 그 오답이 목록의 실수와 다를 때만, 또는 목록 key가 없을 때 아래 key를 쓴다. 이 실수를 한 학습자라면 바로 그 오답을 쓰게 되도록 수를 고른다. 지문에서 그 실수를 미리 알려 주거나 경고하지 않는다(「제곱한 값이 아니라」 같은 말) — 그러면 실수를 할지 확인할 수 없다.');
+    lines.push('', '추측한 실수(이 학습자의 기록에서 짐작한 것). 문제마다 예상 오답 하나 이상을 이 실수에서 만든다. 그 오답의 misconception에는 위의 「겨냥할 실수」에 목록 key가 있으면 **그 목록 key를 쓴다.** 다른 학습자의 기록과 합산되기 때문이다. 그 오답이 목록의 실수와 다를 때만, 또는 목록 key가 없을 때 아래 key를 쓴다. 이 실수를 한 학습자라면 바로 그 오답을 쓰게 되도록 수를 고른다. 지문에서 그 실수를 미리 알려 주거나 경고하지 않는다(「제곱한 값이 아니라」 같은 말). 그러면 실수를 할지 확인할 수 없다.');
     for (const item of request.hypotheses) lines.push(`- ${item.key}: ${item.mistake}`);
   }
   if (request.mistakes?.length) {
-    lines.push('', '한 학습자가 실제로 이렇게 틀렸다. 이 학습자가 다시 풀 문제를 쓴다 — 같은 개념, 같은 수준에서, 이 실수를 하면 바로 드러나는 새 문제다. 틀린 문제의 수만 바꾸지 말고 상황이나 배치를 바꾼다. 학습자를 지문에 등장시키거나 이 오답을 언급하지 않는다.');
+    lines.push('', '한 학습자가 실제로 이렇게 틀렸다. 이 학습자가 다시 풀 문제를 쓴다. 같은 개념, 같은 수준에서, 이 실수를 하면 바로 드러나는 새 문제다. 틀린 문제의 수만 바꾸지 말고 상황이나 배치를 바꾼다. 학습자를 지문에 등장시키거나 이 오답을 언급하지 않는다.');
     request.mistakes.forEach((item, index) => lines.push(`${index + 1}. ${item.prompt} → 학습자의 답: ${item.wrote} (정답: ${item.answer})`));
   }
   if (request.note.trim()) lines.push('', '작성자의 요청:', request.note.trim());

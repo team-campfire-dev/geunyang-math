@@ -337,7 +337,7 @@ const tools: Tool[] = [
   },
   {
     name: 'update_problem', title: '문항의 정답·개념 고치기',
-    description: '문항의 정답(gradingSpec), 개념(conceptKeys), 예상 오답(misreadings) 중 준 것만 바꿔요. 지문·힌트·해설의 글은 그 블록의 blockId로 update_block을 쓰세요. 발행된 문항을 고치면 저장할 때 새 problemVersionId가 붙어요 — 돌아온 개요의 이름을 쓰세요.',
+    description: '문항의 정답(gradingSpec), 개념(conceptKeys), 예상 오답(misreadings) 중 준 것만 바꿔요. 지문·힌트·해설의 글은 그 블록의 blockId로 update_block을 쓰세요. 발행된 문항을 고치면 저장할 때 새 problemVersionId가 붙어요. 돌아온 개요의 이름을 쓰세요.',
     input: z.object({ draftId, problemVersionId: id, gradingSpec: problemShape.gradingSpec.optional(),
       conceptKeys: z.array(id.max(100)).max(50).optional(), misreadings: problemShape.misreadings }),
     run: (context, args) => change(context, String(args.draftId), (edit) => {
